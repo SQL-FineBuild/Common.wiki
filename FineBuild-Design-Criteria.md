@@ -64,7 +64,7 @@ Many documents are referenced in these procedures, e.g. in-house produced docume
 ### Server Hardware and Operating System
 The configuration of the server hardware and operating system that will host SQL Server is outside the scope of FineBuild.  It is assumed that the server hardware and operating system will have been configured so they are adequate to support the expected workload.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2017.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Introduction](FineBuild-Introduction) | [Top](#FineBuild-Design-Criteria) | [FineBuild Standard Builds](FineBuild-Standard-Builds) Next |
 --- | --- | ---
