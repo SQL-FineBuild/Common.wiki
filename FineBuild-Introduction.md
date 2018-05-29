@@ -11,7 +11,7 @@ FineBuild consists of this _Wiki_, a _Reference Manual_, a _FineBuild Quick Star
 
 FineBuild is distributed under the terms of the [Ms-PL License](http://www.microsoft.com/en-us/openness/resources/licenses.aspx#MPL), for full details see [License and Acknowledgements](License-and-Acknowledgements).  Even though there is no charge for using FineBuild, please donate whatever FineBuild is worth to you as all money goes direct to charity.  [Tearfund is one of the UK's leading relief and development charities.  Click here to donate](https://www.tearfund.org/get_involved/give/give_main/one-off_donations/general_fund/?amount=20).
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2017.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL FineBuild Wiki](Home) | [Top](#FineBuild-Introduction) | [FineBuild Design Criteria](FineBuild-Design-Criteria) Next |
 --- | --- | ---
