@@ -39,5 +39,6 @@ The recommendations given in this document are based in postings in Newsgroups, 
 FineBuild is based on work performed by the author at CLS Services Ltd [www.cls-group.com](www.cls-group.com).  The author thanks CLS Services Ltd for their permission to re-write the CLS document and scripts as the FineBuild process.
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.
-| Previous [FineBuild Standard Builds](FineBuild-Standard-Builds) | [#Top](#License-and-Acknowledgements) | [FineBuild Reviews](FineBuild-Reviews) Next |
+
+| Previous [FineBuild Standard Builds](FineBuild-Standard-Builds) | [Top](License-and-Acknowledgements) | [FineBuild Reviews](FineBuild-Reviews) Next |
 --- | --- | ---
