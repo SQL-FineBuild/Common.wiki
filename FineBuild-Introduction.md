@@ -1,4 +1,4 @@
-| Previous [SQL FineBuild Wiki](Home) | [FineBuild Design Criteria](FineBuild-Design-Criteria) Next |
+| Previous [SQL FineBuild Wiki](SQL-FineBuild-Wiki) | [FineBuild Design Criteria](FineBuild-Design-Criteria) Next |
 --- | ---
 
 The main objective of FineBuild is to make it easy for anyone to produce a best-practice installation and configuration of SQL Server.
@@ -13,5 +13,5 @@ FineBuild is distributed under the terms of the [Ms-PL License](http://www.micro
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL FineBuild Wiki](Home) | [Top](#FineBuild-Introduction) | [FineBuild Design Criteria](FineBuild-Design-Criteria) Next |
+| Previous [SQL FineBuild Wiki](SQL-FineBuild-Wiki) | [Top](#FineBuild-Introduction) | [FineBuild Design Criteria](FineBuild-Design-Criteria) Next |
 --- | --- | ---
