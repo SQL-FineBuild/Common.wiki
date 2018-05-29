@@ -40,7 +40,7 @@ The SQL FineBuild install process is divided into the following steps:
 | [Group Policy Management](Group-Policy-Management) | Management of Group Policy Objects |
 | [SQL Server Certificates](SQL-Server-Certificates) | Configure security Certificates for SQL Server |
 
-[Top](sql-finebuild-wiki)
+[Top](SQL-FineBuild-Wiki)
 ## Install Preparation 
 The following items prepare the server for a SQL FineBuild installation.  All installation activity must be performed while logged on using an account that is a member of the local Administrators group on the server on which SQL Server is being installed.  
 
@@ -83,7 +83,7 @@ When installing on Windows 2008 or above, SQL FineBuild must be run using the Ad
 | [Setup All Users Temp Folder](Setup-All-Users-Temp-Folder) | Change location of all user _\Temp_ folders |
 | [Setup Folder Permissions](Setup-Folder-Permissions) | Set permissions for DBA and SQL service accounts |
 
-[Top](sql-finebuild-wiki)
+[Top](SQL-FineBuild-Wiki)
 ## SQL Install
 The SQL Server install process is split internally into 3 sections.  All tasks in this process are performed by the _FineBuild2InstallSQL_ script.
 
@@ -91,7 +91,7 @@ The SQL Server install process is split internally into 3 sections.  All tasks i
 * [Install SQL Server](#InstallSQLServer) 
 * [Install SQL Post Install Tasks](#InstallSQLPostInstallTasks)
 
-[Top](sql-finebuild-wiki)
+[Top](SQL-FineBuild-Wiki)
 ### Install SQL Pre Install Tasks
 The following items are installed because they are pre-requisites for SQL Server
 
@@ -163,7 +163,7 @@ The following items are included in the SQL Fixes install.  All tasks in this pr
 | [Install SQL Books Online Update](Install-SQL-Books-Online-Update) | Install latest SQL Server Books Online (BOL) update | 
 | [Post-Fix Tasks](Post-Fix-Tasks) | Tasks required after fixes have been installed |
 
-[Top](sql-finebuild-wiki)
+[Top](SQL-FineBuild-Wiki)
 ## Extra Components Install
 The following Community and Microsoft components can be optionally be installed by SQL FineBuild.  If you do not want to install a given product, then do not download it.  The extra components are all installed by the _FineBuild4InstallExtras_ script.
 
@@ -217,7 +217,7 @@ Authors of some of the Community components have donation links.  **If you use a
 | [Install Plan Explorer SSMS Addin](Install-Plan-Explorer-SSMS-Addin) | Adds Plan Explorer functionality into SSMS |
 | [Install ZoomIt](Install-ZoomIt) | Zoom into a portion of your Windows display |
 
-[Top](sql-finebuild-wiki)
+[Top](SQL-FineBuild-Wiki)
 ## SQL Configuration
 The following items perform the best-practice configuration of SQL Server.  The SQL Configuration items are performed by the _FineBuild5ConfigureSQL_ script
 
@@ -270,7 +270,7 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | Configure SQL Server Menu Items | Set up Menu items for SQL Server components |
 | Configure Old Accounts | Remove Redundant SQL Server Accounts |
 
-[Top](sql-finebuild-wiki)
+[Top](SQL-FineBuild-Wiki)
 ## User Configuration
 | Item | Comment |
 --- | ---
@@ -285,4 +285,4 @@ The following items perform the best-practice configuration of SQL Server.  The 
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-[Top](sql-finebuild-wiki)
+[Top](SQL-FineBuild-Wiki)
