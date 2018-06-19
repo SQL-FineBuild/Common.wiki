@@ -38,7 +38,7 @@ The role file contains all the parameters that define the role.  All servers bui
 ```
 REM Copyright FineBuild Team © 2014 - 2016.  Distributed under Ms-Pl License
 REM
-CALL “SQLWorkhorse.bat" %*                         ^
+CALL "SQLWorkhorse.bat" %*                         ^
  /IAcceptLicenseTerms                              ^
  /Server:PDGB01SQLS0020                            ^
  /SAPWD:"UseAL0ngPa55phrase!"                      ^
@@ -62,11 +62,11 @@ CALL “SQLWorkhorse.bat" %*                         ^
 ```
 The install file contains the parameters unique to the server, such as the account names and server name.
 
-2) Create similar install files for each of the other servers that will use this role.  The _/SetupDistributor:_ parameter should only be included for those servers that will act as a replication distributor.
+2) Create similar Server files for each of the other servers that will use this role.  The _/SetupDistributor:_ parameter should only be included for those servers that will act as a replication distributor.
 
 3) When each install file is run, it runs the role file to pick up the standard role parameters.  The role file then runs the environment default values file which in turn will invoke FineBuild with the combined set of parameters.
 
-4) At run time always add the _/AdminPassword:_ parameter to specify your password.  This will allow SQL FineBuild to log on automatically when it needs to perform a reboot.
+4) At run time add the _/AdminPassword:_ parameter to specify your password.  This will allow SQL FineBuild to log on automatically when it needs to perform a reboot.
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 | Previous [Site Level Default Values](Site-Level-Default-Values) | [Top](Workhorse-Server-Role) | [Lightweight Server Role](Lightweight-Server-Role) Next |
