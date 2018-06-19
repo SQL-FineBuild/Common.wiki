@@ -28,7 +28,7 @@ When the preparation is complete, the install media will contain the folders sho
 | Service Packs | Service Pack and Hotfix install media |
 | SQL2016_Eval | SQL Server install media from Microsoft |
 
-![](SQL 2016 Media Preparation_SQL 2016 Media Folders.png)
+[[https://github.com/SQL-FineBuild/Common/Blob/Preparation/Media Preparation/SQL 2016 Media Folders.png|alt=SQL 2016 Media Folders]]
 ## Install Media Preparation Example
 The procedure for preparing the install media for Evaluation Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names) for the folder names to use for other SQL Server editions.
 
