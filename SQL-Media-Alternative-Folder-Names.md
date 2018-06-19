@@ -3,9 +3,11 @@
 
 The folder names and locations given for SQL Media Preparation are the default values used by FineBuild.  However, run-time parameters can be used to supply different folder names or locations.
 
-This page explains how these parameters can be used.
+This page explains how these parameters can be used.  An [Example Folder Structure](#example-folder-structure) is shown below.
 
 All of the parameter values can be relative path names that relate to the FineBuild folder, but it is recommended that absolute path names are always used.  Path names can also be given as share names.
+
+## Media Folder Parameters
 
 | Parameter | Comment |
 --- | ---
@@ -15,6 +17,8 @@ All of the parameter values can be relative path names that relate to the FineBu
 | | If the SQL install media is on a DVD mounted (for example) on drive D:\, use _/PathSQLMedia:D_ |
 | /PathSQLSP: | Path to the folder containing the SQL Server Service Packs and Cumulative Updates |
 | | Specify the path and name of the _\Service Packs_ folder if the default value is not being used. |
+
+## Folder Names for SQL Editions
 
 SQL FineBuild will use a process of discovery to find the _SQLMedia_ folder, based on the value of the _/Edition_ parameter and the style of the operating system.  The tables below shows how this discovery works.
 
@@ -45,6 +49,8 @@ The bit style of the operating system and the install language are also included
 | Normal OS, default Bit, German language | SQL2016_Ent_DEU |
 | Core OS, default Bit, Default language | SQL2014_Ent_Core |
 | Normal OS, default Bit, Default language | SQL2012_Web |
+
+## Example Folder Structure
 
 The example below shows folder names for many SQL Server versions and editions:
 
