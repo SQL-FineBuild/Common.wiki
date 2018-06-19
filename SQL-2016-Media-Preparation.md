@@ -1,0 +1,150 @@
+| Previous [SQL Media Preparation](SQL-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
+--- | ---
+# SQL 2016 Media Preparation
+Before FineBuild can be used, the install media must be prepared.  This section explains what needs to be done.
+## Overview
+The install media preparation includes downloading the items below.  Ensure you comply with your site standards regarding downloading, virus checking and licensing of this software. 
+
+SQL Server 2016 can only be installed on Windows 8 or Windows 2012 and above.
+
+| Item | Comment |
+--- | ---
+| **[Mandatory Items](#mandatory-items)** | [SQL Server Install Media](#sql-server-install-media) |
+| | [Pre-Requisite media](#pre-requisite-media) |
+| **[Optional Items](#optional-items)** | [Upgrades to SQL Install Media](#upgrades-to-sql-install-media) |
+| | [SQL Service Packs and Cumulative Updates](#sql-service-packs-and-cumulative-updates) |
+| | [Microsoft and Community Components](#microsoft-and-community-components) |
+
+The install media for SQL Server 2016 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.
+
+When the preparation is complete, the install media will contain the folders shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names).
+
+| Folder | Description |
+--- | ---
+| SQL Install | Top-level folder containing all SQL Server install media |
+| Additional Components | Additional Microsoft and community components used in this build |
+| SQL2016 | Folder to contain all SQL Server 2016 install media |
+| FineBuild | Install scripts.  These are described in [FineBuild Components Inventory](FineBuild-Components-Inventory) |
+| Service Packs | Service Pack and Hotfix install media |
+| SQL2016_Eval | SQL Server install media from Microsoft |
+
+![](SQL 2016 Media Preparation_SQL 2016 Media Folders.png)
+## Install Media Preparation Example
+The procedure for preparing the install media for Evaluation Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names) for the folder names to use for other SQL Server editions.
+
+The download locations given below were correct as of 17 August 2016, but they may change if new versions of these components are released or non-English versions are downloaded.  The file names given in the _SQL2016Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
+
+### Mandatory Items
+The following items must be completed before FineBuild can be used.
+
+#### SQL Server Install Media
+This section prepares the SQL install media for use by FineBuild.  Many of the Wiki pages referred to below do not yet show details for SQL2016.  In these cases the details for SQL2014 will apply.
+
+1) Create a folder on a Network Drive.  This can be called _SQL Install_ or any other name you prefer.
+
+2) Create a sub-folder called _SQL2016_
+
+3) Copy the _FineBuild_ folder into the _SQL2016_ folder
+
+4) Create a sub-folder of _SQL2016_ called _SQL2016_Eval_
+
+5) Copy into _SQL2016_Eval_ the contents of install media DVD for SQL Server 2016 Enterprise Evauation Edition.  If your install media is in an ISO file, this can be browsed using [Pismo File Mount](Pismo-File-Mount).
+
+#### Pre-Requisite media
+The following items are required in order to allow the SQL Server install to run
+
+1) Create a sub-folder of _SQL Install_ called _Additional Components_
+* This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_.
+* The same _Additional Components_ folder can be used for all versions of FineBuild.
+2) Download the following mandatory routines into the _Additional Components_ folder
+
+| Component | Download Location | NLS |
+--- | --- | ---
+| .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
+| .Net 4.6 | See [Install .Net 4.5](Install-.Net-4.5) | Y |
+
+3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source.  See [Setup Utilities](Setup-Utilities) for details.
+
+4) If you want to use PolyBase then you must also [Install JRE](Install-JRE).
+
+5) If you are planning to install SQL 2016 on Windows 2012, then you must install the latest Service Pack for the operating system before you run FineBuild.
+
+### Optional Items
+The following items are optional.  **If you do not want a given component then do not download it**.
+
+#### Upgrades to SQL Install Media
+FineBuild can optionally upgrade various components supplied in the SQL install media to more recent versions.  If you want to take advantage of this, then download the components listed below.
+
+1) There are no optional upgrades to the SQL Install Media for SQL 2016 currently available.
+
+#### SQL Service Packs and Cumulative Updates
+FineBuild can optionally include SQL Server Service Packs and Cumulative Updates in the SQL install process.
+
+1) Create a sub-folder of _SQL2016_ called _Service Packs_
+
+The Service Pack must be placed in a sub-folder of the _\Service Packs_ folder, as shown in the table below.  All Service Packs are cumulative, so if you want to install Service Pack 2 you do not need to also install the previous Service Packs.
+
+| Component | Sub Folder | Download Location | NLS |
+--- | --- | --- | ---
+| SQL 2016 SP2 | SP2 | [KB4052908](https://www.microsoft.com/en-us/download/details.aspx?id=56836) | Y |
+| SQL 2016 SP1 | SP1 | [KB3182545](https://www.microsoft.com/en-us/download/details.aspx?id=54276) | Y |
+
+For more details see [Install SQL Service Pack](Install-SQL-Service-Pack).
+
+3) Download the required Cumulative Update for the Service Pack
+
+The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\SP1_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
+
+The _SQL2016Config.xml_ configuration file holds details of Cumulative Updates up to RTM CU1.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
+
+The table below gives the KB Article to find the list of Cumulative Updates for your Service Pack.
+
+| Service Pack  | Cumulative Update List |
+--- | ---
+| RTM | [Latest CU](https://www.microsoft.com/en-us/download/details.aspx?id=53338) |
+
+**IMPORTANT** As a minimum you should include [KB3164398](https://support.microsoft.com/en-us/kb/3164398) with your SQL 2016 install media, as this fixes a critical problem with the original RTM install media.  If you install SQL 2016 RTM CU1 or higher you do not need to download KB3164398 as this is included in CU1.
+
+For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update).
+
+#### Microsoft and Community Components
+FineBuild can optionally include various Microsoft and Community components in the SQL install process.
+
+1) Download the following Microsoft and Community components into the _Additional Components_ folder.  If you do not want a given component then do not download it.
+
+It is suggested that where any of the Community components are used, **a donation is made to the author of the component**
+
+| Component | Download Location | NLS |
+--- | --- | ---
+| BOL Local Install | See [Install SQL Books Online Update](Install-SQL-Books-Online-Update) | Y |
+| BIDS Helper | See [Install BIDS Helper](Install-BIDS-Helper) | N |
+| Java DBC Driver | See [Install Java DBC Driver](Install-Java-DBC-Driver) | Y |
+| MDX Studio | See [Install MDX Studio](Install-MDX-Studio) | N |
+| OLE Provider for DB2 | See [Install OLE Provider for DB2](Install-OLE-Provider-for-DB2) | N |
+| Plan Explorer | See [Install Plan Explorer](Install-Plan-Explorer) | N |
+| Plan Explorer SSMS Addin | See [Install Plan Explorer SSMS Addin](Install-Plan-Explorer-SSMS-Addin) | N |
+| Report Viewer Component | See [Install Report Viewer](Install-Report-Viewer) | N |
+| RML Utilities  | See [Install RML Utilities](Install-RML-Utilities) | N |
+| RS Linked Report Generator  | See [Install Linked Report Generator](Install-Linked-Report-Generator) | N |
+| RS Scripter  | See [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | N |
+| SQL Internals Viewer | See [Install SQL Internals Viewer](Install-SQL-Internals-Viewer) | N |
+| SQL Nexus | See [Install SQL Nexus](Install-SQL-Nexus) | N |
+| SQL Performance Dashboard | See [Install SQL Performance Dashboard](Install-SQL-Performance-Dashboard) | N |
+| SQL Server Best Practice Analyzer | See [Install SQL Best Practice Analyzer](Install-SQL-Best-Practice-Analyzer) | N |
+| SSDT-BI | See [Install SSDT-BI](Install-SSDT-BI) | Y |
+| SSIS Dimension Merge SCD | See [Install SSIS Dimension Merge SCD](Install-SSIS-Dimension-Merge-SCD) | N |
+| SSMS | See Install SSMS | N |
+| Sumatra PDF viewer | See [Install PDF Reader](Install-PDF-Reader) | Y |
+| Taskpad View custom report | See [Install Taskpad View Report](Install-Taskpad-View-Report) | N |
+| Windows Access Based Enumeration | See [Install Access Based Enumeration](Install-Access-Based-Enumeration) | N |
+| Windows Process Explorer | See [Install Process Explorer](Install-Process-Explorer) | N |
+| Windows Process Monitor | See [Install Process Monitor](Install-Process-Monitor) | N |
+| XML Notepad 2007 | See [Install XML Notepad](Install-XML-Notepad) | N |
+| Zoomit | See [Install Zoomit](Install-Zoomit) | N |
+
+2) The SQL 2016 Evaluation Edition install media is now ready for use.
+
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2015 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+
+| Previous [SQL Media Preparation](SQL-Media-Preparation) | [Top](SQL-2016-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
+--- | --- | ---
