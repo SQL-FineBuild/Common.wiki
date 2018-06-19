@@ -1,6 +1,6 @@
 | Previous [SQL Media Preparation](SQL-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
 --- | ---
-# SQL 2016 Media Preparation
+
 Before FineBuild can be used, the install media must be prepared.  This section explains what needs to be done.
 ## Overview
 The install media preparation includes downloading the items below.  Ensure you comply with your site standards regarding downloading, virus checking and licensing of this software. 
