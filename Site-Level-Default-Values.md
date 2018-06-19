@@ -24,7 +24,7 @@ The site defaults file enforces the use of the DBA Sysadmin and Non-sysadmin gro
 
 2) Create similar files called _SQLTest.bat_ and _SQLDev.bat_ for use with those environments.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2016.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | [Top](Site-Level-Default-Values) | [Workhorse Server Role](Workhorse-Server-Role) Next |
 --- | --- | ---
