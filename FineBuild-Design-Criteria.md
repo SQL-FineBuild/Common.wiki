@@ -4,10 +4,10 @@
 This section describes the principals that guided the FineBuild design.
 
 The following items are included in this section:
-* [Purpose of the SQL FineBuild Wiki](#Purpose-of-the-SQL-FineBuild-Wiki)
-* [Scope of SQL FineBuild](#Scope-of-SQL-FineBuild)
-* [Compliance with Standards](#Compliance-with-Standards)
-* [Technical Assumptions](#Technical-Assumptions)
+* [Purpose of the SQL FineBuild Wiki](#purpose-of-the-sql_fineBuild-wiki)
+* [Scope of SQL FineBuild](#scope-of-sql-finebuild)
+* [Compliance with Standards](#compliance-with-standards)
+* [Technical Assumptions](#technical-assumptions)
 ## Purpose of the SQL FineBuild Wiki
 The purpose of this Wiki and the _Reference Manual_ is to provide instructions for installing standardised builds of SQL Server.  The standard FineBuild installation includes Service Pack and Cumulative Updates, various community components, and extensive configuration.
 
@@ -21,7 +21,7 @@ SQL FineBuild seeks to implement [Best Practice Guidelines](Best-Practice-Guidel
 * Use of minimum priviledge to perform a given task
 None of the accounts needed to run or manage SQL Server need to have Windows _Administrator_ authority - everything can operate using standard accounts.
 
-[Top](#FineBuild-Design-Criteria)
+[Top](FineBuild-Design-Criteria)
 ## Scope of SQL FineBuild
 This document describes four standard builds of SQL Server.
 
@@ -46,13 +46,13 @@ The reasons for performing a given task and how to complete it are given only in
 
 The examples in the _Reference Manual_ feature a SQL Server 2008 install.  The same process applies to installs of all the other SQL Server versions supported by FineBuild.
 
-[Top](#FineBuild-Design-Criteria)
+[Top](FineBuild-Design-Criteria)
 ## Compliance with Standards
 The builds described in this document are environment-neutral, but are designed to support applications that require rigorous technical and security requirements.
 
 A detailed statement of compliance to security standards is not required for this document.  However, when a build is instantiated on to a server, the Handover and other documentation for that server and the applications hosted on it should demonstrate compliance to site standards.
 
-[Top](#FineBuild-Design-Criteria)
+[Top](FineBuild-Design-Criteria)
 ## Technical Assumptions
 The way in which these procedures are written is based upon two key assumptions that allow the detail of procedures to be omitted from this document:
 ### Competency of Staff
@@ -66,5 +66,5 @@ The configuration of the server hardware and operating system that will host SQL
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Introduction](FineBuild-Introduction) | [Top](#FineBuild-Design-Criteria) | [FineBuild Standard Builds](FineBuild-Standard-Builds) Next |
+| Previous [FineBuild Introduction](FineBuild-Introduction) | [Top](FineBuild-Design-Criteria) | [FineBuild Standard Builds](FineBuild-Standard-Builds) Next |
 --- | --- | ---
