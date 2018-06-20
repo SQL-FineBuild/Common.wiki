@@ -11,7 +11,7 @@ This build will contain the following components:
 
 ## The SQLFineClient File
 
-The _SQLFineClient.bat_ file is used to install the SQL Server client tools to a [SQL Administration Server](/wikipage?title=SQL-Administration-Server), or to any other server that requires only the client tools. This file is not intended for use with Express Edition.
+The _SQLFineClient.bat_ file is used to install the SQL Server client tools to a [SQL Administration Server](SQL-Administration-Server), or to any other server that requires only the client tools. This file is not intended for use with Express Edition.
 
 ## Preparation
 
