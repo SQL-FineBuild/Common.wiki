@@ -9,8 +9,8 @@ Installing SQL Server 2012 or above on Windows 2012 or above Server Core is supp
 
 Regardless of which version of SQL Server you intend to use, the following are recommended if you are installing on Windows Server Core:
 
-* The built-in _SCONFIG_ tool to help prepare the server.
-* [http://www.windowsitpro.com/article/configuration/q-how-can-i-create-a-windows-server-2008-cluster-from-the-command-line-.aspx](http://www.windowsitpro.com/article/configuration/q-how-can-i-create-a-windows-server-2008-cluster-from-the-command-line-.aspx) if you need to prepare a Windows Server Core cluster.
+* The built-in _[SCONFIG](https://docs.microsoft.com/en-us/windows-server/get-started/sconfig-on-ws2016)_ tool to help prepare the server.
+* [http://www.itprotoday.com/management-mobility/q-how-can-i-create-windows-server-2008-cluster-command-line](http://www.itprotoday.com/management-mobility/q-how-can-i-create-windows-server-2008-cluster-command-line) if you need to prepare a Windows Server Core cluster.
 
 If the user is not familiar with SQL FineBuild, it is strongly recommended that experience is gained using FineBuild on a normal operating system before running SQL FineBuild on Windows Server Core.
 
