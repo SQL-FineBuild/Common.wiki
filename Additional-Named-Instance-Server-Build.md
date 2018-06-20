@@ -18,7 +18,7 @@ The drive letters used as examples in the rest of this document relate to those 
 
 1) Prepare the SQL FineBuild install media as described in [SQL Media Preparation](SQL-Media-Preparation).
 
-2) Complete all the non-automated processes described in [Install Preparation](Home#Install-Preparation). The automated portions of _Install Preparation_ will be performed by the SQLFineInstance script.
+2) Complete all the non-automated processes described in [Install Preparation](Home#install-preparation). The automated portions of _Install Preparation_ will be performed by the SQLFineInstance script.
 
 3) Take a copy of the SQLFineInstance.bat file and change the account names and passwords as required for your site. The main options for this file are described below.
 
