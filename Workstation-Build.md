@@ -112,7 +112,7 @@ The following tasks must be completed manually after the completion of the FineB
 
 Details of the install processing for each version of SQL Server can be found in [FineBuild Main Instance Server Build](FineBuild-Main-Instance-Server-Build)
 
-[Copyright FineBuild Team](/wikipage?title=Copyright-FineBuild-Team&referringTitle=Main-Instance-Server-Build) © 2013 - 2018. [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018. [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Additional Named Instance Server Build](Additional-Named-Instance-Server-Build) | [Top](Workstation-Build) | [Client Tools Only Build](Client-Tools-Only-Build) Next |
 --- | --- | ---
