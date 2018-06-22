@@ -1,4 +1,4 @@
-| Previous Upgrade from Old Version of SQL Server | [FineBuild Cluster Overview](FineBuild-Cluster-Overview) Next |
+| Previous Upgrade from Old Version of SQL Server | [SQL FineBuild Cluster Overview](SQL-FineBuild-Cluster-Overview) Next |
 --- | ---
 
 FineBuild supports installing SQL Server 2005 and above on a Windows Cluster, including many common pre-installation and post-installation tasks.
@@ -10,7 +10,7 @@ The SQL FineBuild Cluster Install process consists of the following:
 | Item | Comment |
 --- | ---
 | | **Cluster Planning** |
-| [FineBuild Cluster Overview](FineBuild-Cluster-Overview) | Overview of the SQL FineBuild Cluster Install process |
+| [SQL FineBuild Cluster Overview](SQL-FineBuild-Cluster-Overview) | Overview of the SQL FineBuild Cluster Install process |
 | [Cluster Naming Convention](Cluster-Naming-Convention) | Naming convention for SQL FineBuild Clusters |
 | [Cluster IP Address Allocation](Cluster-IP-Address-Allocation) | Assignment of IP Addresses to SQL Clusters |
 | [Cluster Disk Configuration](Cluster-Disk-Configuration) | Configuration of disks for Cluster installation |
@@ -24,5 +24,5 @@ The SQL FineBuild Cluster Install process consists of the following:
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous Upgrade from Old Version of SQL Server | [Top](#sql-server-cluster-install) | [FineBuild Cluster Overview](FineBuild-Cluster-Overview) Next |
+| Previous Upgrade from Old Version of SQL Server | [Top](SQL-Server-Cluster-Install) | [SQL FineBuild Cluster Overview](SQL-FineBuild-Cluster-Overview) Next |
 --- | --- | ---
