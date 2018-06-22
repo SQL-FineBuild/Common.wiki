@@ -39,5 +39,5 @@ It is also suggested that a numeric suffix is given for each node in the cluster
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL FineBuild Cluster Overview](SQL-FineBuild-Cluster-Overview) | [#Top](#cluster-naming-convention) | [Cluster IP Address Allocation](Cluster-IP-Address-Allocation) Next |
+| Previous [SQL FineBuild Cluster Overview](SQL-FineBuild-Cluster-Overview) | [Top](Cluster-Naming-Convention) | [Cluster IP Address Allocation](Cluster-IP-Address-Allocation) Next |
 --- | --- | ---
