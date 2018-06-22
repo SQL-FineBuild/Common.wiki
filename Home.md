@@ -1,15 +1,15 @@
 # SQL FineBuild Wiki
-Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.
+Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  The Wayback Machine documentation is not available in Europe due to GDPR concerns.
 
-SQL FineBuild is described at [SQL FineBuild Overview](#sql-finebuild-overview).
-
-The SQL FineBuild install process is divided into the following steps:
+The SQL FineBuild Wiki is divided into the following sections:
+* [SQL FineBuild Overview](#sql-finebuild-overview)
 * [Install Preparation](#install-preparation)
 * [SQL Install](#sql-install)
 * [SQL Fixes Install](#sql-fixes-install)
 * [Extra Components Install](#extra-components-install)
 * [SQL Configuration](#sql-configuration)
 * [User Configuration](#user-configuration)
+
 ## SQL FineBuild Overview
 | Item | Comment |
 --- | ---
@@ -284,6 +284,6 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | Configure 'My Documents' | Configure 'My Documents' location |
 | Disable _Install_ Login | See Reference Manual |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
-
 [Top](Home)
+
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
