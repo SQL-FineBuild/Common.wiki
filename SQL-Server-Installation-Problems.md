@@ -79,7 +79,7 @@ If you get this message, and you are certain that the password is correct, then 
 ## Network Interface Error
 If you are performing a cluster install of SQL Server and you get a message similar to the one below, then review the list of potential causes.
 
-: ![](SQL Server Installation Problems_Network Interface.jpg)
+[[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/Troubleshooting/SQLServerInstallationProblems/NetworkInterface.png|alt=Network Interface]]
 
 | Potential Cause | Troubleshooting |
 --- | ---
@@ -128,7 +128,7 @@ The SQL2005 Cluster Install for an additional node will fail if the primary node
 
 This situation is normally shown by the following message.  To fix this problem reboot the primary node in the Cluster, then rerun FineBuild on the secondary node.
 
-: ![](SQL Server Installation Problems_SQL2005SCC.png)
+[[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/Troubleshooting/SQLServerInstallationProblems/SQL2005SCC.png|alt=SQL2005 SCC]]
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
