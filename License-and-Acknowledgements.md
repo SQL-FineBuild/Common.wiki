@@ -36,7 +36,7 @@ The recommendations given in this document are based in postings in Newsgroups, 
 | Simon Sabin | SSIS Raw File Reader component |
 | Todd McDermid et al | SSIS Dimension Merge SCD |
 
-FineBuild is based on work performed by the author at CLS Services Ltd [www.cls-group.com](www.cls-group.com).  The author thanks CLS Services Ltd for their permission to re-write the CLS document and scripts as the FineBuild process.
+FineBuild is based on work performed by the author at CLS Services Ltd https://www.cls-group.com.  The author thanks CLS Services Ltd for their permission to re-write the CLS document and scripts as the FineBuild process.
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.
 
