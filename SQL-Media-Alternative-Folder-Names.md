@@ -9,7 +9,7 @@ All of the parameter values can be relative path names that relate to the FineBu
 
 ## Media Folder Parameters
 
-| Parameter | Comment |
+| Parameter | Description |
 --- | ---
 | /PathAddComp: | Path to the folder containing the FineBuild Additional Components |
 | | Specify the path and name of the _\Additional Components_ folder if the default value is not being used. |
@@ -52,7 +52,7 @@ The bit style of the operating system and the install language are also included
 
 ## Example Folder Structure
 
-The example below shows folder names for many SQL Server versions and editions:
+The example below shows folder names for many SQL Server versions and editions.  The top-level folder (SQL Install) can be any name you wish.
 
 [[https://raw.githubusercontent.com/SQL-FineBuild/Common/master/Blob/Overview/AdvancedFeatures/AlternativeMediaFolders/SQLMediaFolders.png|alt=SQL Media Folders]]
 
