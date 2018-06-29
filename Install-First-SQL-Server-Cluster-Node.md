@@ -86,7 +86,7 @@ CALL "SqlFineBuild.bat" %*     /Type:Full             /IAcceptLicenseTerms  ^
 | Item | Comment |
 --- | ---
 | [Install Preparation](Home#install-preparation) | Server preparation tasks |
-| [Install SQL Pre Install Tasks](Home#install-sql-pre-install-tTasks) | SQL Server Pre-Requisite tasks |
+| [Install SQL Pre Install Tasks](Home#install-sql-pre-install-tasks) | SQL Server Pre-Requisite tasks |
 | Install SQL Server DB Engine Cluster | |
 | Install SSAS Cluster | |
 | Install SSRS Cluster | |
