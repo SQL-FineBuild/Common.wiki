@@ -21,7 +21,7 @@ In order to overcome this problem, an explicit Delegation of Control must be per
 
 As described above, Delegation of Control is only required if you are installing a SQL Server cluster where the Domain Controller is at Windows 2012 R2 or above.
 
-The Delegation of Control process can only be performed on a Windows Group, therefore the relevant Computer Object must be a member of a Windows Group.  If you are using the recommended [Managed Service Accounts](SQL-Service-Accounts) then both the Service Accounts and the Computer Object must be contained within the same Windows Group, and it is recommended that this group is used as the target for Delegation of Control.
+The Delegation of Control process can only be performed on a Windows Group, therefore the relevant Computer Object must be a member of a Windows Group.  If you are using the recommended [Managed Service Accounts](SQL-Service-Accounts#managed-service-accounts) then both the Service Accounts and the Computer Object must be contained within the same Windows Group, and it is recommended that this group is used as the target for Delegation of Control.
 
 This process must be performed by a user who has _Domain Administrator_ rights.
 
