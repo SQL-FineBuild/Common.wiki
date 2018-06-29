@@ -7,7 +7,7 @@ It is recommended that you use Cluster Shared Volumes (CSVs) where these are all
 
 In the table below, the drive letters assigned to the _/Vol..._ parameters for a given cluster must not be the same as the drive letters assigned to a different cluster.  Within a given cluster, a given drive letter can be used multiple times.  For example, the same drive letter can be assigned to both _/VolData:_ and _/VolDataFT:_, but this drive letter must not also be assigned to _/VolDataAS:_.
 
-| Cluster | Vol... parameter | Default label |
+| Cluster | /Vol... parameter | Default label |
 --- | --- | ---
 | SQL DB | /VolData: | SQL Data |
 | | /VolDataFS: | FS vData |
@@ -28,7 +28,7 @@ The following _/Vol..._ parameters are also used in a SQL Server cluster install
    /VolProg:
    /VolBPE: 
    /VolTempWin:
-Please see [/Vol... Parameters](FineBuild-Run-Time-Parameters#_vol...-parameters) and [Setup Drive Labels](Setup-Drive-Labels) for more details of drive parameters and labels.
+Please see [Vol Parameters](FineBuild-Run-Time-Parameters#vol-parameters) and [Setup Drive Labels](Setup-Drive-Labels) for more details of drive parameters and labels.
 
 The SQL Server client tools will always be installed on the System drive for a cluster install.  This is because:
 
