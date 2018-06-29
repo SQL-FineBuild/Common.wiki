@@ -7,7 +7,7 @@ This list is divided into three sections:
 
 [Common Run Time Parameters](#common-run-time-parameters)
 
-[/Vol... Parameters](#_vol...-parameters)
+[Vol Parameters](#vol-parameters)
 
 [Less Frequent Run Time Parameters](#less-frequent-run-time-parameters)
 
@@ -48,7 +48,7 @@ It is normal for some of the parameters below to be required:
 | /UseFreeSSMS: | Use Free Standalone SSMS for SQL2014 or below |
 
 [Top](FineBuild-Run-Time-Parameters)
-## /Vol... Parameters
+## Vol Parameters
 The /Vol... parameters are used to describe the volumes to be used in the SQL Server install process.  Each of the standard builds (Server, Workstation, Client) has its own list of _Vol..._ keywords that can be included in any of the _BuildServer_, _BuildWorkstation_ or _BuildClient_ nodes in the _Config_ file, or specified as run-time parameters.  The same volume can be used in multiple _Vol..._ keywords, but SQL Server performance can be maximised spreading the expected I-O load across as many volumes as possible.
 
 The /Vol... parameters use a system of inherited default values.  This both allows the minimum number of these parameters to be supplied, and provides full flexibility in assigning the volumes which are to be used.  The table below shows the full list of _/Vol..._ parameters, along with their inheritance tree and description.
