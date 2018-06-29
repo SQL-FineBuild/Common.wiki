@@ -28,6 +28,7 @@ If you do decide that you want to [Setup SSIS Cluster](Setup-SSIS-Cluster), then
    In this situation each node of the cluster has its own SSIS package store, and updates to SSIS packages must be deployed to all nodes on the cluster.
 
 [Top](#ssis-cluster-guidelines)
+
 ----
 ## SSIS Master Service
 It is always safe to cluster the SSIS Master Service that can be installed with SQL 2017 or above.
