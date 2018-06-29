@@ -79,7 +79,7 @@ There are some pre-requisites that must be completed before a gMSA account can b
 
 * The computer accounts of the servers that will use a given set of gMSA accounts must be added to a Windows Group created for that specific purpose
 
-The following syntax for _New-ADServiceAccount_ is recommended as this will allow the account to exploit Kerberos, making them the most secure way possible in Windows to run a Service.  The following substtutions should be made:
+The following syntax for _New-ADServiceAccount_ is recommended as this will allow the account to exploit Kerberos, making them the most secure way possible in Windows to run a Service.  The following substitutions should be made:
 
 | Parameter | Value |
 --- | ---
