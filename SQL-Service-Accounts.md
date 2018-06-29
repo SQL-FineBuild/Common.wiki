@@ -59,9 +59,13 @@ The optimum type of managed Service Account is shown below:
 
 The Microsoft documentation about Virtual Accounts and Group Managed Service Accounts (gMSA) is fragmented across a number of pages:
 
-* [Service Accounts Step-by-Step Guide](http://technet.microsoft.com/en-us/library/dd548356(v=ws.10).aspx) (Ignore information about Managed Service Accounts, it does not apply to Windows 2012)
+* [Service Accounts Step-by-Step Guide](http://technet.microsoft.com/en-us/library/dd548356(v=ws.10).aspx)
 
-* [Windows 2012 Group Managed Service Accounts](http://blogs.technet.com/b/askpfeplat/archive/2012/12/17/windows-server-2012-group-managed-service-accounts.aspx) (Ingore the claim that gMSA does not work with SQL 2012, they do provided they end with a $)
+  Ignore information about Managed Service Accounts, it does not apply to Windows 2012
+
+* [Windows 2012 Group Managed Service Accounts](http://blogs.technet.com/b/askpfeplat/archive/2012/12/17/windows-server-2012-group-managed-service-accounts.aspx)
+
+  Ingore the claim that gMSA accounts do not work with SQL 2012.  They do provided the account ends with a $
 
 * [Configure Windows Service Accounts and Permissions](http://msdn.microsoft.com/en-us/library/ms143504(v=sql.110).aspx).
 
@@ -71,13 +75,19 @@ If you need to get an account created, follow your site standards to do this.  T
 
 A Local Virtual Account and a Group Managed Service Account (gMSA) do not have a password.  If Local Virtual Accounts are used, FineBuild will create these automatically, but Group Managed Service Accounts must be created using _New-ADServiceAccount_ before running SQL FineBuild.
 
+### gMSA Pre-Requisites
+
 There are some pre-requisites that must be completed before a gMSA account can be created:
 
 * The Domain Functional Level must be at least Windows 2012
 
-* The root encryption key must have been created using _Add-KDSRootKey -EffectiveImmediately_
+* The root encryption key must have been created using 
+
+>  _Add-KDSRootKey -EffectiveImmediately_
 
 * The computer accounts of the servers that will use a given set of gMSA accounts must be added to a Windows Group created for that specific purpose
+
+### Creating gMSA Accounts 
 
 The following syntax for _New-ADServiceAccount_ is recommended as this will allow the account to exploit Kerberos, making them the most secure way possible in Windows to run a Service.  The following substitutions should be made:
 
