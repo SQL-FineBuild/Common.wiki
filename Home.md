@@ -88,9 +88,9 @@ When installing on Windows 2008 or above, SQL FineBuild must be run using the Ad
 ## SQL Install
 The SQL Server install process is split internally into 3 sections.  All tasks in this process are performed by the _FineBuild2InstallSQL_ script.
 
-* [Install SQL Pre Install Tasks](#InstallSQLPreInstallTasks) 
-* [Install SQL Server](#InstallSQLServer) 
-* [Install SQL Post Install Tasks](#InstallSQLPostInstallTasks)
+* [Install SQL Pre Install Tasks](#install-sql-pre-install-tasks) 
+* [Install SQL Server](#install-sql-server) 
+* [Install SQL Post Install Tasks](#install-sql-post-install-tasks)
 
 [Top](Home)
 ### Install SQL Pre Install Tasks
