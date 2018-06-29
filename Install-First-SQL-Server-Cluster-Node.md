@@ -97,7 +97,7 @@ CALL "SqlFineBuild.bat" %*     /Type:Full             /IAcceptLicenseTerms  ^
 | [SQL Configuration](Home#sql-configuration) |  |
 | [User Configuration](Home#user-configuration) |  |
 
-5) Complete the Residual Interactive Tasks given for [Main Instance Server Build](Main-Instance-Server-Build).
+5) Complete the [Residual Interactive Tasks](Main-Instance-Server-Build#residual-interactive-tasks) given for [Main Instance Server Build](Main-Instance-Server-Build).
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
