@@ -68,11 +68,12 @@ The following services are created as child services and therefore do not have t
 | SQL IS Cluster | SQL DB |
 
 ## Port Usage
-It is recommended that you use the default port number 1433 for all cluster instances.  If you use an alternative port number, it may be necessary to include the port number in the connection string (as shown below), even if this is the only clustered instance.  Yhis behaviour is different to a non-cluster single named instance install.
 
-* _Data Source=Server\Instance,port_ 
+It is recommended that you use the default port number 1433 for all cluster instances.  If you use an alternative port number, it may be necessary to include the port number in the connection string (as shown below), even if this is the only clustered instance.  This behaviour is different to a non-cluster single named instance install.
 
-* _Data Source=PDGB01SQLC01DB\HR,50344_
+> _Data Source=Server\Instance,port_ 
+
+> _Data Source=PDGB01SQLC01DB\HR,50344_
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
