@@ -49,7 +49,7 @@ If explicit assignment is needed, this is done by using the _/ClusxxIPSuffix:_ p
 | /ClusDTCIPSuffix: | IP suffix for MSDTC Cluster |
 | /ClusRSIPSuffix: | IP suffix for SQL RS Cluster |
 
-Only the last portion of the address is given, as the remaining portions of the address are inherited from the Windows Cluster address.  The table below shows some examples of using these parameters:
+Only the last portion of the address needs to be given, as the remaining portions of the address are inherited from the Windows Cluster address.  The table below shows some examples of using these parameters:
 
 | Object Type | IP Format | Inherited Adress | Explicit Assignment |
 --- | --- | --- | ---
