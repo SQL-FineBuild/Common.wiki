@@ -57,13 +57,11 @@ CALL "SqlFineBuild.bat" %*     /Type:Full             /IAcceptLicenseTerms  ^
 ```
    Notes:
 
-   a) The syntax for all parameters prior to /ACTION: are identical to the SQLFineServer script.  See [Main Instance Server Build](Main-Instance-Server-Build) for more information about these parameters.
+   a) The syntax for all parameters are identical to the SQLFineServer script.  See [Main Instance Server Build](Main-Instance-Server-Build) for more information about these parameters.
 
-   b) The syntax for the /ACTION: parameter and all subsequent parameters is given in BOL.
+   b) If the first cluster is to be installed as a named instance, add a /Instance: parameter giving the instance name.
 
-   c) If the first cluster is to be installed as a named instance, add a /Instance: parameter giving the instance name.
-
-   d) The /SQLDOMAINGROUP:, /AGTDOMAINGROUP: and /ASDOMAINGROUP: parameters are required when installing on Windows 2003, but are optional if installing SQL Server 2008 or above on Windows 2008 or above.  If these parameters are supplied, then:
+   c) The /SQLDOMAINGROUP:, /AGTDOMAINGROUP: and /ASDOMAINGROUP: parameters are required when installing on Windows 2003, but are optional if installing SQL Server 2008 or above on Windows 2008 or above.  If these parameters are supplied, then:
 
    The SQL Server service account must be a member of the /SQLDOMAINGROUP: group.
 
@@ -71,31 +69,31 @@ CALL "SqlFineBuild.bat" %*     /Type:Full             /IAcceptLicenseTerms  ^
 
    The SSAS service account must be a member of the /ASDOMAINGROUP: group.
 
-   e) The /ADMINPASSWORD: parameter required when installing a SQL2005 cluster, but for all installs it will allow SQL FineBuild to log on automatically after a reboot.  This parameter must contain the password of the account running the install.
+   d) The /ADMINPASSWORD: parameter required when installing a SQL2005 cluster, but for all installs it will allow SQL FineBuild to log on automatically after a reboot.  This parameter must contain the password of the account running the install.
 
-   f) **SQL 2005 Only** If you are installing a SQL 2005 Cluster on Windows 2008 or Windows 2008 R2 then the following message will appear.  Click _OK_ to continue.  The message is produced because the SQL2005 Full Text service is dependent on the _NTLMSSP_ service which does not exist on Windows 2008 or above, but this problem is automatically fixed at a later stage in SQL FineBuild.
+   e) **SQL 2005 Only** If you are installing a SQL 2005 Cluster on Windows 2008 or Windows 2008 R2 then the following message will appear.  Click _OK_ to continue.  The message is produced because the SQL2005 Full Text service is dependent on the _NTLMSSP_ service which does not exist on Windows 2008 or above, but this problem is automatically fixed at a later stage in SQL FineBuild.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/SQLServerClusterInstall/SQL2005ClusterError.png|alt=Resources Not Online]]
 
-   g) If you are installing on to Windows 2008 R2 Core then SQL FineBuild will add the following parameter if it is needed:
+   f) If you are installing on to Windows 2008 R2 Core then SQL FineBuild will add the following parameter if it is needed:
 
-   > /Options:"/SkipRules=Cluster_VerifyForErrors"
+   ```/Options:"/SkipRules=Cluster_VerifyForErrors"```
 
 4) The sequence of install activity is given below.  Only those tasks valid for the Windows version and the SQL Server version being installed will be performed.
 
-| Item | Comment |
---- | ---
-| [Install Preparation](Home#install-preparation) | Server preparation tasks |
-| [Install SQL Pre Install Tasks](Home#install-sql-pre-install-tasks) | SQL Server Pre-Requisite tasks |
-| Install SQL Server DB Engine Cluster | |
-| Install SSAS Cluster | |
-| Install SSRS Cluster | |
-| Install Non-Clustered Components | |
-| [Install SQL Post Install Tasks](Home#install-sql-post-install-tasks) | SQL Server Post-Requisite tasks |
-| [SQL Fixes Install](Home#sql-fixes-install) |  |
-| [Extra Components Install](Home#extra-components-install) |  |
-| [SQL Configuration](Home#sql-configuration) |  |
-| [User Configuration](Home#user-configuration) |  |
+   | Item | Comment |
+   --- | ---
+   | [Install Preparation](Home#install-preparation) | Server preparation tasks |
+   | [Install SQL Pre Install Tasks](Home#install-sql-pre-install-tasks) | SQL Server Pre-Requisite tasks |
+   | Install SQL Server DB Engine Cluster | |
+   | Install SSAS Cluster | |
+   | Install SSRS Cluster | |
+   | Install Non-Clustered Components | |
+   | [Install SQL Post Install Tasks](Home#install-sql-post-install-tasks) | SQL Server Post-Requisite tasks |
+   | [SQL Fixes Install](Home#sql-fixes-install) |  |
+   | [Extra Components Install](Home#extra-components-install) |  |
+   | [SQL Configuration](Home#sql-configuration) |  |
+   | [User Configuration](Home#user-configuration) |  |
 
 5) Complete the [Residual Interactive Tasks](Main-Instance-Server-Build#residual-interactive-tasks) given for [Main Instance Server Build](Main-Instance-Server-Build).
 
