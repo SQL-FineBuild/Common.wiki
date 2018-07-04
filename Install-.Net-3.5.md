@@ -1,0 +1,167 @@
+| Previous [Install .Net 2.0](Install-.Net-2.0) | [Manual Install](#manual-.net-3.5-install) | [Install IIS](Install-IIS) Next |
+--- | --- | ---
+
+FineBuild can install and configure .Net 3.5 as part of the SQL Server install process.
+
+All versions of SQL Server above SQL2005 need .Net 3.5, and SQL2012 and above need further versions of .Net. It is recommended that you always Install .Net 3.5 and all possible following versions of .Net as this will avoid potential issues if you decide you need it at a later date. It is therefore recommended that you also [Install .Net 4.0](Install-.Net-4.0) at this time.
+
+For some editions of SQL Server or versions of Windows the install media for .Net 3.5 must be downloaded, for others the install media is included. The table below shows when you must do a download.
+
+| Operating system | SQL Server Version | Express Edition | Other Editions |
+--- | --- | --- | ---
+| [Windows 2016 or Windows 10](#download-for-windows-2016-or-windows-10) | any | **Download** | **Download** |
+| [Windows 2012 R2 or Windows 8.1](#download-for-windows-2012-r2-or-windows-8.1) | any | **Download** | **Download** |
+| [Windows 2012 or Windows 8](#download-for-windows-2012-or-windows-8) | any | **Download** | **Download** |
+| [Windows 2008 R2 or Windows 7](#download-for-windows-2008-r2-or-windows-7) | any | Included | Included |
+| [Windows 2008 or below](#download-for-windows-2008-or-below) | SQL2012 | **Download** | **Download** |
+| | SQL2008 R2 | **Download** | Included |
+| | SQL 2008 | **Download** | Included |
+| | SQL 2005 | **Download** | **Download** |
+
+### Download for Windows 2016 or Windows 10
+
+This covers Windows 10 and Windows 2016.
+
+1) Obtain a copy of the Windows 10 install media. This can be the free [Technical Preview](https://windows.microsoft.com/en-gb/windows/preview-iso) ISO media.
+
+2) Create a sub-folder of _Additional Components\Redist_ called SXS
+
+3) Mount the DVD containing the Windows 2016 or Windows 10 install media
+
+4) Copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+
+The SXS folder contents for Windows 2016 is different to that for Windows 2012 R2 and earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
+
+### Download for Windows 2012 R2 or Windows 8.1
+
+This covers Windows 8.1 and Windows 2012 R2
+
+1) Obtain a copy of the Windows 2012 R2 install media. This can be the free [Evaluation Edition](http://technet.microsoft.com/en-gb/evalcenter/dn205286.aspx) ISO media.
+
+If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
+
+2) Create a sub-folder of _Additional Components\Redist_ called SXS
+
+3) Mount the DVD containing the Windows 2012 R2 or Windows 8.1 install media
+
+4) Copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+
+Copy the SXS folder for 32-bit Windows 8.1 first, followed by the SXS folder for 64-bit Windows 8.1 or Windows 2012 R2\. Allow the 64-bit media to overwrite any 32-bit files. If you do not need to install on 32-bit Windows 8.1 then there is no need to copy the 32-bit SXS file.
+
+Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and it is easier to copy all files than to select just the ones needed. The SXS folders for Windows 2012 R2 are different to those for Windows 2012 and can co-exist within the same FineBuild \SXS folder.
+
+### Download for Windows 2012 or Windows 8
+
+This covers Windows 8 and Windows 2012
+
+1) Obtain a copy of the Windows 2012 install media. This can be the free [Evaluation Edition](http://technet.microsoft.com/en-gb/evalcenter/hh670538.aspx) ISO media.
+
+If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
+
+2) Create a sub-folder of _Additional Components\Redist_ called SXS
+
+3) Mount the DVD containing the Windows 2012 or Windows 8 install media
+
+4) Copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+
+Copy the SXS folder for 32-bit Windows 8 first, followed by the SXS folder for 64-bit Windows 8 or Windows 2012\. Allow the 64-bit media to overwrite any 32-bit files. If you do not need to install on 32-bit Windows 8 then there is no need to copy the 32-bit SXS file.
+
+Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and it is easier to copy all files than to select just the ones needed. The SXS folders for Windows 2012 are different to those for Windows 2012 R2 and can co-exist within the same FineBuild \SXS folder.
+
+### Download for Windows 2008 R2 or Windows 7
+
+If you are installing on Windows 2008 R2 or Windows 7, FineBuild will always install .Net 3.5 using the media included with Windows. No download is needed.
+
+### Download for Windows 2008 or below
+
+This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
+
+1) Obtain a copy of any SQL Server 2008 or SQL Server 2008 R2 server edition media. This can be the free [Evaluation Edition](http://www.microsoft.com/en-us/download/details.aspx?id=6362) media.
+
+2) Copy the following folder containing the .Net 3.5 media
+
+   | Version | Source | Destination |
+   --- | --- | ---
+   | SQL 2008 | \x86\redist\DotNetFrameworks | Additional Components\Redist |
+   | SQL 2008 R2 | \redist\DotNetFrameworks | Additional Components\Redist |
+
+## FineBuild .Net 3.5 Install
+
+Automated silent installation of .Net 3.5 is performed by Process Id **2AF**. FineBuild will always install .Net 3.5 if the install media is available.
+
+[Top](Install-.Net-3.5)
+
+----
+
+## Manual .Net 3.5 Install
+
+The following steps show what you would have to do to install .Net 3.5 manually. FineBuild does all of this work for you automatically.
+
+* [Manual Install for Windows 2012, Windows 8 or above](#manual-install-for-windows-2012,-windows-8-or-above)
+* [Manual Install for Windows 2008 R2 or Windows 7](#manual-install-for-windows-2008-r2-or-windows-7)
+* [Manual Install for Windows 2008 and Below](#manual-install-for-windows-2008-and-below)
+
+### Manual Install for Windows 2012, Windows 8 or above
+
+This covers Windows 8, Windows 8.1, Windows 2012 and Windows 2012 R2
+
+1) Run the following command, using the relevant file name in place of _Additional Components_
+```
+   DISM.EXE /online /enable-feature /featurename:NetFX3 /All /Source:_Additional Components_\redist\sxs /LimitAccess
+```
+[Top](Install-.Net-3.5)
+
+### Manual Install for Windows 2008 R2 or Windows 7
+
+1) If you are running on Windows 2008 R2 Server Core, then run the following commands:
+```
+   OCSetup "NetFx2-ServerCore"
+   OCSetup "NetFx3-ServerCore"
+   OCSetup "ServerCore-WOW64"
+   OCSetup "NetFx2-ServerCore-WOW64"
+   OCSetup "NetFx3-ServerCore-WOW64"
+```
+2) If you are running on Windows 2008 R2 desktop or on Windows 7, then run the following command:
+```
+   OCSetup "NetFx3"
+```
+[Top](Install-.Net-3.5)
+
+### Manual Install for Windows 2008 and Below
+
+This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
+
+1) Navigate to the install media and double-click on the following file:
+
+   | System | File Location |
+   --- | ---
+   | Express Edition | Additional Components\Redist\DotNetFrameworks\dotNetFx35setup.exe |
+   | SQL 2008 Server editions | SQLMedia\x86\redist\DotNetFrameworks\dotNetFx35setup.exe |
+   | SQL 2008 R2 Server editions | SQLMedia\x86\redist\DotNetFrameworks\dotNetFx35setup.exe |
+
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Explorer.png|alt=Explorer]]
+
+2) If the .Net framework needs to be installed or upgraded the following window is displayed. Click _OK_ to continue.
+
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Notice.png|alt=Notice]]
+
+3) The following message may be displayed:
+
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Loading.png|alt=Loading]]
+
+4) Accept the End User License Agreement, and then click _Install_ to continue.
+
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/License.png|alt=License]]
+
+5) The Download and Install Progress window is displayed. All components are included in the install media, so nothing is downloaded.
+
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Progress.png|alt=Progress]]
+
+6) The Setup Complete window is displayed when the .Net upgrade is complete. Click _Exit_ to continue.
+
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Complete.png|alt=Complete]]
+
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018. [License and Acknowledgements](License-and-Acknowledgements)
+
+| Previous [Install .Net 2.0](Install-.Net-2.0) | [Top](Install-.Net-3.5) | [Install IIS](Install-IIS) Next |
+--- | --- | ---
