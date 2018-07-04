@@ -1,4 +1,4 @@
-| Previous [Install .Net 2.0](Install-.Net-2.0) | [Manual Install](#manual-.net-3.5-install) | [Install IIS](Install-IIS) Next |
+| Previous [Install .Net 2.0](Install-.Net-2.0) | [Manual Install](#manual-net-35-install) | [Install IIS](Install-IIS) Next |
 --- | --- | ---
 
 FineBuild can install and configure .Net 3.5 as part of the SQL Server install process.
@@ -8,9 +8,9 @@ All versions of SQL Server above SQL2005 need .Net 3.5, and SQL2012 and above ne
 For some editions of SQL Server or versions of Windows the install media for .Net 3.5 must be downloaded, for others the install media is included. The table below shows when you must do a download.
 
 | Operating system | SQL Server Version | Express Edition | Other Editions |
---- | --- | --- | ---
+--- | :---: | :---: | :---:
 | [Windows 2016 or Windows 10](#download-for-windows-2016-or-windows-10) | any | **Download** | **Download** |
-| [Windows 2012 R2 or Windows 8.1](#download-for-windows-2012-r2-or-windows-8.1) | any | **Download** | **Download** |
+| [Windows 2012 R2 or Windows 8.1](#download-for-windows-2012-r2-or-windows-81) | any | **Download** | **Download** |
 | [Windows 2012 or Windows 8](#download-for-windows-2012-or-windows-8) | any | **Download** | **Download** |
 | [Windows 2008 R2 or Windows 7](#download-for-windows-2008-r2-or-windows-7) | any | Included | Included |
 | [Windows 2008 or below](#download-for-windows-2008-or-below) | SQL2012 | **Download** | **Download** |
@@ -22,7 +22,7 @@ For some editions of SQL Server or versions of Windows the install media for .Ne
 
 This covers Windows 10 and Windows 2016.
 
-1) Obtain a copy of the Windows 10 install media. This can be the free [Technical Preview](https://windows.microsoft.com/en-gb/windows/preview-iso) ISO media.
+1) Obtain a copy of the Windows 10 install media. This can via the [Windows 10 Download Tool](https://www.microsoft.com/en-gb/software-download/windows10).
 
 2) Create a sub-folder of _Additional Components\Redist_ called SXS
 
@@ -36,7 +36,7 @@ The SXS folder contents for Windows 2016 is different to that for Windows 2012 R
 
 This covers Windows 8.1 and Windows 2012 R2
 
-1) Obtain a copy of the Windows 2012 R2 install media. This can be the free [Evaluation Edition](http://technet.microsoft.com/en-gb/evalcenter/dn205286.aspx) ISO media.
+1) Obtain a copy of the Windows 2012 R2 install media. This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012) ISO media.
 
 If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
 
@@ -54,7 +54,7 @@ Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and 
 
 This covers Windows 8 and Windows 2012
 
-1) Obtain a copy of the Windows 2012 install media. This can be the free [Evaluation Edition](http://technet.microsoft.com/en-gb/evalcenter/hh670538.aspx) ISO media.
+1) Obtain a copy of the Windows 2012 install media. This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012-r2) ISO media.
 
 If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
 
@@ -76,7 +76,7 @@ If you are installing on Windows 2008 R2 or Windows 7, FineBuild will always ins
 
 This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
 
-1) Obtain a copy of any SQL Server 2008 or SQL Server 2008 R2 server edition media. This can be the free [Evaluation Edition](http://www.microsoft.com/en-us/download/details.aspx?id=6362) media.
+1) Obtain a copy of any [SQL Server 2008](https://www.microsoft.com/en-us/download/details.aspx?id=1279) or [SQL Server 2008 R2](https://www.microsoft.com/en-us/download/details.aspx?id=26113) media.
 
 2) Copy the following folder containing the .Net 3.5 media
 
@@ -97,7 +97,7 @@ Automated silent installation of .Net 3.5 is performed by Process Id **2AF**. Fi
 
 The following steps show what you would have to do to install .Net 3.5 manually. FineBuild does all of this work for you automatically.
 
-* [Manual Install for Windows 2012, Windows 8 or above](#manual-install-for-windows-2012,-windows-8-or-above)
+* [Manual Install for Windows 2012, Windows 8 or above](#manual-install-for-windows-2012-windows-8-or-above)
 * [Manual Install for Windows 2008 R2 or Windows 7](#manual-install-for-windows-2008-r2-or-windows-7)
 * [Manual Install for Windows 2008 and Below](#manual-install-for-windows-2008-and-below)
 
@@ -133,7 +133,7 @@ This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
 
 1) Navigate to the install media and double-click on the following file:
 
-   | System | File Location |
+   | SQL Version | File Location |
    --- | ---
    | Express Edition | Additional Components\Redist\DotNetFrameworks\dotNetFx35setup.exe |
    | SQL 2008 Server editions | SQLMedia\x86\redist\DotNetFrameworks\dotNetFx35setup.exe |
