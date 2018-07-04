@@ -7,9 +7,16 @@ The current version of SQL FineBuild does not yet give full compliance to any gi
 ## FineBuild Security Compliance
 The Security Compliance configuration will enforce the processing below.  The items are listed in alphabetical order, not the order in which they are processed by SQL FineBuild.
 
-| Parameter | Build | SQL2005 | SQL2008 | SQL2008 R2 | SQL2012 | SQL2014 | SQL2016 | SQL2017 |
---- | --- | --- | --- | --- | --- | --- | --- | ---
-| SetupCompliance | any | No | No | No | No | No | No | No |
+| SQL Version | Parameter | Default Value |
+--- | --- | :---:
+| SQL2019 | /SetupCompliance: | No |
+| SQL2017 | /SetupCompliance: | No |
+| SQL2016 | /SetupCompliance: | No |
+| SQL2014 | /SetupCompliance: | No |
+| SQL2012 | /SetupCompliance: | No |
+| SQL2008R2 | /SetupCompliance: | No |
+| SQL2008 | /SetupCompliance: | No |
+| SQL2005 | /SetupCompliance: | No |
 
 If the _/SetupCompliance:_ parameter parameter has a value of YES, the following options are enforced:
 
@@ -39,8 +46,8 @@ If the _/SetupCompliance:_ parameter parameter has a value of YES, the following
 The following items are disabled, except for a [Workstation Build](Workstation-Build) or a [Client Tools Only Build](Client-Tools-Only-Build)
 
 | Parameter | Value |
---- | ---
-| SetupSQLTools | NO |
+--- | :---:
+| SetupSQLTools | No |
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2016 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
