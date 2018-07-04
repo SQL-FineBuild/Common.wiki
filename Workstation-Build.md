@@ -1,13 +1,7 @@
 | Previous [Additional Named Instance Server Build](Additional-Named-Instance-Server-Build) | [Client Tools Only Build](Client-Tools-Only-Build) Next |
 --- | ---
 
-This is the normal build for SQL Server database server machines. The components are installed on multiple disks as described in the [/Vol... Parameters](FineBuild-Run-Time-Parameters#/vol...-parameters). All services needing access to the network are run using specified [SQL Service Accounts](SQL-Service-Accounts).
-
-To install an additional named instance to a server, please see [FineBuild Additional Named Instance Server Build](FineBuild-Additional-Named-Instance-Server-Build).
-
-Details for installing SQL Server in a Windows Cluster are given in [SQL Server Cluster Install](SQL-Server-Cluster-Install).
-
-This Build can also be used to upgrade a SQL instance. Upgrades from SQL Server 2000 onwards are supported, depending on the capabilities of the version being upgraded to.
+This is the normal build for SQL Server on a single-disk workstation.
 
 ## Build Contents
 
@@ -22,8 +16,9 @@ This build will contain the following components:
 * Service Pack and/or Cumulative Update
 * Legacy Components
 * Server-based Community Routines
+* SSQL Server Tools
 
-This Build can optionally install the following components, where valid for the SQL Edition:
+This Build can optionally install the following components if additional parameters are supplied, where valid for the SQL Edition:
 
 * Data Quality Services
 * Master Data Services
@@ -32,13 +27,10 @@ This Build can optionally install the following components, where valid for the 
 * R Services
 * Python
 * StreamInsight
-* SSQL Server Tools
 
-## The SQLFineServer File
+## The SQLFineWorkstation File
 
-The _SQLFineServer.bat_ file should be used to install a main instance of SQL Server on to a multi-disk server. This file is not intended for use with Express Edition.
-
-The drive letters used as examples in the rest of this document relate to those used in the example below.
+The _SQLFineWorkstation.bat_ file should be used to install an instance of SQL Server on to a single-disk workstation.
 
 ### Preparation
 
@@ -46,49 +38,22 @@ The drive letters used as examples in the rest of this document relate to those 
 
 2) Complete all the non-automated processes described in [Install Preparation](Home#install-preparation). The automated portions of _Install Preparation_ will be performed by the SQLFineServer script.
 
-3) Take a copy of the SQLFineServer.bat file and change the account names and passwords as required for your site. The main options for this file are described below.
+3) Take a copy of the SQLFineWorkstation.bat file and add any account names and passwords required for your site.
 
-4) Run the FineBuild install by using your copy of SQLFineServer.bat. If .Net 3.5 SP1 has not already been installed on your server, a reboot may be performed after this has been installed. FineBuild will continue automatically after you logon following the reboot.
+4) Run the FineBuild install by using your copy of SQLFineWorkstation.bat. In most cases reboots will be performed during the install. FineBuild will continue automatically after you logon following the reboot.
 
 ### Syntax and Options
 
-See [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) for details of the colours used in the code example and other syntax details.
+See [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) for details of other syntax details.
 ```
 REM Copyright © 2008 - 2014 Edward Vassie.  Distributed under Ms-Pl License
 REM
-CALL "SqlFineBuild.bat" %*     /Type:Full                  /IAcceptLicenseTerms    ^
- /SAPWD:"UseAL0ngPa55phrase!"  ^
- /GroupDBA:"GBGGDBAS01"        /GroupDBANonSA:"GBGGDBAN01"                         ^
- /DrvProg:C                    ^
- /DrvBackup:I /DrvData:JF /DrvDataFT:F /DrvLog:KG /DrvTemp:T                       ^
- /SQLSVCAccount:"ROOT\ServGB_SQLDB_0001"                                           ^
-   /SQLSVCPassword:"Argyt$6hsGGWMP894s4Gw2b73GS2o0"                                ^
- /AGTSVCACCOUNT:"ROOT\ServGB_SQLAG_0001"                                           ^
-   /AGTSVCPASSWORD:"F6tbmd*nf!dfGFrcQnm84g4K7zwq2j"                                ^
- /ASSVCACCOUNT:"ROOT\ServGB_SQLAS_0001"                                            ^
-   /ASSVCPASSWORD:"kE44bmutFGS579*bssJW84f=Rb6ehj"                                 ^
- /FTSVCACCOUNT:"ROOT\ServGB_SQLFT_0001"                                            ^
-   /FTSVCPASSWORD:"w$Yhfb84nmkl5r*hsdFR7yNs2$ynd6"                                 ^
- /ISSVCACCOUNT:"ROOT\ServGB_SQLIS_0001"                                            ^
-   /ISSVCPASSWORD:"bSHG5iuf9DFF#dw2!F5sKSIw43tnb7"                                 ^
- /RSSVCACCOUNT:"ROOT\ServGB_SQLRS_0001"                                            ^
-   /RSSVCPASSWORD:"Orfd450!#DTWjn63hw45JDD873hk84"                                 ^
- /BROWSERSVCACCOUNT:"ROOT\ServGB_SQLBR_0001"                                       ^
-   /BROWSERSVCPASSWORD:"w#d6gh*ge$dvnHHq1knbtd$Wd68Zj9"                            ^
- /SetupCmdShell:Yes          ^
- /CmdshellAccount:"ROOT\AppGB_SQLCS_0001"                                          ^
-   /CmdshellPassword:"j25Fb*ef$36ySIyBW7hZ"                                        ^
- /SETUPRSEXEC:Yes            ^
- /RSEXECACCOUNT:"PROD\APPGB_SQLRS_0001"                                            ^
-   /RSEXECPASSWORD:"Prf53g#fdf$Efbv8QGH3"
+CALL "SQLFineBuild.bat" %*     /Type:Workstation             /IAcceptLicenseTerms          ^
+ /SAPWD:"UseAL0ngPa55phrase!"  /GroupDBA:"GBGGDBAS01"
 ```
-If the values for the various accounts and passwords are not given, they will default to the values provided for the SQL Server service account (apart from the /BROWSERSVCACCOUNT: and /FTSVCACCOUNT: values which default to the local NETWORK SERVICE account).
+If no parameters are given for accounts and passwords, they will default to Vitrual Accounts for installs on Windows 2012 and above, or NETWORK SERVICE for installs on older versions of Windows.
 
 All passwords should comply with site standards for complexity, and it is recommended that service account passwords are at least 30 characters long. All passwords should be stored in the [DBA Password Store](DBA-Password-Store)
-
-The ConfigCmdShell keyword controls the configuration of the proxy account to be used if xp_cmdshell is to be run by users who do not have Sysadmin authority within SQL Server. If the value of /CONFIGCMDSHELL: is YES, then the /CMDSHELLACCOUNT: and /CMDSHELLPASSWORD: keywords are required. If you do not require the xp_cmdshell proxy, then remove these keywords.
-
-The /RSEXECACCOUNT: and /RSEXECPASSWORD: keywords specify the Report Services unattended execution account. If this is not required then remove these keywords.
 
 ### Residual Interactive Tasks
 
@@ -110,7 +75,7 @@ The following tasks must be completed manually after the completion of the FineB
 
 ### Install Processing
 
-Details of the install processing for each version of SQL Server can be found in [FineBuild Main Instance Server Build](FineBuild-Main-Instance-Server-Build)
+Details of the install processing for each version of SQL Server can be found in [FineBuild Workstation Build](FineBuild-Workstation-Build)
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018. [License and Acknowledgements](License-and-Acknowledgements)
 
