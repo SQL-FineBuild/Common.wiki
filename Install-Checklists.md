@@ -8,7 +8,7 @@ The [Parameter Inventory](Parameter-Inventory) describes a large number of possi
 | Item | Comment |
 --- | ---
 | [SQL DB Checklist](SQL-DB-Checklist) | Checklist for installing SQL Server database engine and associated components |
-| SQL AS Checklist | |
+| [SQL AS Checklist](SQL-AS-Checklist) | Checklist for installing Analysis Services |
 | SQL RS Checklist | |
 | SQL Tools Checklist | |
 | Miscellaneous Checklist | |
