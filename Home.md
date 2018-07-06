@@ -27,6 +27,7 @@ The SQL FineBuild Wiki is divided into the following sections:
 | Apply SQL Server SP or CU | Apply SP or CU after SQL Server has been installed |
 | [SQL Server Cluster Install](SQL-Server-Cluster-Install) | Install SQL Server as a Cluster |
 | [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | Deploying SQL Server across your organisation |
+| [Install Checklists](Install-Checklists} | Checklists to help selecting the right parameters for your install |
 | [Non-English Versions Of SQL Server](Non-English-Versions-Of-SQL-Server) | Installing non-English versions of SQL Server |
 | [Security Compliance](Security-Compliance) | Compliance to common security standards |
 | [FineBuild Components Inventory](FineBuild-Components-Inventory) | List of all the SQL FineBuild components |
@@ -148,7 +149,6 @@ The following items are performed after the SQL Server install
 | [Install Visual Studio 2010 SP1](Install-Visual-Studio-2010-SP1) | Install VS 2010 SP1 if SQL2012 or SQL2014 is installed |
 | Setup SSMS | Setup SQL 2016 SSMS |
 | Install Windows 2012 R2 KB2862966 | Cyptography update for Windows 2012 R2 |
-| Setup PolyBase Cluster | Create PolyBase cluster |
 | [Setup SSIS Cluster](Setup-SSIS-Cluster) | Create SSIS cluster |
 | [Setup Cluster Bindings](Setup-Cluster-Bindings) | Cluster post-install configuration |
 | [Post-Install Reboot](Post-Install-Reboot) | Reboot if needed after SQL Server and post-requisites installed |
