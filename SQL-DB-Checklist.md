@@ -14,15 +14,15 @@ The parameters are divided into the following sections:
 
 | Item | Comment |
 --- | ---
-| [Basic Install](#basic-install) | Parameters needed to do a basic SQL DB Install |
-| [Cluster Install](#cluster-install) | Parameters needed to added for a SQL Cluster Install |
-| [Always On Provisioning](#always-on-provisioning) | Parameters needed to provision Always On |
-| [SQL Agent Provisioning](#always-on-provisioning) | Parameters needed to provision Always On |
-| [Account Provisioning](#always-on-provisioning) | Parameters needed to provision Always On |
-| [Database Mail Provisioning](#always-on-provisioning) | Parameters needed to provision Always On |
-| [Database Maintenance Provisioning](#database-maintenance-provisioning) | Parameters needed to provision Database Maintenance |
-| [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning) | Parameters needed for MSDTC |
-| [Minor Services Provisioning](#minor-services-provisioning) | Parameters needed to provision various minor services |
+| [Basic Install](#basic-install) | Parameters that can be used to do a basic SQL DB Install |
+| [Cluster Install](#cluster-install) | Parameters that can be added for a SQL Cluster Install |
+| [Always On Provisioning](#always-on-provisioning) | Parameters that can be added to provision Always On |
+| [SQL Agent Provisioning](#always-on-provisioning) | Parameters that can be added to provision SQL Agent |
+| [Account Provisioning](#always-on-provisioning) | Parameters that can be added to provision Always On |
+| [Database Mail Provisioning](#always-on-provisioning) | Parameters that can be added to provision Database Mail |
+| [Database Maintenance Provisioning](#database-maintenance-provisioning) | Parameters that can be added to provision Database Maintenance |
+| [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning) | Parameters that can be added to provision MSDTC |
+| [Minor Services Provisioning](#minor-services-provisioning) | Parameters that can be added to provision various minor services |
 
 ## Basic Install
 
@@ -182,7 +182,7 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 
 ## Minor Services Provisioning
 
-This section shows the parameters you need to add to the basic install in order to provision for the items below:
+This section shows the parameters you can add to the basic install in order to provision for the items below:
 
 1. Distributed Replay Provisioning
 
@@ -237,7 +237,6 @@ This section shows the parameters you need to add to the basic install in order 
    | /SetupDistributor: | No | Setup SL Server Replication |
    | /DistributorDatabase: | Distribution | Name of Replication Distribution database |
    | /DistributorPassword: | (saPwd) | Password for Replication Distribution |
-
 
 ## Special Situations
 
