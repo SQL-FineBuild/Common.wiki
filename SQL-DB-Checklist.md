@@ -17,9 +17,9 @@ The parameters are divided into the following sections:
 | [Basic Install](#basic-install) | Parameters that can be used to do a basic SQL DB Install |
 | [Cluster Install](#cluster-install) | Parameters that can be added for a SQL Cluster Install |
 | [Always On Provisioning](#always-on-provisioning) | Parameters that can be added to provision Always On |
-| [SQL Agent Provisioning](#always-on-provisioning) | Parameters that can be added to provision SQL Agent |
-| [Account Provisioning](#always-on-provisioning) | Parameters that can be added to provision Always On |
-| [Database Mail Provisioning](#always-on-provisioning) | Parameters that can be added to provision Database Mail |
+| [SQL Agent Provisioning](#sql-agent-provisioning) | Parameters that can be added to provision SQL Agent |
+| [Account Provisioning](#account-provisioning) | Parameters that can be added to provision Always On |
+| [Database Mail Provisioning](#database-mail-provisioning) | Parameters that can be added to provision Database Mail |
 | [Database Maintenance Provisioning](#database-maintenance-provisioning) | Parameters that can be added to provision Database Maintenance |
 | [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning) | Parameters that can be added to provision MSDTC |
 | [Minor Services Provisioning](#minor-services-provisioning) | Parameters that can be added to provision various minor services |
@@ -31,8 +31,18 @@ The table below shows the parameters that are most commonly used with a SQL DB I
 | Parameter | Default | Comment |
 --- | --- | --- 
 | /SetupSQLDB: | No | Set to YES to install SQL Database Engine |
+| /Instance: | MSSQLSERVER | Name of SQL Instance to install |
 | /saPwd: | (none) |  Provide your password for the _sa_ account |
 | /SecurityMode: | (none) | Security Mode of SQL Server |
+| /SqlSvcAccount: | (none) | Name of SQL DB Service Account |
+| /SqlSvcPassword: | (none) | Password for SQL DB Service Account |
+| /AgtSvcAccount: | (none) | Name of SQL Agent Service Account |
+| /AgtSvcPassword: | (none) | Password for SQL Agent Service Account |
+| /SqlTempdbFileCount: | (calculated) | Number of files for tempdb |
+| /SqlTempdbFileSize: | 200 MB | Size of tempdb data files |
+| /SqlTempdbLogFileSize: | 50 MB | Size of tempdb log file |
+
+You should also consider the [Vol Parameters](FineBuild-Run-Time-Parameters#vol-parameters)
 
 The table below shows the parameters that can normally be left at their default values for a SQL DB Install
 
@@ -66,8 +76,20 @@ The table below shows the parameters that can normally be left at their default 
 | /spConfigureRemoteAdminConnections: | 1 | Enable Remote Management of SQL Server |
 | /spConfigureRemoteProcTrans: | 0 | Enable MSDTC support for Remote Procedure execution |
 | /saName: | sa | New name of sa account |
-| /SetupFT: | Yes | Setup SQL Server Full Text support |
+| /SetupFT: | Yes | Configure SQL Server Full Text support |
 | /SetupGovernor: | (none) | Setup Resource Governor |
+| /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
+| /SQLOperator: | SQL Alerts | Default Operator name for Alert notification |
+| /SPLevel: | (see text) | Desired Service Pack Level.  Varies dependent on SQL Version |
+| /SPCULevel: | (see text) | Desired Cumulative Update Level.  Varies dependent on SQL Version, but not relevant for SQL 2012 and above |
+| /SQLProgDir: | Microsoft SQL Server | High-level folder name for SQL Server programs |
+| /SQMReporting: | 0 | ??? |
+| /TCPEnabled: | 1 | Enable TCP Protocol |
+| /TCPPort: | 1433 | Port for SQL Server |
+| /TCPPortDAC: | 1434 | Port for SQL Server DAC |
+| /PathSQLSP: | ..\Service Packs | Path to Service Packs folder |
+| /BrowserSvcAccount: | (none) | Name of SQL Browser Service Account |
+| /BrowserSvcPassword: | (none) | Password for SQL Browser Service Account |
 
 [Top](SQL-DB-Checklist)
 
@@ -83,14 +105,15 @@ The table below shows the parameters that are most commonly used with a SQL Serv
 --- | --- | ---
 | /SetupSQLDBCluster: | No | Set to YES to install a SQL Server DB Engine Cluster |
 | /SetupAPCluster: | No | Enforce Active/Passive cluster configuration |
-| /AgtClusterGroup: | (none) | (SQL2005 only) ?? |
-| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume 
+| /AgtClusterGroup: | (none) | (SQL2005 only) Local Group holding SQL Agent Service Accounts (Mandatory) |
+| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
+| /SQLClusterGroup: | (none) | (SQL2005 only) Local Group holding SQL DB Service Accounts (Mandatory) |
 
 The table below shows the parameters that can normally be left at their default values for a SQL Server Cluster Install
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /AgtDomainGroup: | (none) | (SQL2008 and above) ??? |
+| /AgtDomainGroup: | (none) | (SQL2008 and above) Local Group holding SQL Agent Service Accounts (Optional) |
 | /ClusterTCP: | IPv4 | Default type of IP address to use for SQL DB Cluster |
 | /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
 | /ClusDBSuffix: | DB | Suffix added to Windows Cluster Name to form the DB Engine Cluster Name |
@@ -98,6 +121,12 @@ The table below shows the parameters that can normally be left at their default 
 | /NetNameSource: | CLUSTER | Source of names to be assigned to Network Adaptors |
 | /PreferredOwner: | (none) | Preferred Server to own Cluster Roles |
 | /SetupClusterShares: | No | Setup Shares for Cluster Volumes |
+| /SQLDomainGroup: | (none) | (SQL2008 and above) Local Group holding SQL DB Service Accounts (Optional) |
+| /ClusterNameSQL: | (calculated) | Name of SQL DB Cluster |
+| /ClusterNameAO: | (calculated) | Name of Always On Cluster |
+| /ClusterNameFS: | (calculated) | Name of File Server Cluster |
+| /ClusAOIPSuffix: | (calculated) | TCP final octet for AO Cluster address |
+| /ClusDBIPSuffix: | (calculated) | TCP final octet for SQL DB Cluster address |
 
 [Top](SQL-DB-Checklist)
 
@@ -111,6 +140,9 @@ This section shows the parameters you need to add to the basic install in order 
 | /SetupAODB: | No | Add databases to Availability Group |
 | /EncryptAO: | AES | Encryption algorithm for Always On communications |
 | /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
+| /TCPPortAO: | 5022 | Port for Always On communication |
+| /ClusterNameAO: | (calculated) | Name of Always On Cluster |
+| /ClusAOIPSuffix: | (calculated) | TCP final octet for AO Cluster address |
 
 [Top](SQL-DB-Checklist)
 
@@ -130,8 +162,13 @@ This section shows the parameters you can add to the Basic Install in order to p
 
 | Parameter | Default | Comment |
 --- | --- | ---
+| /GroupDBA: | (none) | Name of DBA _sysadmin_ group |
+| /GroupDBANonSA: | (none) | Name of DBA non _sysadmin_ group |
 | /NumLogins: | 20 | Number of accounts to search for |
 | /SetupCmdShell: | No | Setup xp_cmdshell Proxy Account |
+| /CmdShellAccount: | (none) | Name of xp_Cmdshell Proxy Account |
+| /CmdShellPassword: | (none) | Password for xp_Cmdshell Proxy Account |
+| /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
 
 [Top](SQL-DB-Checklist) 
 
@@ -177,6 +214,8 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /SetupDTCCluster: | (none) | Setup MSDTC Cluster |
 | /SetupDTCNetAccess: | No | Setup MSDTC Network Access |
 | /DTCMultiInstance: | Yes | Create a dedicated MSDTC Cluster for each SQL DB Instance Cluster |
+| /TCPPortDTC | 13300 | Port for DTC communication |
+| /ClusDTCIPSuffix: | (calculated) | TCP final octet for DTC Cluster address |
 
 [Top](SQL-DB-Checklist)
 
@@ -190,6 +229,10 @@ This section shows the parameters you can add to the basic install in order to p
    --- | --- | --- 
    | /SetupDRUCLT: | Yes | Setup Distributed Replay Client |
    | /SetupDRUCtlr: | (none) | Setup Distributed Replay Controller |
+   | /CltSvcAccount: | (none) | Name of Distributed Replay Client Service Account |
+   | /CltSvcPassword: | (none) | Password for Distributed Replay Client Service Account |
+   | /CtlrSvcAccount: | (none) | Name of Distributed Replay Controller Service Account |
+   | /CtlrSvcPassword: | (none) | Password for Distributed Replay Controller Service Account |
 
 1. Buffer Pool Extension
 
@@ -215,6 +258,11 @@ This section shows the parameters you can add to the basic install in order to p
    | Parameter | Default | Comment |
    --- | --- | ---
    | /SetupAnalytics: | (none) | Setup External Services |
+   | /SetupPython: | (none) | Install Python Services |
+   | /SetupRServer: | (none) | Install R Services |
+   | /SQLSharedMR: | Yes | Configure R Services to be shared with SQL Server |
+   | /ExtSvcAccount: | (none) | Name of External Services Service Account |
+   | /ExtSvcPassword: | (none) | Password for External Services Service Account |
 
 1. Management Data Warehouse
 
@@ -227,6 +275,7 @@ This section shows the parameters you can add to the basic install in order to p
 
    | Parameter | Default | Comment |
    --- | --- | ---
+   | /SetupPolyBase: | (none) | Install PolyBase |
    | /PBPortRange: | 16450-16460 | PolyBase Port Range |
    | /PBScaleout: | True | Enable Scaleout for PolyBase |
 
