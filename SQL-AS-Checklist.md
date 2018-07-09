@@ -26,12 +26,16 @@ The table below shows the parameters that are most commonly used with an Analysi
 | Parameter | Default | Comment |
 --- | --- | --- 
 | /SetupSQLAS: | No | Set to YES to install Analysis Services |
+| /AsSvcAccount: | (none) | Name of Analysis Services Service Account |
+| /AsSvcPassword: | (none) | Password for Analysis Services Service Account |
+
+You should also consider the [Vol Parameters](FineBuild-Run-Time-Parameters#vol-parameters)
 
 The table below shows the parameters that can normally be left at their default values for an Analysis Services Install
 
 | Parameter | Default | Comment |
 --- | --- | --- 
-| /ASProviderMSOlap | 1 | ?? |
+| /ASProviderMSOlap | 1 | Enable MS OLAP provider to run in-process |
 | /ASServerMode: | MultiDimensional | (SQL2012 and above) Storage mode for Analysis Services |
 | /ASCollation: | Latin1_General_SI_AS | Collation setting for Analysis Services |
 | /DirSQL: | MSSQL | Folder name to hold Analysis Server database files, etc |
@@ -40,6 +44,10 @@ The table below shows the parameters that can normally be left at their default 
 | /LabLogAS: | AS Log | Volume Label to be applied to AS Log Volume |
 | /LabPrefix: | (none) | Prefix to be added to all Volume labels |
 | /LabTempAS: | AS Temp | Volume Label to be applied to AS Temporary Files Volume |
+| /SetupOLAP: | Yes | Configure SSAS Instance |
+| /SetupOLAPAPI: | Yes | Configure SSAS WMI API  |
+| /ASSysadminAccounts: | (none) | Additional SSAS _sysadmin_ Accounts |
+| /TCPPortAS: | 2383 | Port for Analysis Services |
 
 ## Cluster Install
 
@@ -50,6 +58,7 @@ This section shows the parameters you can add to the Basic Install in order to i
 | /SetupSQLASCluster: | No | Set to YES to install a SQL Server Analysis Services Cluster |
 | /ClusterTCP: | IPv4 | Default type of IP address to use for SQL AS Cluster |
 | /ClusASSuffix: | AS | Suffix added to Windows Cluster Name to form the AS Cluster Name |
+| /ClusASIPSuffix: | (calculated) | TCP final octet for AS Cluster address |
 
 ## SSAS Farm
 
