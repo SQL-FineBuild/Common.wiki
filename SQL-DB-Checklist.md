@@ -2,13 +2,21 @@
 --- | ---
 
 # NOTE
-This page is still in draft.  There are a number of other parameters you should consider as shown in the [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory).
+This page is still in draft.  There are a number of other parameters you should consider as shown in the [FineBuild Parameter 
 
-The parameters that are useful for a SQL DB Install are given below.  The parameters cover both the basic install and the provisioning that can be performed by SQL FineBuild.
+Inventory](FineBuild-Parameter-Inventory).
 
-If you are happy that the default value for a given parameter is right for your organisation then you do not need to provide that parameter.
+The parameters that are useful for a SQL DB Install are given below.  The parameters cover both the basic install and the 
 
-When you run SQL FineBuild you should always provide a /AdminPassword: parameter giving your own password in order to log on automatically after a reboot.
+provisioning that can be performed by SQL FineBuild.
+
+If you are happy that the default value for a given parameter is right for your organisation then you do not need to provide that 
+
+parameter.
+
+When you run SQL FineBuild you should always provide a /AdminPassword: parameter giving your own password in order to log on 
+
+automatically after a reboot.
 
 The parameters are divided into the following sections:
 
@@ -20,8 +28,12 @@ The parameters are divided into the following sections:
 | [SQL Agent Provisioning](#sql-agent-provisioning) | Parameters that can be added to provision SQL Agent |
 | [Account Provisioning](#account-provisioning) | Parameters that can be added to provision Always On |
 | [Database Mail Provisioning](#database-mail-provisioning) | Parameters that can be added to provision Database Mail |
-| [Database Maintenance Provisioning](#database-maintenance-provisioning) | Parameters that can be added to provision Database Maintenance |
-| [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning) | Parameters that can be added to provision MSDTC |
+| [Database Maintenance Provisioning](#database-maintenance-provisioning) | Parameters that can be added to provision Database 
+
+Maintenance |
+| [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning) | Parameters that can be 
+
+added to provision MSDTC |
 | [Minor Services Provisioning](#minor-services-provisioning) | Parameters that can be added to provision various minor services |
 
 ## Basic Install
@@ -81,7 +93,9 @@ The table below shows the parameters that can normally be left at their default 
 | /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
 | /SQLOperator: | SQL Alerts | Default Operator name for Alert notification |
 | /SPLevel: | (see text) | Desired Service Pack Level.  Varies dependent on SQL Version |
-| /SPCULevel: | (see text) | Desired Cumulative Update Level.  Varies dependent on SQL Version, but not relevant for SQL 2012 and above |
+| /SPCULevel: | (see text) | Desired Cumulative Update Level.  Varies dependent on SQL Version, but not relevant for SQL 2012 and 
+
+above |
 | /SQLProgDir: | Microsoft SQL Server | High-level folder name for SQL Server programs |
 | /SQMReporting: | 0 | ??? |
 | /TCPEnabled: | 1 | Enable TCP Protocol |
@@ -95,44 +109,56 @@ The table below shows the parameters that can normally be left at their default 
 
 ## Cluster Install
 
-This section shows the parameters you need to add to the basic install in order to install a SQL Server Cluster.  These parameters are only valid if you are installing on to a Windows Cluster.
+This section shows the parameters you need to add to the basic install in order to install a SQL Server Cluster.  These parameters 
 
-For the _...Suffix:_ parameters, an additional character is added to the end of the name to identify the Instance of the cluster.  This means that in order to use the default values the Windows Cluster name must be 12 characters or less.
+are only valid if you are installing on to a Windows Cluster.
 
-The table below shows the parameters that are most commonly used with a SQL Server Cluster Install.  You should also see [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning)
+For the _...Suffix:_ parameters, an additional character is added to the end of the name to identify the Instance of the cluster.  
+
+This means that in order to use the default values the Windows Cluster name must be 12 characters or less.
+
+The table below shows the parameters that are most commonly used with a SQL Server Cluster Install.  You should also see [Distributed 
+
+Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning)
 
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupSQLDBCluster: | No | Set to YES to install a SQL Server DB Engine Cluster |
 | /SetupAPCluster: | No | Enforce Active/Passive cluster configuration |
-| /AgtClusterGroup: | (none) | (SQL2005 only) Local Group holding SQL Agent Service Accounts (Mandatory) |
-| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
-| /SQLClusterGroup: | (none) | (SQL2005 only) Local Group holding SQL DB Service Accounts (Mandatory) |
+
+The following parameters are mandatory for SQL2005 but not required for more recent versions:
+| Parameter | Default | Comment |
+--- | --- | ---
+| /AgtClusterGroup: | (none) | Local Group holding SQL Agent Service Accounts |
+| /SQLClusterGroup: | (none) | Local Group holding SQL DB Service Accounts |
 
 The table below shows the parameters that can normally be left at their default values for a SQL Server Cluster Install
 
 | Parameter | Default | Comment |
 --- | --- | ---
 | /AgtDomainGroup: | (none) | (SQL2008 and above) Local Group holding SQL Agent Service Accounts (Optional) |
-| /ClusterTCP: | IPv4 | Default type of IP address to use for SQL DB Cluster |
-| /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
-| /ClusDBSuffix: | DB | Suffix added to Windows Cluster Name to form the DB Engine Cluster Name |
-| /ConfirmIPDependencyChange: | 0 | Prompt for IP Dependency Change for Distributed Clusters |
-| /NetNameSource: | CLUSTER | Source of names to be assigned to Network Adaptors |
-| /PreferredOwner: | (none) | Preferred Server to own Cluster Roles |
-| /SetupClusterShares: | No | Setup Shares for Cluster Volumes |
-| /SQLDomainGroup: | (none) | (SQL2008 and above) Local Group holding SQL DB Service Accounts (Optional) |
 | /ClusterNameSQL: | (calculated) | Name of SQL DB Cluster |
 | /ClusterNameAO: | (calculated) | Name of Always On Cluster |
 | /ClusterNameFS: | (calculated) | Name of File Server Cluster |
 | /ClusAOIPSuffix: | (calculated) | TCP final octet for AO Cluster address |
 | /ClusDBIPSuffix: | (calculated) | TCP final octet for SQL DB Cluster address |
+| /ClusterTCP: | IPv4 | Default type of IP address to use for SQL DB Cluster |
+| /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
+| /ClusDBSuffix: | DB | Suffix added to Windows Cluster Name to form the DB Engine Cluster Name |
+| /ConfirmIPDependencyChange: | 0 | Prompt for IP Dependency Change for Distributed Clusters |
+| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
+| /NetNameSource: | CLUSTER | Source of names to be assigned to Network Adaptors |
+| /PreferredOwner: | (none) | Preferred Server to own Cluster Roles |
+| /SetupClusterShares: | No | Setup Shares for Cluster Volumes |
+| /SQLDomainGroup: | (none) | (SQL2008 and above) Local Group holding SQL DB Service Accounts (Optional) |
 
 [Top](SQL-DB-Checklist)
 
 ## Always On Provisioning
 
-This section shows the parameters you need to add to the basic install in order to provision for Always On.  These parameters are only valid if you are installing on to a Windows Cluster.
+This section shows the parameters you need to add to the basic install in order to provision for Always On.  These parameters are 
+
+only valid if you are installing on to a Windows Cluster.
 
 | Parameter | Default | Comment |
 --- | --- | ---
@@ -289,7 +315,9 @@ This section shows the parameters you can add to the basic install in order to p
 
 ## Special Situations
 
-* [Non-English Versions Of SQL Server](Non-English-Versions-Of-SQL-Server) - please refer to the link for details of the parameters you need
+* [Non-English Versions Of SQL Server](Non-English-Versions-Of-SQL-Server) - please refer to the link for details of the parameters 
+
+you need
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
