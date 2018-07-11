@@ -2,7 +2,7 @@
 --- | ---
 
 # NOTE
-This page is still in draft.  There are a number of other parameters you should consider as shown in the [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory).
+This page is still in draft.  There are a number of other _/Setup..._ parameters you should consider as shown in the [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory).
 
 The parameters that are useful for a SQL DB Install are given below.  The parameters cover both the basic install and the provisioning that can be performed by SQL FineBuild.
 
@@ -10,19 +10,26 @@ If you are happy that the default value for a given parameter is right for your 
 
 When you run SQL FineBuild you should always provide a /AdminPassword: parameter giving your own password in order to log on automatically after a reboot.
 
+## Index
+
 The parameters are divided into the following sections:
 
-| Item | Comment |
---- | ---
-| [Basic Install](#basic-install) | Parameters that can be used to do a basic SQL DB Install |
-| [Cluster Install](#cluster-install) | Parameters that can be added for a SQL Cluster Install |
-| [Always On Provisioning](#always-on-provisioning) | Parameters that can be added to provision Always On |
-| [SQL Agent Provisioning](#sql-agent-provisioning) | Parameters that can be added to provision SQL Agent |
-| [Account Provisioning](#account-provisioning) | Parameters that can be added to provision Always On |
-| [Database Mail Provisioning](#database-mail-provisioning) | Parameters that can be added to provision Database Mail |
-| [Database Maintenance Provisioning](#database-maintenance-provisioning) | Parameters that can be added to provision Database Maintenance |
-| [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning) | Parameters that can be added to provision MSDTC |
-| [Minor Services Provisioning](#minor-services-provisioning) | Parameters that can be added to provision various minor services |
+* [Basic Install](#basic-install) 
+* [Account Provisioning](#account-provisioning)
+* [Always On Provisioning](#always-on-provisioning) 
+* [Buffer Pool Extension Provisioning](#buffer-pool-extension-provisioning)
+* [Cluster Provisioning](#cluster-provisioning) 
+* [Database Mail Provisioning](#database-mail-provisioning) 
+* [Database Maintenance Provisioning](#database-maintenance-provisioning)
+* [Data Quality and Master Data Services Provisioning](#data-quality-and-master-data-services-provisioning)
+* [Distributed Replay Provisioning](#distributed-replay-provisioning)
+* [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning)
+* [External Services Provisioning](#external-services-provisioning)
+* [Management Data Warehouse Provisioning](#management-data-warehouse-provisioning)
+* [PolyBase Provisioning](#polybase-provisioning)
+* [Replication Provisioning](#replication-provisioning)
+* [SQL Agent Provisioning](#sql-agent-provisioning) 
+* [Special Situations](#special-situations) 
 
 ## Basic Install
 
@@ -38,9 +45,8 @@ The table below shows the parameters that are most commonly used with a SQL DB I
 | /SqlSvcPassword: | (none) | Password for SQL DB Service Account |
 | /AgtSvcAccount: | (none) | Name of SQL Agent Service Account |
 | /AgtSvcPassword: | (none) | Password for SQL Agent Service Account |
-| /SqlTempdbFileCount: | (calculated) | Number of files for tempdb |
-| /SqlTempdbFileSize: | 200 MB | Size of tempdb data files |
-| /SqlTempdbLogFileSize: | 50 MB | Size of tempdb log file |
+| /GroupDBA: | (none) | Name of DBA _sysadmin_ group |
+| /GroupDBANonSA: | (none) | Name of DBA Non-sysadmin group |
 
 You should also consider the [Vol Parameters](FineBuild-Run-Time-Parameters#vol-parameters)
 
@@ -48,7 +54,12 @@ The table below shows the parameters that can normally be left at their default 
 
 | Parameter | Default | Comment |
 --- | --- | --- 
+| /SetupFT: | Yes | Configure SQL Server Full Text support |
+| /SetupGovernor: | (none) | Setup Resource Governor |
 | /AuditLevel: | 2 | Level of autiding within SQL Server |
+| /BrowserSvcAccount: | (none) | Name of SQL Browser Service Account |
+| /BrowserSvcPassword: | (none) | Password for SQL Browser Service Account |
+| /BrowserSvcStartupType: | Manual | (SQL2008 and above) SQL Browser service startup type |
 | /CollationSQL: | Latin1_General_CI_AS | Collation setting for SQL DB Engine |
 | /DirSQL: | MSSQL | Folder name to hold SQL Server database files, etc |
 | /DisableNetworkProtocols: | 0 | (SQL2005 Only) Code to disable various network protocols |
@@ -67,7 +78,9 @@ The table below shows the parameters that can normally be left at their default 
 | /MaxDop: | (calculated) | Maximum Degree of Parallelism (based on number of Processors) |
 | /NPEnabled: | 1 | (SQL2008 and above) Named Pipes Protocol enabled |
 | /NTAuthAccount: | Network Service | (Windows 2008 R2 and below) Default Service Account name |
+| /NumErrorLogs: | 30 | Number of SQL Server Errorlogs to be retained |
 | /NumTF: | 20 | Number of Trace Flag (/TFnn:) parameters to search for |
+| /PathSQLSP: | ..\Service Packs | Path to Service Packs folder |
 | /RoleDBANonSA: | DBA_NonAdmin | DBA Non-Sysadmin System Role name |
 | /spConfigureCLREnabled: | 1 | Enable CLR |
 | /spConfigureCostThreshold: | 20 | Cost Threshold fopr Parallelism |
@@ -76,28 +89,77 @@ The table below shows the parameters that can normally be left at their default 
 | /spConfigureRemoteAdminConnections: | 1 | Enable Remote Management of SQL Server |
 | /spConfigureRemoteProcTrans: | 0 | Enable MSDTC support for Remote Procedure execution |
 | /saName: | sa | New name of sa account |
-| /SetupFT: | Yes | Configure SQL Server Full Text support |
-| /SetupGovernor: | (none) | Setup Resource Governor |
+| /SQLAutoStart: | 1 | (SQL2005 only) SQL DB service startup type  
+| /SQLSvcStartupType: | Automatic | (SQL2008 and above) SQL DB service startup type |
+| /SQLBrowserAutoStart: | 0 | (SQL2005 only) SQL Browser service startup type |
 | /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
 | /SQLOperator: | SQL Alerts | Default Operator name for Alert notification |
+| /SQLWriterAutoStart: | 0 | (SQL2005 only) SQL VDI Writer service startup type |
 | /SPLevel: | (see text) | Desired Service Pack Level.  Varies dependent on SQL Version |
 | /SPCULevel: | (see text) | Desired Cumulative Update Level.  Varies dependent on SQL Version, but not relevant for SQL 2012 and above |
 | /SQLProgDir: | Microsoft SQL Server | High-level folder name for SQL Server programs |
+| /SqlTempdbFileCount: | (calculated) | Number of files for tempdb |
+| /SqlTempdbFileSize: | 200 MB | Size of tempdb data files |
+| /SqlTempdbLogFileSize: | 50 MB | Size of tempdb log file |
 | /SQMReporting: | 0 | ??? |
 | /TCPEnabled: | 1 | Enable TCP Protocol |
 | /TCPPort: | 1433 | Port for SQL Server |
 | /TCPPortDAC: | 1434 | Port for SQL Server DAC |
-| /PathSQLSP: | ..\Service Packs | Path to Service Packs folder |
-| /BrowserSvcAccount: | (none) | Name of SQL Browser Service Account |
-| /BrowserSvcPassword: | (none) | Password for SQL Browser Service Account |
+| /TelvcAccount: | (none) | Name of SQL Telemetry Service Account |
+| /TelSvcPassword: | (none) | Password for SQL Telemetry Service Account |
+| /TelSvcStartupType: | Manual | SQL Telemetry service startup type |
+| /TF*nn*: | (none) | Additional SQL Server Startup Trace Flags (*nn* is 01 to 20) |
+| /WriterSvcStartupType: | Manual | (SQL2008 and above) SQL VDI Writer service startup type |
 
-[Top](SQL-DB-Checklist)
+[Index](#index)
 
-## Cluster Install
+## Account Provisioning
 
-This section shows the parameters you need to add to the basic install in order to install a SQL Server Cluster.  These parameters are only valid if you are installing on to a Windows Cluster.
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupCmdShell: | No | Setup xp_cmdshell Proxy Account |
+| /CmdShellAccount: | (none) | Name of xp_Cmdshell Proxy Account |
+| /CmdShellPassword: | (none) | Password for xp_Cmdshell Proxy Account |
+| /GroupDBA: | (none) | Name of DBA _sysadmin_ group |
+| /GroupDBANonSA: | (none) | Name of DBA non _sysadmin_ group |
+| /NumLogins: | 20 | Number of accounts to search for |
+| /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
+| /UserLogin*nn*: | (none) | Additional SQL logins (*nn* is 01 to 20) |
+| /UserPassword*nn*: | (none) | Passwords for additional SQL logins (*nn* is 01 to 20) |
+| /WinLogin*nn*: | (none) | Additional Windows logins (*nn* is 01 to 20) |
 
-For the _...Suffix:_ parameters, an additional character is added to the end of the name to identify the Instance of the cluster.  This means that in order to use the default values the Windows Cluster name must be 12 characters or less.
+[Index](#index) 
+
+## Always On Provisioning
+
+This section shows the parameters you need to add to the basic install in order to provision for Always On.  These parameters are only valid if you are installing on to a Windows Cluster.
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupAlwaysOn: | No | Setup Always On |
+| /SetupAODB: | No | Add databases to Availability Group |
+| /ClusterNameAO: | (calculated) | Name of Always On Cluster |
+| /ClusAOIPSuffix: | (calculated) | TCP final octet for AO Cluster address |
+| /EncryptAO: | AES | Encryption algorithm for Always On communications |
+| /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
+| /TCPPortAO: | 5022 | Port for Always On communication |
+
+[Index](#index)
+
+## Buffer Pool Extension Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupBPE: | No | Setup Buffer Pool Extension |
+| /BPEFile: | 100 GB | Size of BPE File |
+
+[Index](#index)
+
+## Cluster Provisioning
+
+This section shows the parameters can be added to the basic install in order to provision a SQL Server Cluster.  These parameters are only valid if you are installing on to a Windows Cluster.
+
+Cluster names can either be generated automatically or supplied by you.  See [Cluster Naming Convention](Cluster-Naming-Convention) for more details of how this is done.
 
 The table below shows the parameters that are most commonly used with a SQL Server Cluster Install.  You should also see [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning)
 
@@ -133,49 +195,7 @@ The table below shows the parameters that can normally be left at their default 
 | /SetupClusterShares: | No | Setup Shares for Cluster Volumes |
 | /SQLDomainGroup: | (none) | (SQL2008 and above) Local Group holding SQL DB Service Accounts (Optional) |
 
-[Top](SQL-DB-Checklist)
-
-## Always On Provisioning
-
-This section shows the parameters you need to add to the basic install in order to provision for Always On.  These parameters are only valid if you are installing on to a Windows Cluster.
-
-| Parameter | Default | Comment |
---- | --- | ---
-| /SetupAlwaysOn: | No | Setup Always On |
-| /SetupAODB: | No | Add databases to Availability Group |
-| /EncryptAO: | AES | Encryption algorithm for Always On communications |
-| /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
-| /TCPPortAO: | 5022 | Port for Always On communication |
-| /ClusterNameAO: | (calculated) | Name of Always On Cluster |
-| /ClusAOIPSuffix: | (calculated) | TCP final octet for AO Cluster address |
-
-[Top](SQL-DB-Checklist)
-
-## SQL Agent Provisioning
-
-This section shows the parameters you can add to the Basic Install in order to provision SQL Agent. 
-
-| Parameter | Default | Comment |
---- | --- | --- 
-| /AgentJobHistory: | 500 | Number of history records to be kept for a given SQL Agent Job |
-| /AgentMaxHistory: | 20000 | Maximum number of Job History records to be kept |
-| /NumErrorLogs: | 30 | Number of SQL Server Errorlogs to be retained |
-
-[Top](SQL-DB-Checklist)
-
-## Account Provisioning
-
-| Parameter | Default | Comment |
---- | --- | ---
-| /GroupDBA: | (none) | Name of DBA _sysadmin_ group |
-| /GroupDBANonSA: | (none) | Name of DBA non _sysadmin_ group |
-| /NumLogins: | 20 | Number of accounts to search for |
-| /SetupCmdShell: | No | Setup xp_cmdshell Proxy Account |
-| /CmdShellAccount: | (none) | Name of xp_Cmdshell Proxy Account |
-| /CmdShellPassword: | (none) | Password for xp_Cmdshell Proxy Account |
-| /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
-
-[Top](SQL-DB-Checklist) 
+[Index](#index)
 
 ## Database Mail Provisioning
 
@@ -183,11 +203,12 @@ This section shows the parameters you need to add to the basic install in order 
 
 | Parameter | Default | Comment |
 --- | --- | ---
+| /SetupDBMail: | Yes | Setup Database Mail |
 | /DBMailProfile: | Public DB Mail | Name of default public DB Mail profile |
 | /MailServer: | (none) | Mail Server Name or Alias |
-| /SetupDBMail: | Yes | Setup Database Mail |
+| /SQLEmail: | (DBAEmail) | DBMail public Email Address |
 
-[Top](SQL-DB-Checklist) 
+[Index](#index) 
 
 ## Database Maintenance Provisioning
 
@@ -207,7 +228,38 @@ This section shows the parameters you need to add to the basic install in order 
 | /JobCategory: | Database Maintenance | Name of Job Category for Database Maintenance jobs |
 | /LabDBA: | DBA Misc | Volume Label to be applied to DBA Files Volume |
 
-[Top](SQL-DB-Checklist)
+[Index](#index)
+
+## Data Quality and Master Data Services Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupDQ: | (none) | Setup Data Quality Services |
+| /SetupDQC: | (Yes | Setup Data Quality Client |
+| /SetupMDS: | (none) | Setup Master Data Services (MDS) |
+| /DQPassword: | (saPwd) | Password for Data Quality Services |
+| /MDSDB: | MDSData | Name of Master Data Services database |
+| /MDSPort: | 5091 | Port for Master Data Services Web Site |
+| /MSDSite: | MDS | Name of MDS Web Site |
+| /MDSAccount: | (none) | Name of MDS Account |
+| /MDSPassword: | (none) | Password for MDS Account |
+
+[Index](#index)
+
+## Distributed Replay Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /SetupDRUCLT: | Yes | Setup Distributed Replay Client |
+| /SetupDRUCtlr: | (none) | Setup Distributed Replay Controller |
+| /CltSvcAccount: | (none) | Name of Distributed Replay Client Service Account |
+| /CltSvcPassword: | (none) | Password for Distributed Replay Client Service Account |
+| /CltStartupType: | Manual | Distributed Replay Controller Service startup type |
+| /CtlrSvcAccount: | (none) | Name of Distributed Replay Controller Service Account |
+| /CtlrSvcPassword: | (none) | Password for Distributed Replay Controller Service Account |
+| /CtlrStartupType: | Manual | Distributed Replay Controller Service startup type |
+
+[Index](#index)
 
 ## Distributed Transaction Coordinator Provisioning
 
@@ -218,79 +270,74 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /SetupDTCCID: | Yes | Setup new CID for MSDTC |
 | /SetupDTCCluster: | (none) | Setup MSDTC Cluster |
 | /SetupDTCNetAccess: | No | Setup MSDTC Network Access |
+| /ClusDTCIPSuffix: | (calculated) | TCP final octet for DTC Cluster address |
 | /DTCMultiInstance: | Yes | Create a dedicated MSDTC Cluster for each SQL DB Instance Cluster |
 | /TCPPortDTC | 13300 | Port for DTC communication |
-| /ClusDTCIPSuffix: | (calculated) | TCP final octet for DTC Cluster address |
 
-[Top](SQL-DB-Checklist)
+[Index](#index)
 
-## Minor Services Provisioning
+## External Services Provisioning
 
-This section shows the parameters you can add to the basic install in order to provision for the items below:
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupAnalytics: | (none) | Setup External Services |
+| /SetupPython: | (none) | Install Python Services |
+| /SetupRServer: | (none) | Install R Services |
+| /SQLSharedMR: | Yes | Configure R Services to be shared with SQL Server |
+| /ExtSvcAccount: | (none) | Name of External Services Service Account |
+| /ExtSvcPassword: | (none) | Password for External Services Service Account |
 
-1. Distributed Replay Provisioning
+[Index](#index)
 
-   | Parameter | Default | Comment |
-   --- | --- | --- 
-   | /SetupDRUCLT: | Yes | Setup Distributed Replay Client |
-   | /SetupDRUCtlr: | (none) | Setup Distributed Replay Controller |
-   | /CltSvcAccount: | (none) | Name of Distributed Replay Client Service Account |
-   | /CltSvcPassword: | (none) | Password for Distributed Replay Client Service Account |
-   | /CtlrSvcAccount: | (none) | Name of Distributed Replay Controller Service Account |
-   | /CtlrSvcPassword: | (none) | Password for Distributed Replay Controller Service Account |
+## Management Data Warehouse Provisioning
 
-1. Buffer Pool Extension
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupManagementDW: | (none) | Setup Management Data Warehouse |
+| /ManagementDW: | ManagementDW | Database name for Management Data Warehouse |
+| /MDWAccount: | (none) | Name of MDW Data Collector Proxy Account |
+| /MDWPassword: | (none) | Password for MDW Data Collector Proxy Account |
 
-   | Parameter | Default | Comment |
-   --- | --- | ---
-   | /SetupBPE: | No | Setup Buffer Pool Extension |
-   | /BPEFile: | 100 GB | Size of BPE File |
+[Index](#index)
 
-1. Data Quality and Master Data Services Provisioning
+## PolyBase Provisioning
 
-   | Parameter | Default | Comment |
-   --- | --- | ---
-   | /SetupDQ: | (none) | Setup Data Quality Services |
-   | /SetupDQC: | (Yes | Setup Data Quality Controller |
-   | /SetupMDS: | (none) | Setup Master Data Services (MDS) |
-   | /MDSDB: | MDSData | Name of Master Data Services database |
-   | /MDSPort: | 5091 | Port for Master Data Services Web Site |
-   | /MSDSite: | MDS | Name of MDS Web Site |
-   | /DQPassword: | (saPwd) | Password for Data Quality Services |
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupPolyBase: | (none) | Install PolyBase |
+| /PBPortRange: | 16450-16460 | PolyBase Port Range |
+| /PBScaleout: | True | Enable Scaleout for PolyBase |
+| /PBDMSSvcAccount: | (none) | Name of PolyBase Data Mover Service Account |
+| /PBDMSSvcPassword: | (none) | Password for PolyBase Data Mover Service Account |
+| /PBDMSSvcStartupType: | Automatic | PolyBase Data Mover Service startup type |
+| /PBEngSvcAccount: | (none) | Name of PolyBase Engine Service Account |
+| /PBEngSvcPassword: | (none) | Password for PolyBase Engine Service Account |
+| /PBEngSvcStartupType: | Automatic | PolyBase Engine Service startup type |
 
-1. External Services
-
-   | Parameter | Default | Comment |
-   --- | --- | ---
-   | /SetupAnalytics: | (none) | Setup External Services |
-   | /SetupPython: | (none) | Install Python Services |
-   | /SetupRServer: | (none) | Install R Services |
-   | /SQLSharedMR: | Yes | Configure R Services to be shared with SQL Server |
-   | /ExtSvcAccount: | (none) | Name of External Services Service Account |
-   | /ExtSvcPassword: | (none) | Password for External Services Service Account |
-
-1. Management Data Warehouse
-
-   | Parameter | Default | Comment |
-   --- | --- | ---
-   | /SetupManagementDW: | (none) | Setup Management Data Warehouse |
-   | /ManagementDW: | ManagementDW | Database name for Management Data Warehouse |
-
-1. PolyBase Provisioning
-
-   | Parameter | Default | Comment |
-   --- | --- | ---
-   | /SetupPolyBase: | (none) | Install PolyBase |
-   | /PBPortRange: | 16450-16460 | PolyBase Port Range |
-   | /PBScaleout: | True | Enable Scaleout for PolyBase |
+[Index](#index)
 
 1. Replication Provisioning
 
-   | Parameter | Default | Comment |
-   --- | --- | ---
-   | /SetupDistributor: | No | Setup SL Server Replication |
-   | /DistributorDatabase: | Distribution | Name of Replication Distribution database |
-   | /DistributorPassword: | (saPwd) | Password for Replication Distribution |
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupDistributor: | No | Setup SL Server Replication |
+| /DistributorDatabase: | Distribution | Name of Replication Distribution database |
+| /DistributorPassword: | (saPwd) | Password for Replication Distribution |
+
+[Index](#index)
+
+## SQL Agent Provisioning
+
+This section shows the parameters you can add to the Basic Install in order to provision SQL Agent. 
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /AgentJobHistory: | 500 | Number of history records to be kept for a given SQL Agent Job |
+| /AgentMaxHistory: | 20000 | Maximum number of Job History records to be kept |
+| /AGTSvcStartupType: | Automatic | (SQL2008 and above) SQL Agent service startup type |
+| /AGTAutoStart: | 1 | (SQL2005 only) SQL Agent service startup type |
+
+[Index](#index)
 
 ## Special Situations
 
