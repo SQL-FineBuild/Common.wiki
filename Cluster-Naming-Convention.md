@@ -11,14 +11,20 @@ Cluster names can be generated as shown in the table below.  If the generated na
 
 | Object Type | Windows Cluster | Suffix Parameter | Value | Default Network Name | Name Parameter |
 --- | --- | --- | --- | --- | ---
-| Windows Cluster | PDGB01SQLC01 | | | PDGB01SQLC01 | |
+| Windows Cluster | PDGB01SQLC01 | /ClusWinSuffix: | | PDGB01SQLC01 | |
 | MSDTC Cluster | PDGB01SQLC01 | /ClusDTCSuffix: | TC | PDGB01SQLC01TCA | /ClusterNameDTC: |
 | SQL DB Cluster | PDGB01SQLC01 | /ClusDBSuffix: | DB | PDGB01SQLC01DBA | /ClusterNameSQL: |
-| SQL AS Cluster | PDGB01SQLC01 | /ClusASSuffix: | AS | PDGB01SQLC01ASA | /ClusterGroupAS: |
+| SQL AS Cluster | PDGB01SQLC01 | /ClusASSuffix: | AS | PDGB01SQLC01ASA | /ClusterNameAS: |
 | Fileserver Cluster | PDGB01SQLC01 | /ClusFSSuffix: | FS | PDGB01SQLC01IFS | /ClusterNameFS: |
 | SQL IS Cluster | PDGB01SQLC01 | /ClusISSuffix: | IS | PDGB01SQLC01IS | |
 | SQL RS Cluster | PDGB01SQLC01 | /ClusRSSuffix: | RS | PDGB01SQLC01RS | /ClusterNameRS: |
 | SQL Always On Cluster | PDGB01SQLC01 | /ClusAOSuffix: | AO | PDGB01SQLC01AOA | /ClusterNameAO: |
+
+The _/ClusWinSuffix:_ parameter can be used to _remove_ a suffix from the Windows Cluster name.  In the example below the MSDTC and SQL clusters would all have the same names as in the table above:
+
+| Object Type | Windows Cluster | Suffix Parameter | Value | Default Network Name | Name Parameter |
+--- | --- | --- | --- | --- | ---
+| Windows Cluster | PDGB01SQLC01CL1 | /ClusWinSuffix: | CL1 | PDGB01SQLC01CL1 | |
 
 A further character is added to the MSDTC, SQL DB and SQLAS cluster names to allow for multiple instances of these services to be installed:
 
