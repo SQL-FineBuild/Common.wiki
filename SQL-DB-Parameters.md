@@ -5,7 +5,7 @@ The parameters that are useful for a SQL DB Install are given below.  The parame
 
 If you are happy that the default value for a given parameter is right for your organisation then you do not need to provide that parameter.
 
-When you run SQL FineBuild you should always provide a /AdminPassword: parameter giving your own password in order to log on automatically after a reboot.
+When you run SQL FineBuild you should always provide an _/AdminPassword:_ parameter giving your own password in order to log on automatically after a reboot.
 
 ## Index
 
@@ -23,6 +23,7 @@ The parameters are divided into the following sections:
 * [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning)
 * [External Services Provisioning](#external-services-provisioning)
 * [Management Data Warehouse Provisioning](#management-data-warehouse-provisioning)
+* [FileStream Provisioning](#filestream-provisioning)
 * [Full Text Search Provisioning](#full-text-search-provisioning)
 * [PolyBase Provisioning](#polybase-provisioning)
 * [Replication Provisioning](#replication-provisioning)
@@ -63,8 +64,6 @@ The table below shows the parameters that can normally be left at their default 
 | /DirSQL: | MSSQL | Folder name to hold SQL Server database files, etc |
 | /DisableNetworkProtocols: | 0 | (SQL2005 Only) Code to disable various network protocols |
 | /ErrorReporting: | 0 | Automatically report errors back to Microsoft |
-| /FileStreamLevel: | 2 | Level of Filestream provisioning |
-| /FileStreamShareName: | FS(instance) | Share Name for Filestream |
 | /LabBackup: | Backup | Volume Label to be applied to Backup Volume |
 | /LabData: | SQL Data | Volume Label to be applied to SQL Data Volume |
 | /LabDataFS: | FS Data | Volume Label to be applied to SQL FileStream Volume |
@@ -207,6 +206,7 @@ The table below shows the parameters that can normally be left at their default 
 | /ClusterTCP: | IPv4 | Default type of IP address to use for SQL DB Cluster |
 | /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
 | /ClusDBSuffix: | DB | Suffix added to Windows Cluster Name to form the DB Engine Cluster Name |
+| /ClusWinSuffix: | (none) | Suffix _removed_ from Windows Cluster Name before forming remaining cluster names |
 | /ConfirmIPDependencyChange: | 0 | Prompt for IP Dependency Change for Distributed Clusters |
 | /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
 | /NetNameSource: | CLUSTER | Source of names to be assigned to Network Adaptors |
@@ -312,6 +312,17 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /SQLSharedMR: | Yes | Configure R Services to be shared with SQL Server |
 | /ExtSvcAccount: | (none) | Name of External Services Service Account |
 | /ExtSvcPassword: | (none) | Password for External Services Service Account |
+
+[Index](#index)
+
+---
+## FileStream Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /FileStreamLevel: | 2 | Level of Filestream provisioning |
+| /FileStreamShareName: | FS(instance) | Share Name for Filestream |
+| /VolDataFS: | (VolData) | Volume to host FileStream files |
 
 [Index](#index)
 
