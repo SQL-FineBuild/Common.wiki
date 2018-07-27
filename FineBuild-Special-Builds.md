@@ -1,4 +1,4 @@
-| Previous [FineBuild Change History](FineBuild-Change-History) | [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names) Next |
+| Previous [FineBuild Change History](FineBuild-Change-History) | [SQL Media Folder Names](SQL-Media-Folder-Names) Next |
 --- | ---
 
 In addition to the [FineBuild Standard Builds](FineBuild-Standard-Builds), SQL FineBuild also provides some special-purpose builds for more advanced install situations.
@@ -15,5 +15,5 @@ The SQL FineBuild Special Builds are listed below:
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2016 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Change History](FineBuild-Change-History) | [Top](FineBuild-Special-Builds) | [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names) Next |
+| Previous [FineBuild Change History](FineBuild-Change-History) | [Top](FineBuild-Special-Builds) | [SQL Media Folder Names](SQL-Media-Folder-Names) Next |
 --- | --- | ---
