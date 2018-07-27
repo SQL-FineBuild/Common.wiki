@@ -9,7 +9,7 @@ FineBuild also abstracts most of the differences in the operating system and the
 
 FineBuild consists of this _Wiki_, a _Reference Manual_, a _FineBuild Quick Start_ guide, and associated scripts.  The scripts are pre-configured to provide a best practice configuration, and require minimal configuration for drive letters and account names before deployment.  However, a flexible configuration file and script parameters allow significant changes to the build if required.  Site-specific scripts can also be included in the build process without the need to change any of the supplied code.
 
-FineBuild is distributed under the terms of the [Ms-PL License](http://www.microsoft.com/en-us/openness/resources/licenses.aspx#MPL), for full details see [License and Acknowledgements](License-and-Acknowledgements).  Even though there is no charge for using FineBuild, please donate whatever FineBuild is worth to you as all money goes direct to charity.  [Tearfund is one of the UK's leading relief and development charities.  Click here to donate](https://www.tearfund.org/get_involved/give/give_main/one-off_donations/general_fund/?amount=20).
+FineBuild is distributed under the terms of the [Ms-PL License](http://www.microsoft.com/en-us/openness/resources/licenses.aspx#MPL), for full details see [License and Acknowledgements](License-and-Acknowledgements).  Even though there is no charge for using FineBuild, please donate whatever FineBuild is worth to you as all money goes direct to charity.  [Tearfund is one of the UK's leading relief and development charities.  Click here to donate](https://www.tearfund.org/en/give/?amount=20).
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
