@@ -1,4 +1,4 @@
-| Previous [Installing SQL Server on Windows Core](Installing-SQL-Server-on-Windows-Core) | [Install Checklists](Install-Checklists) Next |
+| Previous [Installing SQL Server on Windows Core](Installing-SQL-Server-on-Windows-Core) | [Non-English Versions Of SQL Server](Non-English-Versions-of-SQL-Server) Next |
 --- | ---
 
 SQL Server can be installed using Altiris or a similar software distribution tool.  
@@ -14,5 +14,5 @@ The Altiris processing should allow for multiple reboots of the server during th
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Installing SQL Server on Windows Core](Installing-SQL-Server-on-Windows-Core) | [Top](Install-SQL-Server-Using-Altiris) | [Install Checklists](Install-Checklists) Next |
+| Previous [Installing SQL Server on Windows Core](Installing-SQL-Server-on-Windows-Core) | [Top](Install-SQL-Server-Using-Altiris) | [Non-English Versions Of SQL Server](Non-English-Versions-of-SQL-Server) Next |
 --- | --- | ---
