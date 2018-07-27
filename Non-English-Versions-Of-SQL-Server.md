@@ -1,4 +1,4 @@
-| Previous [Install Checklists](Install-Checklists) | [Security Compliance](Security-Compliance) Next |
+| Previous [Install SQL Server Using Altiris](Install-SQL-Server-Using-Altiris) | [Security Compliance](Security-Compliance) Next |
 --- | ---
 
 FineBuild can be used to install non-English versions of SQL Server on non-English versions of Windows.
@@ -73,5 +73,5 @@ The recommended approaches for installing non-English versions of SQL Server wit
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install Checklists](Install-Checklists) | [Top](Non-English-Versions-of-SQL-Server) | [Security Compliance](Security-Compliance) Next |
+| Previous [Install SQL Server Using Altiris](Install-SQL-Server-Using-Altiris) | [Top](Non-English-Versions-of-SQL-Server) | [Security Compliance](Security-Compliance) Next |
 --- | --- | ---
