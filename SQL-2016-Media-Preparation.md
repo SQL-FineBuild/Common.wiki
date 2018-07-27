@@ -63,7 +63,7 @@ The following items are required in order to allow the SQL Server install to run
    | Component | Download Location | NLS |
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
-   | .Net 4.6 | See [Install .Net 4.x](Install-.Net-4.x) | Y |
+   | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
 
 3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source.  See [Setup Utilities](Setup-Utilities) for details.
 
@@ -99,15 +99,9 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    The _SQL2016Config.xml_ configuration file holds details of Cumulative Updates up to SP2 CU1.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
 
-   The table below gives the KB Article to find the list of Cumulative Updates for your Service Pack.
-
-   | Service Pack  | Cumulative Update List |
-   --- | ---
-   | RTM | [Latest CU](https://www.microsoft.com/en-us/download/details.aspx?id=53338) |
+   [KB3177312](https://support.microsoft.com/en-gb/help/3177312/sql-server-2016-build-versions) provides a list of all Cumulative Updates for SQL Server 2016.  For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update).
 
 **IMPORTANT** As a minimum you should include [KB3164398](https://support.microsoft.com/en-us/kb/3164398) with your SQL 2016 install media, as this fixes a critical problem with the original RTM install media.  If you install SQL 2016 RTM CU1 or higher you do not need to download KB3164398 as this is included in CU1.
-
-For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update).
 
 #### Microsoft and Community Components
 FineBuild can optionally include various Microsoft and Community components in the SQL install process.
