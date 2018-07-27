@@ -34,7 +34,7 @@ The role file contains all the parameters that define the role.  All servers bui
 
 ## Create Server File
 
-1) Create an install file for each server similar to the example below.  Call the file PDGB01SQLS0020.bat, for use with server PDGB01SQLS0020
+1) Create an install file for each server similar to the example below.  Call the file _PDGB01SQLD0020.bat_, for use with server PDGB01SQLD0020
 
    The install file contains the parameters unique to the server, such as the account names and server name.
 ```
@@ -42,7 +42,7 @@ The role file contains all the parameters that define the role.  All servers bui
   REM
   CALL "SQLWorkhorse.bat" %*                         ^
    /IAcceptLicenseTerms                              ^
-   /Server:PDGB01SQLS0020                            ^
+   /Server:PDGB01SQLD0020                            ^
    /SAPWD:"UseAL0ngPa55phrase!"                      ^
    /SQLSVCAccount:"ROOT\ServGB_SQLDB_0001"           ^
     /SQLSVCPassword:"Argyt$6hsGGWMP894s4Gw2b73GS2o0" ^
