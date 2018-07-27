@@ -42,7 +42,7 @@ The tasks in the Reference Manual _Appendix_ contain advice and troubleshooting 
 
 FineBuild is designed to work with all editions of SQL Server on both 64-bit (x64) and 32-bit (x86) versions on Windows server and client operating systems from Windows XP onwards.  It can be delivered using an interactive install, a consolidated automated install, or by a distribution tool such as [Altiris](http://www.symantec.com/en/uk/business/deployment-solution) .  To obtain the best performance, SQL Server should be installed on Windows 2016.
 
-The reasons for performing a given task and how to complete it are given only in enough detail to provide clarity or where special emphasis is required based on the [#Technical Assumptions](#Technical-Assumptions) below.  It is expected that FineBuild will be periodically revised to ensure it remains relevant and consistent.
+The reasons for performing a given task and how to complete it are given only in enough detail to provide clarity or where special emphasis is required based on the [Technical Assumptions](#technical-assumptions) below.  It is expected that FineBuild will be periodically revised to ensure it remains relevant and consistent.
 
 The examples in the _Reference Manual_ feature a SQL Server 2008 install.  The same process applies to installs of all the other SQL Server versions supported by FineBuild.
 
