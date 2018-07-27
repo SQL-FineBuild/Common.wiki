@@ -22,7 +22,7 @@ The SQL FineBuild Wiki is divided into the following sections:
 | [FineBuild Change History](FineBuild-Change-History) | Summary of changes to SQL FineBuild Releases |
 | | **Advanced Features** |
 | [FineBuild Special Builds](FineBuild-Special-Builds) | The advanced Special Builds available in SQL FineBuild |
-| [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names) | Using alternative names for SQL Media folders |
+| [SQL Media Folder Names](SQL-Media-Folder-Names) | The best names for SQL FineBuild Media folders |
 | Upgrade SQL Server Version | Upgrade to a new version of SQL Server |
 | Apply SQL Server SP or CU | Apply SP or CU after SQL Server has been installed |
 | [SQL Server Cluster Install](SQL-Server-Cluster-Install) | Install SQL Server as a Cluster |
