@@ -63,7 +63,7 @@ The following items are required in order to allow the SQL Server install to run
    | Component | Download Location | NLS |
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
-   | .Net 4.6 | See [Install .Net 4.5](Install-.Net-4.5) | Y |
+   | .Net 4.6 | See [Install .Net 4.x](Install-.Net-4.x) | Y |
 
 3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source.  See [Setup Utilities](Setup-Utilities) for details.
 
