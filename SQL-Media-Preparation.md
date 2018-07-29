@@ -13,7 +13,7 @@ Click on the relevant link below for details of setting up the install media for
 
 If you need to copy information from an .ISO file, then [Pismo File Mount](Pismo-File-Mount) provides a virtual DVD drive that can help when doing this work.
 
-Also see [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names) for how to use different names for the FineBuild install media folders.
+Also see [SQL Media Folder Names](SQL-Media-Folder-Names) for how to use different names for the FineBuild install media folders.
 
 | Item | Comment |
 --- | ---
