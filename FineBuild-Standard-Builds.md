@@ -5,7 +5,9 @@ FineBuild recognises that SQL Server builds typically fall into one of four cate
 
 FineBuild also has a concept of a Main Instance and Additional Instances.  Most SQL Server components are installed only when running a _Main Instance Server Build_.  If additional named instances are installed, only those components listed for an _Additional Named Instance Server Build_ are installed.  The default instance (MSSQLSERVER) is always treated as a Main Instance, but any instance name can be used for the main instance.
 
-The SQL FineBuild install media should be set up as shown in [SQL Media Folder Names](SQL-Media-Folder-Names).  Items required for a specific version of SQL Server are shown in [SQL Media Preparation](SQL-Media-Preparation).
+* The SQL FineBuild install media should be set up as shown in [SQL Media Folder Names](SQL-Media-Folder-Names) 
+* Items required for a specific version of SQL Server are shown in [SQL Media Preparation](SQL-Media-Preparation)
+* Parameters required to provision specific features are shown in [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory)
 
 The SQL FineBuild Standard Builds are listed below.  A number of advanced [FineBuild Special Builds](FineBuild-Special-Builds) are also provided.
 
