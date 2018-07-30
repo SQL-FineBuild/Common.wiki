@@ -3,7 +3,7 @@
 
 FineBuild can configure COM security to allow access to Integration Services from remote machines.
 
-The COM Security processing in FineBuild is based on the details in [http://msdn2.microsoft.com/en-us/library/aa337083.aspx](http://msdn2.microsoft.com/en-us/library/aa337083.aspx).
+The COM Security processing in FineBuild is based on the details given by Microsoft in [Grant permissions to the service](https://docs.microsoft.com/en-us/sql/integration-services/service/integration-services-service-ssis-service?view=sql-server-2017#grant-permissions-to-the-service).
 ## Security Compliance
 COM Security configuration helps to secure SSIS access rights.  If you setup [Security Compliance](Security-Compliance) then COM Security configuration will always be implemented.
 ## FineBuild COM Security configuration
