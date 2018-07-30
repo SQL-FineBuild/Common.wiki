@@ -35,7 +35,7 @@ The SQL FineBuild Wiki is divided into the following sections:
 | | **Best Practice Advice** |
 | [Best Practice Guidelines](Best-Practice-Guidelines) | Guidelines for what forms _Best Practice_ |
 | [SQL Server Administration](SQL-Server-Administration) | Best Practice for administering SQL Server |
-| [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) | Management of Proxy Accounts for {"xp_cmdshell"} and SQL Agent |
+| [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) | Management of Proxy Accounts for _xp_cmdshell_ and SQL Agent |
 | [DBA Password Store](DBA-Password-Store) | A secure place to store passwords used by DBAs |
 | [SQL Server Memory Management](SQL-Server-Memory-Management) | Management of memory used by SQL Server components |
 | [Group Policy Management](Group-Policy-Management) | Management of Group Policy Objects |
@@ -230,7 +230,7 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | [Configure SQL Startup Parameters](Configure-SQL-Startup-Parameters) | Add best-practice Flags to SQL Server startup parameters |
 | [Configure SQL Service Recovery](Configure-SQL-Service-Recovery) | Set actions to take if a SQL Service fails |
 | | **Configure SQL Server Instances** |
-| [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) | Set SQL Server surface area using {"SP_Configure"} |
+| [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) | Set SQL Server surface area using _SP_Configure_ |
 | [Configure Errorlog Retention](Configure-Errorlog-Retention) | Increase number of Errorlog files retained |
 | [Backup Service Master Key](Backup-Service-Master-Key) | Save a copy of the Service Master Key |
 | [Configure Database Mail](Configure-Database-Mail) | Configure Database Mail profile | 
@@ -246,13 +246,13 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | [Configure Sysadmin Accounts](Configure-Sysadmin-Accounts) | Setup authorities for sysadmin accounts |
 | [Configure DBA Non-Sysadmin Group](Configure-DBA-Non-Sysadmin-Group) | Setup authorities for DBA non-Sysadmin Group |
 | [Configure SA Account](Configure-SA-Account) | Disable and optionally rename the _sa_ Account |
-| [Configure xp_cmdshell Proxy Account](Configure-xp_cmdshell-Proxy-Account) | Setup the _{"xp_cmdshell"}_ Proxy Account |
+| [Configure xp_cmdshell Proxy Account](Configure-xp_cmdshell-Proxy-Account) | Setup the _xp_cmdshell_ Proxy Account |
 | [Configure Database Owner Account](Configure-Database-Owner-Account) | Setup low-privilege account to own user databases |
 | [Configure User Accounts](Configure-User-Accounts) | Add end-user accounts to SQL Server |
-| [Configure Reporting Services Administration Accounts](Configure-Reporting-Services-Administration-Accounts) | Configure Administration Accounts for Reporting Services |
-| [Configure Reporting Services Unattended Execution Account](Configure-Reporting-Services-Unattended-Execution-Account) | Setup account for SSRS Unattended report execution |
-| [Backup Reporting Services Encryption Keys](Backup-Reporting-Services-Encryption-Keys) | Backup encryption keys used by Reporting Services |
-| [Configure Reporting Services IIS Alias](Configure-Reporting-Services-IIS-Alias) | Configure IIS Alias for Reporting Services |
+| [Configure Reporting Service Administration Accounts](Configure-Reporting-Service-Administration-Accounts) | Configure Administration Accounts for Reporting Services |
+| [Configure Reporting Service Unattended Execution Account](Configure-Reporting-Service-Unattended-Execution-Account) | Setup account for SSRS Unattended report execution |
+| [Backup Reporting Service Encryption Keys](Backup-Reporting-Service-Encryption-Keys) | Backup encryption keys used by Reporting Services |
+| [Configure Reporting Service IIS Alias](Configure-Reporting-Service-IIS-Alias) | Configure IIS Alias for Reporting Services |
 | | **Configure Database Options** |
 | Configure msdb database | Move msdb files to standard locations |
 | Configure tempdb database | Move tempdb files to standard locations and set number of files |
@@ -264,7 +264,7 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | [Configure Management Data Warehouse](Configure-Management-Data-Warehouse) | Collect performance-related data about SQL Server |
 | [Configure Policy Based Management](Configure-Policy-Based-Management) | Manage SQL Server according to declared Policies |
 | [Configure Generic Maintenance Processes](Configure-Generic-Maintenance-Processes) | Configure backup and other maintenance for all databases |
-| Configure SSRS Keep Alive | Keep SSRS alive for immediate use |
+| Configure Reporting Service Keep Alive | Keep RS alive for immediate use |
 | Configure Database Properties | Set standard properties for all databases |
 | Configure SQL Agent Job Corrections | Fix SQL Agent jobs set up by Microsoft to cope with a Cluster Install |
 | Configure SQL Server Menu Items | Set up Menu items for SQL Server components |
