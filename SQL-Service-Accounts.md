@@ -1,6 +1,16 @@
 | Previous [DBA Role Accounts](DBA-Role-Accounts) | [Software Install Account](Software-Install-Account) Next |
 --- | ---
 
+This section contains the following:
+
+* [Service Account Overview](#service-account-overview)
+* [Legacy Service Accounts](#legacy-service-accounts)
+* [Managed Service Accounts](#managed-service-accounts)
+* [Prepare for gMSA Accounts](#prepare-for-gmsa-accounts)
+* [Creating gMSA Accounts](#creating-gmsa-accounts)
+
+## Service Account Overview
+
 SQL Server can be installed using either a domain or a local Service Account.  The Best Practice for which type of account depends on how SQL Server will be used.
 
 A Service Account is no more than a normal account, but one that is used only to provide the credentials for a Windows Service.  The security applied to each service account can be tailored to provide the minimum rights required for the service, and the account should definitely not be given local Administrator authority.  SQL FineBuild will automatically apply the rights needed for each SQL Server service account.
@@ -75,7 +85,7 @@ If you need to get an account created, follow your site standards to do this.  T
 
 A Local Virtual Account and a Group Managed Service Account (gMSA) do not have a password.  If Local Virtual Accounts are used, FineBuild will create these automatically, but Group Managed Service Accounts must be created using _New-ADServiceAccount_ before running SQL FineBuild.
 
-### gMSA Pre-Requisites
+### Prepare for gMSA Accounts
 
 There are some pre-requisites that must be completed before a gMSA account can be created:
 
@@ -83,7 +93,7 @@ There are some pre-requisites that must be completed before a gMSA account can b
 
 * The root encryption key must have been created using 
 
->  _Add-KDSRootKey -EffectiveImmediately_
+>   _Add-KDSRootKey -EffectiveImmediately_
 
 * The computer accounts of the servers that will use a given set of gMSA accounts must be added to a Windows Group created for that specific purpose
 
