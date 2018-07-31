@@ -9,15 +9,16 @@ For some editions of SQL Server or versions of Windows the install media for .Ne
 
 | Operating system | SQL Server Version | Express Edition | Other Editions |
 --- | :---: | :---: | :---:
-| [Windows 2016 or Windows 10](#download-for-windows-2016-or-windows-10) | any | **Download** | **Download** |
-| [Windows 2012 R2 or Windows 8.1](#download-for-windows-2012-r2-or-windows-81) | any | **Download** | **Download** |
-| [Windows 2012 or Windows 8](#download-for-windows-2012-or-windows-8) | any | **Download** | **Download** |
+| [Windows 2016 or Windows 10](#download-for-windows-2016-or-windows-10) | any | **[Download](#download-for-windows-2016-or-windows-10)** | **[Download](#download-for-windows-2016-or-windows-10)** |
+| [Windows 2012 R2 or Windows 8.1](#download-for-windows-2012-r2-or-windows-8.1) | any | **[Download](#download-for-windows-2012-r2-or-windows-8.1)** | **[Download](#download-for-windows-2012-r2-or-windows-8.1)** |
+| [Windows 2012 or Windows 8](#download-for-windows-2012-or-windows-8) | any | **[Download](#download-for-windows-2012-or-windows-8)** | **[Download](#download-for-windows-2012-or-windows-8)** |
 | [Windows 2008 R2 or Windows 7](#download-for-windows-2008-r2-or-windows-7) | any | Included | Included |
-| [Windows 2008 or below](#download-for-windows-2008-or-below) | SQL2012 | **Download** | **Download** |
-| | SQL2008 R2 | **Download** | Included |
-| | SQL 2008 | **Download** | Included |
-| | SQL 2005 | **Download** | **Download** |
+| [Windows 2008 or below](#download-for-windows-2008-or-below) | SQL2012 | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
+| | SQL2008 R2 | **[Download](#download-for-windows-2008-or-below)** | Included |
+| | SQL 2008 | **[Download](#download-for-windows-2008-or-below)** | Included |
+| | SQL 2005 | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
 
+---
 ### Download for Windows 2016 or Windows 10
 
 This covers Windows 10 and Windows 2016.
@@ -32,6 +33,7 @@ This covers Windows 10 and Windows 2016.
 
 The SXS folder contents for Windows 2016 is different to that for Windows 2012 R2 and earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
 
+---
 ### Download for Windows 2012 R2 or Windows 8.1
 
 This covers Windows 8.1 and Windows 2012 R2
@@ -50,6 +52,7 @@ Copy the SXS folder for 32-bit Windows 8.1 first, followed by the SXS folder for
 
 Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and it is easier to copy all files than to select just the ones needed. The SXS folders for Windows 2012 R2 are different to those for Windows 2012 and can co-exist within the same FineBuild \SXS folder.
 
+---
 ### Download for Windows 2012 or Windows 8
 
 This covers Windows 8 and Windows 2012
@@ -68,10 +71,12 @@ Copy the SXS folder for 32-bit Windows 8 first, followed by the SXS folder for 6
 
 Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and it is easier to copy all files than to select just the ones needed. The SXS folders for Windows 2012 are different to those for Windows 2012 R2 and can co-exist within the same FineBuild \SXS folder.
 
+---
 ### Download for Windows 2008 R2 or Windows 7
 
 If you are installing on Windows 2008 R2 or Windows 7, FineBuild will always install .Net 3.5 using the media included with Windows. No download is needed.
 
+---
 ### Download for Windows 2008 or below
 
 This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
@@ -82,9 +87,10 @@ This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
 
    | Version | Source | Destination |
    --- | --- | ---
-   | SQL 2008 | \x86\redist\DotNetFrameworks | Additional Components\Redist |
    | SQL 2008 R2 | \redist\DotNetFrameworks | Additional Components\Redist |
+   | SQL 2008 | \x86\redist\DotNetFrameworks | Additional Components\Redist |
 
+---
 ## FineBuild .Net 3.5 Install
 
 Automated silent installation of .Net 3.5 is performed by Process Id **2AF**. FineBuild will always install .Net 3.5 if the install media is available.
