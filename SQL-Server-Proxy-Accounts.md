@@ -17,5 +17,5 @@ The [Change Proxy Account password](Change-Proxy-Account-password) process must 
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Server Administration](SQL-Server-Administration) | [Top](SQL Server Proxy Accounts) | [xp_cmdshell Proxy Account](xp_cmdshell-Proxy-Account) Next |
+| Previous [SQL Server Administration](SQL-Server-Administration) | [Top](SQL-Server-Proxy-Accounts) | [xp_cmdshell Proxy Account](xp_cmdshell-Proxy-Account) Next |
 --- | --- | ---
