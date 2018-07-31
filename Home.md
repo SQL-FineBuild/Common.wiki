@@ -1,6 +1,8 @@
 # SQL FineBuild Wiki
 Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  The Wayback Machine documentation is not available in Europe due to GDPR concerns.
 
+Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to update and upload plus about 40 new pages to write before the GitHub Wiki is complete. 
+
 The SQL FineBuild Wiki is divided into the following sections:
 * [SQL FineBuild Overview](#sql-finebuild-overview)
 * [Install Preparation](#install-preparation)
@@ -119,11 +121,11 @@ The following items are installed because they are pre-requisites for SQL Server
 | [Install Windows 2003 KB937444](Install-Windows-2003-KB937444) | Filestream compatibility fix for Windows 2003 |
 | [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | Preparation fix for .Net 4 for Windows 2008 |
 | [Install .Net 4.0](Install-.Net-4.0) | Install .Net 4.0 on Windows 2008 and above |
+| [Install Windows 2012 KB4019990](Install-Windows-2012-KB4019990) | Missing d3dcompiler update for Windows 2008 R2 and Windows 2012 |
 | [Install .Net 4.x](Install-.Net-4.x) | Install .Net 4.x on Windows 2008 and above |
 | [Setup Distributed Replay](Setup-Distributed-Replay) | Setup Distributed Replay Utility (DRU) |
 | Setup RSAT | Setup Remote Server Administration Tools (RSAT) |
 | Setup PoSh Trusted Host | Setup PowerShell Trusted Host to allow PS remote execution |
-| [Pre-Requisites Reboot](Pre-Requisites-Reboot) | Reboot if needed after pre-requisites installed |
 
 ### Install SQL Server
 SQL FineBuild will run one of the Standard Builds listed below:
