@@ -1,4 +1,4 @@
-| Previous [Install KB4019990](Install-KB4019990) | [Manual Install](#manual-.net-4.x-install) | Setup [Setup Distributed Replay](Setup-Distributed-Replay) Next |
+| Previous [Install Windows 2012 R2 KB4019990](Install-Windows-2012-R2-KB4019990) | [Manual Install](#manual-.net-4.x-install) | Setup [Setup Distributed Replay](Setup-Distributed-Replay) Next |
 --- | --- | ---
 
 FineBuild can install and configure .Net 4.x (.Net 4.5, through to .Net  4.7.2) as part of the SQL Server install process.
@@ -12,7 +12,7 @@ For some editions of SQL Server or versions of Windows the install media for .Ne
 | [Windows 2008 or above](#download-for-windows-2008-or-above) | any | **[Download](#download-for-windows-2008-or-above)** |
 | [Windows 2003 or below](#windows-2003-or-below) | any | **[Not Available](#windows-2003-or-below)** |
 
-If you are installing .Net 4.6.2 or above on Windows 2012 R2 then you must also [Install KB4019990](Install-KB4019990).
+If you are installing .Net 4.6.2 or above on Windows 2012 R2 then you must also [Install Windows 2012 R2 KB4019990](Install-Windows-2012-R2-KB4019990).
 
 ---
 ### Download for Windows 2008 or above
@@ -117,5 +117,5 @@ The following steps show what you would have to do to install .Net 4.x manually.
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install KB4019990](Install-KB4019990) | [Top](Install-.Net-4.x) | [Setup Distributed Replay](Setup-Distributed-Replay) Next |
+| Previous [Install Windows 2012 R2 KB4019990](Install-Windows-2012-R2-KB4019990) | [Top](Install-.Net-4.x) | [Setup Distributed Replay](Setup-Distributed-Replay) Next |
 --- | --- | ---
