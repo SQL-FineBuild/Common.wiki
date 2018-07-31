@@ -1,4 +1,4 @@
-| Previous [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | [Manual Install](#manual-.net-4.0-install) | [Install Windows 2012 R2 KB4019990](Install-Windows-2012-R2-KB4019990) Next |
+| Previous [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | [Manual Install](#manual-net-40-install) | [Install Windows 2012 KB4019990](Install-Windows-2012-KB4019990) Next |
 --- | --- | ---
  
 FineBuild can install and configure .Net 4.0 as part of the SQL Server install process.
@@ -87,5 +87,5 @@ The following steps show what you would have to do to install .Net 4.0 manually.
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | [Top](Install-.Net-4.0) | [Install Windows 2012 R2 KB4019990](Install-Windows-2012-R2-KB4019990) Next |
+| Previous [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | [Top](Install-.Net-4.0) | [Install Windows 2012 KB4019990](Install-Windows-2012-KB4019990) Next |
 --- | --- | ---
