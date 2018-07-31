@@ -26,7 +26,7 @@ Download the .Net 4.x standalone install media from the location below and put i
 
 | .Net Version | Download Location |
 --- | ---
-| .Net 4.7.2 download | [https://www.microsoft.com/en-us/download/details.aspx?id=863265](https://www.microsoft.com/en-us/download/details.aspx?id=863265) |
+| .Net 4.7.2 download | [http://go.microsoft.com/fwlink/?linkid=863265](http://go.microsoft.com/fwlink/?linkid=863265) |
 | .Net 4.7.1 download | [https://www.microsoft.com/en-us/download/details.aspx?id=56116](https://www.microsoft.com/en-us/download/details.aspx?id=56116) |
 | .Net 4.7 download | [https://www.microsoft.com/en-us/download/details.aspx?id=55167](https://www.microsoft.com/en-us/download/details.aspx?id=55167) |
 | .Net 4.6.2 download | [https://www.microsoft.com/en-us/download/details.aspx?id=53344](https://www.microsoft.com/en-us/download/details.aspx?id=53344) |
