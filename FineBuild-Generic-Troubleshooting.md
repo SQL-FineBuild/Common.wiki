@@ -6,11 +6,8 @@ The FineBuild scripts are designed to simplify troubleshooting, and can be resta
 If FineBuild fails, the following generic troubleshooting process should find the cause of the error:
 
 * [Data Collection](#data-collection)
-
 * [Problem Analysis](#problem-analysis)
-
 * [Re-Run Preparation](#re-run-preparation)
-
 * [SQL FineBuild Restart](#sql-finebuild-restart)
 
 ## Data Collection
@@ -24,12 +21,12 @@ If FineBuild fails, the following generic troubleshooting process should find th
 
 3) Wherever possible, a log of install activity is captured into one of two locations:
 
-| File | Location |
---- | ---
-| FineBuild logs | _DrvProg_:\Program Files\Microsoft SQL Server\FineBuildLogs |
-| | All FineBuild activities are captured in the _FineBuildInstall*_ text file.  Where possible, the log file of a component install is also captured in this folder. |
-| SQL Install logs | _DrvSys_:\Program Files\Microsoft SQL Server\_version_\Setup Bootstrap\Logs |
-| | All SQL Server install activities are captured in this folder.  Every time _Setup_ is run, a subfolder is created to hold the log files of that process |
+   | File | Location |
+   --- | ---
+   | FineBuild logs | _DrvProg_:\Program Files\Microsoft SQL Server\FineBuildLogs |
+   | | All FineBuild activities are captured in the _FineBuildInstall*_ text file.  Where possible, the log file of a component install is also captured in this folder. |
+   | SQL Install logs | _DrvSys_:\Program Files\Microsoft SQL Server\_version_\Setup Bootstrap\Logs |
+   | | All SQL Server install activities are captured in this folder.  Every time _Setup_ is run, a subfolder is created to hold the log files of that process |
 
 ## Problem Analysis
 1) Locate the line number within the script that has failed.
@@ -62,9 +59,9 @@ SQL FineBuild can also be explicitly restarted by using the _/Restart:_ paramete
 
 | Parameter | Action |
 --- | ---
-| /Restart:yes | Restart SQL FineBuild at point of failure.  /Restart:Auto can also be used |
-| /Restart:no | Rerun SQL FineBuild from the beginning.  Do not do ant restart activity |
-| /Restart:5DD | Restart SQL FineBuild at Process Id 5DD |
+| /Restart:yes | Restart SQL FineBuild at point of failure.  (_/Restart:Yes_ is the default action within SQL FinwBuild) |
+| /Restart:no | Rerun SQL FineBuild from the beginning.  Do not do any restart activity |
+| /Restart:5DD | Restart SQL FineBuild at Process Id **5DD** |
 
 If a Process Id is specified with the _/Restart:_ parameter and that Process Id does not exist within SQL FineBuild, the next highest valid Process Id will be used for the restart.
 
