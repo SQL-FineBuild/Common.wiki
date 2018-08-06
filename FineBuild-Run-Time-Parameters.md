@@ -5,11 +5,9 @@ This page lists the parameters that may be required when running SQL FineBuild.
 
 This list is divided into three sections:
 
-[Common Run Time Parameters](#common-run-time-parameters)
-
-[Vol Parameters](#vol-parameters)
-
-[Less Frequent Run Time Parameters](#less-frequent-run-time-parameters)
+* [Common Run Time Parameters](#common-run-time-parameters)
+* [Vol Parameters](#vol-parameters)
+* [Less Frequent Run Time Parameters](#less-frequent-run-time-parameters)
 
 ## Common Run Time Parameters
 It is normal for some of the parameters below to be required:
@@ -48,6 +46,8 @@ It is normal for some of the parameters below to be required:
 | /UseFreeSSMS: | Use Free Standalone SSMS for SQL2014 or below |
 
 [Top](FineBuild-Run-Time-Parameters)
+
+---
 ## Vol Parameters
 The /Vol... parameters are used to describe the volumes to be used in the SQL Server install process.  Each of the standard builds (Server, Workstation, Client) has its own list of _Vol..._ keywords that can be included in any of the _BuildServer_, _BuildWorkstation_ or _BuildClient_ nodes in the _Config_ file, or specified as run-time parameters.  The same volume can be used in multiple _Vol..._ keywords, but SQL Server performance can be maximised spreading the expected I-O load across as many volumes as possible.
 
@@ -93,6 +93,8 @@ Volume types should not be mixed for a given parameter, but different parameters
 | URL | URL.  Specify the URL name only |
 
 [Top](FineBuild-Run-Time-Parameters)
+
+---
 ## Less Frequent Run Time Parameters
 The parameters in the list below are not often required.
 
@@ -159,8 +161,6 @@ The parameters in the list below are not often required.
 | /Validate: | Controls FineBuild validation.  Use a value of NO to suppress validation |
 | /WinLogin01: | to /WinLogin99: see [Configure User Accounts](Configure-User-Accounts) |
 | /X86: | See BOL for details.  Also required by FineBuild for SQL 2005 when installing x86 media on a 64-bit server |
-
-[Top](FineBuild-Run-Time-Parameters)
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
