@@ -1,4 +1,4 @@
-| Previous [Install JRE](Install-JRE) | [Manual Install](#manual-.net-2.0-install) | [Install .Net 3.5](Install-.Net-3.5) Next |
+| Previous [Install JRE](Install-JRE) | [Manual Install](#manual-net-20-install) | [Install .Net 3.5](Install-.Net-3.5) Next |
 --- | --- | ---
 
 FineBuild can install and configure .Net 2.0 as part of the SQL Server install process, but it is recommended that you instead [Install .Net 3.5](Install-.Net-3.5) as this includes the .Net 2.0 components.
@@ -32,6 +32,7 @@ This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
 Automated silent installation of .Net 2.0 is performed by Process Id **2AE**.  It will be run automatically if you are installing SQL 2005, unless you have asked for a more recent version of .Net to be installed.
 
 [Top](Install-.Net-2.0)
+
 ----
 ## Manual .Net 2.0 Install
 
