@@ -32,9 +32,11 @@ When the preparation is complete, the install media will contain [SQL Media Fold
 [[https://raw.githubusercontent.com/SQL-FineBuild/Common/master/Blob/Preparation/MediaPreparation/SQL2014MediaFolders.png|alt=SQL 2014 Media Folders]]
 
 ## Install Media Preparation Example
-The procedure for preparing the install media for Enterprise Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names) for the folder names to use for other SQL Server editions.
+The procedure for preparing the install media for Enterprise Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Folder Names](SQL-Media-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 17 August 2016, but they may change if new versions of these components are released or non-English versions are downloaded.  The file names given in the _SQL2014Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
+The download locations given below were correct as of 17 August 2016, but they may change if new versions of these components are released or non-English versions are downloaded.  
+
+The file names given in the _SQL2014Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
 ### Mandatory Items
 The following items must be completed before FineBuild can be used.
