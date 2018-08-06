@@ -5,15 +5,11 @@ This page lists the parameters that do not normally need to be changed when runn
 
 The Static Parameters are found in all five nodes within the SQL FineBuild _Config_ file:
 
-[Global Node](#global-node)
-
-[BuildServer Node](#buildserver-node)
-
-[BuildWorkstation Node](#buildworkstation-node)
-
-[BuildClient Node](#buildclient-node)
-
-[Files Node](#files-node)
+* [Global Node](#global-node)
+* [BuildServer Node](#buildserver-node)
+* [BuildWorkstation Node](#buildworkstation-node)
+* [BuildClient Node](#buildclient-node)
+* [Files Node](#files-node)
 
 ## Global Node
 The keywords in the Global node are used in all of the Builds.  Where a keyword has the same name as a SQL Server install parameter, it fulfills the same function.
@@ -73,6 +69,9 @@ The keywords in the Global node are used in all of the Builds.  Where a keyword 
 | /TF01: to /TF09: | Trace Flag value | See [Configure SQL Startup Parameters](Configure-SQL-Startup-Parameters) |
 | /WriterSVCStartupType: | Manual | Startup mode for SQL VSS Writer service |
 
+[Top](FineBuild-Static-Parameters)
+
+---
 ### Strings Subnode
 The Strings parameters contain values specific for each of the Builds.  
 
@@ -138,6 +137,9 @@ The vaues for the _Menu..._ parameters can change depending on the SQL Server ve
 | /SQLProgDir: | Microsoft SQL Server | SQL Server program folder name |
 | /SQLRecoveryComplete | Recovery Complete | Message in SQL Error Log when start-up recovery has completed |
 
+[Top](FineBuild-Static-Parameters)
+
+---
 ## BuildServer Node
 The keywords in this node control the fine details of what is installed for a normal Server build.
 
@@ -153,6 +155,9 @@ The keywords in this node control the fine details of what is installed for a no
 | /spConfigureRemoteProcTrans: | 0 | See [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) |
 | /spConfigurexpCmdshell: | 0 | See [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) |
 
+[Top](FineBuild-Static-Parameters)
+
+---
 ## BuildWorkstation Node
 The keywords in this node control the fine details of what is installed for a normal Workstation build.
 
@@ -168,6 +173,9 @@ The keywords in this node control the fine details of what is installed for a no
 | /spConfigureRemoteProcTrans: | 0 | See [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) |
 | /spConfigurexpCmdshell: | 0 | See [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) |
 
+[Top](FineBuild-Static-Parameters)
+
+---
 ## BuildClient Node
 The keywords in this node control the fine details of what is installed for a normal Client build.
 
@@ -176,6 +184,9 @@ The keywords in this node control the fine details of what is installed for a no
 | /Features: | (none) | Additional install features required for local standards |
 | /Options: | (none) | Additional install options required for local standards |
 
+[Top](FineBuild-Static-Parameters)
+
+---
 ## Files Node
 The keywords in this node contain the file names of components that will be used in the Build process.  If an update for any file is downloaded, the new file name should replace the existing file name.
 
