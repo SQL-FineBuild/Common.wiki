@@ -59,8 +59,8 @@ The following items are required in order to allow the SQL Server install to run
 
 1) Create a sub-folder of _SQL Install_ called _Additional Components_
 
-* This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_.
-* The same _Additional Components_ folder can be used for all versions of FineBuild.
+   * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_.
+   * The same _Additional Components_ folder can be used for all versions of FineBuild.
 
 2) If you are installing on Windows Vista or Windows 2008, you must install the latest Service Pack for the operating system, and also install the following components:
 
