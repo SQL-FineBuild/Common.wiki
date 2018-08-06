@@ -2,6 +2,7 @@
 --- | ---
 
 Before FineBuild can be used, the install media must be prepared.  This section explains what needs to be done.
+
 ## Overview
 The install media preparation includes downloading the items below.  Ensure you comply with your site standards regarding downloading, virus checking and licensing of this software. 
 
@@ -33,13 +34,15 @@ When the preparation is complete, the install media will contain [SQL Media Fold
 ## Install Media Preparation Example
 The procedure for preparing the install media for Evaluation Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Folder Names](SQL-Media-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 17 August 2016, but they may change if new versions of these components are released or non-English versions are downloaded.  The file names given in the _SQL2016Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
+The download locations given below were correct as of 17 August 2016, but they may change if new versions of these components are released or non-English versions are downloaded.  
+
+The file names given in the _SQL2016Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
 ### Mandatory Items
 The following items must be completed before FineBuild can be used.
 
 #### SQL Server Install Media
-This section prepares the SQL install media for use by FineBuild.  Many of the Wiki pages referred to below do not yet show details for SQL2016.  In these cases the details for SQL2014 will apply.
+This section prepares the SQL install media for use by FineBuild.
 
 1) Create a folder on a Network Drive.  This can be called _SQL Install_ or any other name you prefer.
 
@@ -55,6 +58,7 @@ This section prepares the SQL install media for use by FineBuild.  Many of the W
 The following items are required in order to allow the SQL Server install to run
 
 1) Create a sub-folder of _SQL Install_ called _Additional Components_
+
 * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_.
 * The same _Additional Components_ folder can be used for all versions of FineBuild.
 
