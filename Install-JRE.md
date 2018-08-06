@@ -7,8 +7,8 @@ FineBuild can install Java Runtime Environment (JRE) as part of the SQL Server i
 
 | Item | Location |
 --- | ---
-| JRE Home Page | [http://www.oracle.com/technetwork/java/index.html](http://www.oracle.com/technetwork/java/index.html) |
-| JRE Download | [http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) |
+| JRE Home Page | [https://www.oracle.com/technetwork/java/index.html](http://www.oracle.com/technetwork/java/index.html) |
+| JRE Download | [https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) |
 | JRE Tutorial | [https://howtoprogramwithjava.com/java-tutorial-podcast-episode-1/](https://howtoprogramwithjava.com/java-tutorial-podcast-episode-1/) |
 
 There is a wealth of other information about Java on the internet.
