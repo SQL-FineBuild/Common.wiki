@@ -61,21 +61,21 @@ The following steps show what you would have to do to install Windows 2003 KB933
    | 32-bit systems | WindowsServer2003-KB933789-x86-ENU.exe |
    | 64-bit systems | WindowsServer2003.WindowsXP-KB933789-x64-ENU.exe |
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallWindows2003KB925336/KB933789Explorer.png|alt=Explorer]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallKB933789/KB933789Explorer.png|alt=Explorer]]
 
 2) The Welcome screen is displayed.  Click _Next_ to continue.
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallWindows2003KB925336/KB933789Welcome.png|alt=Welcome]] 
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallKB933789/KB933789Welcome.png|alt=Welcome]] 
 
 3) Accept the License Agreement.  Click _Next_ to continue.
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallWindows2003KB925336/KB933789License.png|alt=License]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallKB933789/KB933789License.png|alt=License]]
 
 4) Wait while the fix is applied.
  
 5) The installation is complete.  Click _Finish_ to exit.
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallWindows2003KB925336/KB933789Complete.png|alt=Complete]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallKB933789/KB933789Complete.png|alt=Complete]]
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
