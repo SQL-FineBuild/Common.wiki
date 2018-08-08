@@ -58,7 +58,7 @@ This covers Windows 8.1 and Windows 2012 R2
 
 1) Obtain a copy of the Windows 2012 R2 install media. This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012) ISO media.
 
-If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
+   If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
 
 2) Create a sub-folder of _Additional Components\Redist_ called SXS
 
@@ -77,7 +77,7 @@ This covers Windows 8 and Windows 2012
 
 1) Obtain a copy of the Windows 2012 install media. This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012-r2) ISO media.
 
-If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
+   If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
 
 2) Create a sub-folder of _Additional Components\Redist_ called SXS
 
@@ -135,6 +135,7 @@ This covers Windows 8, Windows 8.1, Windows 2012 and Windows 2012 R2
 ```
 [Top](Install-.Net-3.5)
 
+---
 ### Manual Install for Windows 2008 R2 or Windows 7
 
 1) If you are running on Windows 2008 R2 Server Core, then run the following commands:
@@ -151,6 +152,7 @@ This covers Windows 8, Windows 8.1, Windows 2012 and Windows 2012 R2
 ```
 [Top](Install-.Net-3.5)
 
+---
 ### Manual Install for Windows 2008 and Below
 
 This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
