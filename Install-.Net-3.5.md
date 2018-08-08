@@ -9,6 +9,7 @@ For some editions of SQL Server or versions of Windows the install media for .Ne
 
 | Operating system | SQL Server Version | Express Edition | Other Editions |
 --- | :---: | :---: | :---:
+| [Windows 2019](#download-for-windows-2019) | any | **[Download](#download-for-windows-2019)** | **[Download](#download-for-windows-2019)** |
 | [Windows 2016 or Windows 10](#download-for-windows-2016-or-windows-10) | any | **[Download](#download-for-windows-2016-or-windows-10)** | **[Download](#download-for-windows-2016-or-windows-10)** |
 | [Windows 2012 R2 or Windows 8.1](#download-for-windows-2012-r2-or-windows-8.1) | any | **[Download](#download-for-windows-2012-r2-or-windows-8.1)** | **[Download](#download-for-windows-2012-r2-or-windows-8.1)** |
 | [Windows 2012 or Windows 8](#download-for-windows-2012-or-windows-8) | any | **[Download](#download-for-windows-2012-or-windows-8)** | **[Download](#download-for-windows-2012-or-windows-8)** |
@@ -17,6 +18,21 @@ For some editions of SQL Server or versions of Windows the install media for .Ne
 | | SQL2008 R2 | **[Download](#download-for-windows-2008-or-below)** | Included |
 | | SQL 2008 | **[Download](#download-for-windows-2008-or-below)** | Included |
 | | SQL 2005 | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
+
+---
+### Download for Windows 2019
+
+This covers Windows 2019 Pre-release versions.
+
+1) Obtain a copy of the Windows 2019 install media.
+
+2) Create a sub-folder of _Additional Components\Redist_ called SXS
+
+3) Mount the DVD containing the Windows 2019 install media
+
+4) Copy all files containing the name _netfx3_ of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+
+The SXS folder contents for Windows 2019 is different to that for earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
 
 ---
 ### Download for Windows 2016 or Windows 10
@@ -29,9 +45,11 @@ This covers Windows 10 and Windows 2016.
 
 3) Mount the DVD containing the Windows 2016 or Windows 10 install media
 
-4) Copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+4) For Windows 2016 or Windows 10 x64 servers, copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
 
-The SXS folder contents for Windows 2016 is different to that for Windows 2012 R2 and earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
+5) For Windows 10 x86 servers, copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS\x86_ folder
+
+The SXS folder contents for Windows 2016 is different to that for earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
 
 ---
 ### Download for Windows 2012 R2 or Windows 8.1
