@@ -13,10 +13,11 @@ If the install media for Powershell V2 is not available, then for some versions 
 --- | --- | --- | ---
 | [Windows 2008 R2 or above](#download-for-windows-2008-r2-or-above) | Any | Included | Included |
 |[ Windows 2008](#download-for-windows-2008) | Any | Included | Included |
-| [Windows Vista or below](#download-for-windows-vista-or-below) | SQL 2008 R2 | **Download** | **Download** |
-| | SQL 2008 | **Download** | Included |
-| | SQL 2005 | **Download** | **Download** |
+| [Windows Vista or below](#download-for-windows-vista-or-below) | SQL 2008 R2 | **[Download](#download-for-windows-vista-or-below)** | **[Download](#download-for-windows-vista-or-below)** |
+| | SQL 2008 | **[Download](#download-for-windows-vista-or-below)** | Included |
+| | SQL 2005 | **[Download](#download-for-windows-vista-or-below)** | **[Download](#download-for-windows-vista-or-below)** |
 
+---
 ### Download for Windows 2008 R2 or above
 This covers Windows 7, Windows 2008 R2,  Windows 8, Windows 2012 and above
 
@@ -24,9 +25,11 @@ If you are installing on windows 2012 or above, then Powershell V3 is built in t
 
 If you are installing on windows 2008 R2 or Windows 7, then Powershell V2 is built in to this version of Windows.  No download or install is needed.
 
+---
 ### Download for Windows 2008
 If you are installing on Windows Windows 2008 then Powershell V1 will be installed using the media built in to windows.  No download is needed.
 
+---
 ### Download for Windows Vista or below
 This covers Windows XP, Windows 2003 and Windows Vista
 
@@ -36,10 +39,11 @@ If you are installing a server edition of SQL 2008 then the install media for Po
 
 2) Copy the following folder containing the Powershell V1 media
 
-| Source | Destination |
---- | ---
-| \x86\redist\Powershell | Additional Components\Redist |
+   | Source | Destination |
+   --- | ---
+   | \x86\redist\Powershell | Additional Components\Redist |
 
+---
 ## FineBuild Powershell V1 Install
 Automated silent installation of Powershell V1 is performed by Process Id **2AI**.
 
@@ -79,7 +83,7 @@ The following steps show what you would have to do to install Powershell V1 manu
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV1/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | [Top](Install-Powershell-V1) | [Install Powershell V2](Install-Powershell-V2) Next |
 --- | --- | ---
