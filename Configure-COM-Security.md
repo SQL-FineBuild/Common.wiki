@@ -1,4 +1,4 @@
-| Previous [SQL Configuration](Home#sql-configuration) | [Manual Configuration](#manual-com-security-configuration) | [Configure SQL Network Protocols](Configure-SQL-Network-Protocols) Next |
+| Previous [SQL Configuration](Home#sql-server-configuration) | [Manual Configuration](#manual-com-security-configuration) | [Configure SQL Network Protocols](Configure-SQL-Network-Protocols) Next |
 --- | --- | --- 
 
 FineBuild can configure COM security to allow access to Integration Services from remote machines.
@@ -66,5 +66,5 @@ The following steps show what you would have to do for manual COM Security Confi
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Configuration](Home#sql-configuration) | [Top](Configure-COM-Security) | [Configure SQL Network Protocols](Configure-SQL-Network-Protocols) Next |
+| Previous [SQL Configuration](Home#sql-server-configuration) | [Top](Configure-COM-Security) | [Configure SQL Network Protocols](Configure-SQL-Network-Protocols) Next |
 --- | --- | --- |
