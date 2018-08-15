@@ -1,6 +1,6 @@
 # SQL FineBuild Wiki
 
-SQL FineBuild provides 1-click install and best-practice configuration on Windows of SQL Server 2017 down to SQL Server 2005
+SQL FineBuild provides 1-click install and best-practice configuration on Windows of SQL Server 2017 down to SQL Server 2005.
 
 This Wiki provides the documentation for SQL FineBuild is divided into the following sections:
 * [SQL FineBuild Overview](#sql-finebuild-overview)
@@ -8,8 +8,8 @@ This Wiki provides the documentation for SQL FineBuild is divided into the follo
 * [SQL Install](#sql-install)
 * [SQL Fixes Install](#sql-fixes-install)
 * [Extra Components Install](#extra-components-install)
-* [SQL Configuration](#sql-configuration)
-* [User Configuration](#user-configuration)
+* [SQL Server Configuration](#sql-server-configuration)
+* [User Profile Configuration](#user-profile-configuration)
 
 Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  The Wayback Machine documentation is not available in Europe due to GDPR concerns.
 
@@ -223,7 +223,7 @@ Authors of some of the Community components have donation links.  **If you use a
 | [Install ZoomIt](Install-ZoomIt) | Zoom into a portion of your Windows display |
 
 [Top](Home)
-## SQL Configuration
+## SQL Server Configuration
 The following items perform the best-practice configuration of SQL Server.  The SQL Configuration items are performed by the _FineBuild5ConfigureSQL_ script
 
 | Item | Comment |
@@ -276,7 +276,7 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | Configure Old Accounts | Remove Redundant SQL Server Accounts |
 
 [Top](Home)
-## User Configuration
+## User Profile Configuration
 | Item | Comment |
 --- | ---
 | Configure Books Online Options | Configure BOL Preferences |
