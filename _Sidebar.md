@@ -1,4 +1,4 @@
-Key SQL FineBuild Links:
+**Key SQL FineBuild Links:**
 
 * [SQL FineBuild Wiki](https://github.com/SQL-FineBuild/Common/wiki)
 * [Latest Stable Release](https://github.com/SQL-FineBuild/v3.4/releases)
