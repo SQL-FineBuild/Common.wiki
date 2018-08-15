@@ -4,9 +4,13 @@ Key SQL FineBuild Links:
 * [Latest SQL FineBuild Release](https://github.com/SQL-FineBuild/v3.4/releases)
 * [Issues Log](https://github.com/SQL-FineBuild/Common/issues)
 
-The following versions of Windows are supported by SQL FineBuild:
+SQL FineBuild supports:
 
-Both 64-bit and (where relevant) 32-bit versions are supported, along with Clustered, Non-Clustered and Core implementations of server operating systems
+* All SQL Server versions from SQL 2017 through to SQL 2005
+* Clustered, Non-Clustered and Core implementations of server operating systems
+* 64-bit and (where relevant) 32-bit versions of Windows
+
+The following Windows versions are supported:
 
 * Windows 2019 Preview
 * Windows 2016
