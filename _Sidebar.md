@@ -1,7 +1,8 @@
 Key SQL FineBuild Links:
 
 * [SQL FineBuild Wiki](https://github.com/SQL-FineBuild/Common/wiki)
-* [Latest SQL FineBuild Release](https://github.com/SQL-FineBuild/v3.4/releases)
+* [Latest Stable Release](https://github.com/SQL-FineBuild/v3.4/releases)
+* [Latest Beta Release](https://github.com/SQL-FineBuild/v3.4/tree/v3.4.2)
 * [Issues Log](https://github.com/SQL-FineBuild/Common/issues)
 
 SQL FineBuild supports:
