@@ -1,9 +1,8 @@
 # SQL FineBuild Wiki
-Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  The Wayback Machine documentation is not available in Europe due to GDPR concerns.
 
-Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to update and upload plus about 40 new pages to write before the GitHub Wiki is complete. 
+SQL FineBuild provides 1-click install and best-practice configuration on Windows of SQL Server 2017 down to SQL Server 2005
 
-The SQL FineBuild Wiki is divided into the following sections:
+This Wiki provides the documentation for SQL FineBuild is divided into the following sections:
 * [SQL FineBuild Overview](#sql-finebuild-overview)
 * [Install Preparation](#install-preparation)
 * [SQL Install](#sql-install)
@@ -11,6 +10,10 @@ The SQL FineBuild Wiki is divided into the following sections:
 * [Extra Components Install](#extra-components-install)
 * [SQL Configuration](#sql-configuration)
 * [User Configuration](#user-configuration)
+
+Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  The Wayback Machine documentation is not available in Europe due to GDPR concerns.
+
+Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to review and upload plus about 50 new pages to write before the GitHub Wiki is complete. 
 
 ## SQL FineBuild Overview
 | Item | Comment |
