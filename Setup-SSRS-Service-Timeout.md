@@ -1,36 +1,36 @@
-| Previous [Setup Service Timeout](Setup-Service-Timeout) | [Manual Install](#manual-setup-ssrs-service-timeout-processing) | [Setup Power Configuration](Setup-Power-Configuration) Next |
+| Previous [Setup Service Timeout](Setup-Service-Timeout) | [Manual Install](#manual-setup-RS-service-timeout-processing) | [Setup Power Configuration](Setup-Power-Configuration) Next |
 --- | --- | ---
 
-FineBuild can set the Windows Service Timeout value to allow SQL Server 2008 R2 SSRS to start correctly.
+FineBuild can set the Windows Service Timeout value to allow SQL Server 2008 R2 RS to start correctly.
 
-Many sites have reported a problem with SQL Server 2008 and SQL Server 2008 R2 SSRS not starting correctly if SP2 or above is installed.  This problem does not occurr with other versions of SQL Server, and only happens on Windows 2008 R2 and below.  Microsoft has published a work-round that fixes this problem for some situations, but the only fix known to work in all situations is to increase the Windows Service Timeout limit.
+Many sites have reported a problem with SQL Server 2008 and SQL Server 2008 R2 RS not starting correctly if SP2 or above is installed.  This problem does not occurr with other versions of SQL Server, and only happens on Windows 2008 R2 and below.  Microsoft has published a work-round that fixes this problem for some situations, but the only fix known to work in all situations is to increase the Windows Service Timeout limit.
 
-The requirements to change the Windows Service Timeout limit for SSRS re given in the table below:
+The requirements to change the Windows Service Timeout limit for RS re given in the table below:
 
 | SQL Version | Windows Version | Set Timeout |
 --- | --- | ---
 | SQL 2012 or above | Any | Not needed |
-| SQL 2008 +/- R2 with SSRS | Windows 2012 or above | Not needed |
-| SQL 2008 +/- R2 with SSRS | Windows 2008 R2 or below | **Required** |
-| SQL 2008 +/- R2 without SSRS | Any | Not needed |
+| SQL 2008 or SQL 2008 R2 with RS | Windows 2012 or above | Not needed |
+| SQL 2008 or SQL 2008 R2 with RS | Windows 2008 R2 or below | **Required** |
+| SQL 2008 or SQL 2008 R2 without RS | Any | Not needed |
 | SQL 2005 or below | Any | Not needed |
 
-## FineBuild Setup SSRS Service Timeout Processing
+## FineBuild Setup RS Service Timeout Processing
 
-Automated processing of Setup SSRS Service Timeout relates to Process Id **1CA** in the _FineBuild1Preparation_ script.
+Automated processing of Setup RS Service Timeout relates to Process Id **1CA** in the _FineBuild1Preparation_ script.
 
-If SQL Server 2008 SSRS or SQL Server 2008 R2 R2 SSRS is being installed at SP2 or above, and also being installed on Windows 2008 R2 or below, then FineBuild will set the Windows service timeout value to 1 minute if it is currently set to a lower value.  This process is not required for other versions of SQL Server.
+If SQL Server 2008 RS or SQL Server 2008 R2 R2 RS is being installed at SP2 or above, and also being installed on Windows 2008 R2 or below, then FineBuild will set the Windows service timeout value to 1 minute if it is currently set to a lower value.  This process is not required for other versions of SQL Server.
 
 If FineBuild does change the service timeout value then it will also schedule a reboot of the server that will be performed before the SQL Server install is started.
 
-[Top](Setup-SSRS-Service-Timeout)
+[Top](Setup-RS-Service-Timeout)
 
 ----
-## Manual Setup SSRS Service Timeout Processing
+## Manual Setup RS Service Timeout Processing
 
-The following steps show what you would have to do to setup SSRS Service Timeout manually.  FineBuild does all of this work for you automatically.
+The following steps show what you would have to do to setup RS Service Timeout manually.  FineBuild does all of this work for you automatically.
 
-If SQL Server 2008 SSRS or SQL Server 2008 R2 SSRS is being installed on Windows 2008 R2 or below, the Windows Service Timeout must be set to at least 1 minute to allow the SSRS service time to start.
+If SQL Server 2008 RS or SQL Server 2008 R2 RS is being installed on Windows 2008 R2 or below, the Windows Service Timeout must be set to at least 1 minute to allow the RS service time to start.
 
 1) Open the Registry Editor by Start -> Run and type _regedit_
 
