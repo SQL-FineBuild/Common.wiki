@@ -3,6 +3,12 @@
 
 FineBuild can set up the Windows Power Configuration to optimise performance for SQL Server.
 
+## Group Policy Management
+
+The Setup Windows Power Configuration can be enforced by [Group Policy Management](Group-Policy-Management).
+
+## FineBuild Power Configuration Processing
+
 Automated processing of Power Configuration relates to Process Id **1CC** in the _FineBuild1Preparation_ script, and is controlled by the parameter below:
 
 | SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
@@ -15,8 +21,6 @@ Automated processing of Power Configuration relates to Process Id **1CC** in the
 | SQL2008R2 | /SetupPowerCfg: | Yes | No | No |
 | SQL2008 | /SetupPowerCfg: | Yes | No | No |
 | SQL2005 | /SetupPowerCfg: | Yes | No | No |
-
-## FineBuild Power Configuration Processing
 
 The server is set to the **High Performance** power plan.
 
