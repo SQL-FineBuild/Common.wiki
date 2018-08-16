@@ -9,7 +9,8 @@ Setup Windows Audit configuration helps to log use of sensitive facilities and s
 ## Group Policy Management
 The Setup Windows Audit configuration can be enforced by [Group Policy Management](Group-Policy-Management).
 
-## FineBuild Power Configuration Processing
+## FineBuild Windows Audit Processing
+
 Automated configuration of Windows Audit relates to Process Id **1CE** in the _FineBuild1Preparation_ script, and is controlled by the parameter below:
 
 | SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
