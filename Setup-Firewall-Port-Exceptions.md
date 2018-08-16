@@ -1,4 +1,4 @@
-| Previous [Setup Windows Audit](Setup-Windows-Audit) | [#Manual Install](#Manual-Install) | [Setup Network Adaptors](Setup-Network-Adaptors) Next |
+| Previous [Setup Windows Audit](Setup-Windows-Audit) | [Manual Install](#manual-setup-firewall-port-exceptions-processing) | [Setup Network Adaptors](Setup-Network-Adaptors) Next |
 --- | --- | ---
 
 FineBuild can set up Firewall Port Exceptions needed for SQL Server.
@@ -87,7 +87,7 @@ FineBuild also uses the following parameters to help Configure the Firewall Port
 
 SQL FineBuild will set up the Firewall Port exceptions as shown above, using the port numbers specified by the parameters.  Only the ports for the components being installed will be opened.
 
-[Top](#Top)
+[Top](Setup-Firewall-Port-Exceptions)
 
 ----
 ## Manual Setup Firewall Port Exceptions Processing
