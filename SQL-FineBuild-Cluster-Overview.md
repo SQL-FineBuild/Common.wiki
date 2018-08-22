@@ -18,8 +18,9 @@ SQL FineBuild can also combine SQL clustering with AlwaysOn.
 
 SQL FineBuild supports both _Active/Passive_ and _Active/Active_ cluster installations for single or multiple instances of SQL Server.  In both of these situations, a given SQL Server instance can only be Active on a single node at any one time.  The situation where multiple nodes can update a single database is not supported by Windows Failover Clustering.
 
-| Active/Passive | All active SQL Server Cluster instances are hosted on a single Windows Cluster node |
+| Cluster Type | Description |
 --- | ---
+| Active/Passive | All active SQL Server Cluster instances are hosted on a single Windows Cluster node |
 | Active/Active | An active SQL Server Cluster instance can be hosted on any of the Windows Cluster nodes |
 
 In an Active/Active situation it is often useful that a given SQL Server Cluster instance will automatically become active on a specific Windows Cluster node if the node that it is running on is rebooted.  If this is desired then include the following parameter when installing that instance:
