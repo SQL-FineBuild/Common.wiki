@@ -11,12 +11,17 @@ Before FineBuild can be used, the following items must be downloaded and placed 
 
 Click on the relevant link below for details of setting up the install media for the SQL Server version and edition to be installed.
 
-If you need to copy information from an .ISO file, then [Pismo File Mount](Pismo-File-Mount) provides a virtual DVD drive that can help when doing this work.
-
-Also see [SQL Media Folder Names](SQL-Media-Folder-Names) for how to use different names for the FineBuild install media folders.
+* To copy information from an .ISO file, see [Pismo File Mount](Pismo-File-Mount) for a virtual DVD drive that makes this easy.
+* See [SQL Media Folder Names](SQL-Media-Folder-Names) for details of a folder structure that supports all SQL Server Editions and Versions.
 
 | Item | Comment |
 --- | ---
+| | **SQL Server 2019** |
+| SQL 2019 Media Preparation | Install media preparation for all editions of SQL Server 2019 _except_ Express Edition |
+| SQL 2019 Express Edition Media Preparation | Install media preparation for SQL Server 2019 Express Edition |
+| | **SQL Server 2017** |
+| SQL 2017 Media Preparation | Install media preparation for all editions of SQL Server 2017 _except_ Express Edition |
+| SQL 2017 Express Edition Media Preparation | Install media preparation for SQL Server 2017 Express Edition |
 | | **SQL Server 2016** |
 | [SQL 2016 Media Preparation](SQL-2016-Media-Preparation) | Install media preparation for all editions of SQL Server 2016 _except_ Express Edition |
 | [SQL 2016 Express Edition Media Preparation](SQL-2016-Express-Edition-Media-Preparation) | Install media preparation for SQL Server 2016 Express Edition |
