@@ -1,7 +1,7 @@
 | Previous [Lightweight Server Role](Lightweight-Server-Role) | [Management Server Role](Management-Server-Role) Next |
 --- | ---
 
-This page describes the Legacy Server Build SQL FineBuild deployment file.
+This page describes the Legacy Server Build deployment file.
 
 The assumptions relating to this role are:
 
