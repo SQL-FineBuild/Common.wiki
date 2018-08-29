@@ -1,7 +1,7 @@
 | Previous [Site Level Default Values](Site-Level-Default-Values) | [Lightweight Server Role](Lightweight-Server-Role) Next |
 --- | ---
 
-This page describes the Workhorse Server Role SQL FineBuild deployment file.
+This page describes the Workhorse Server Role deployment file.
 
 The assumptions relating to this role are:
 
@@ -62,9 +62,13 @@ The role file contains all the parameters that define the role.  All servers bui
     /RSEXECPASSWORD:"Prf53g#fdf$Efbv8QGH3"           ^
    /SetupDistributor:Yes
 ```
-2) Create similar Server files for each of the other servers that will use this role.  The _/SetupDistributor:_ parameter should only be included for those servers that will act as a replication distributor.
+2) Create similar Server files for each of the other servers that will use this role.  
 
-3) When each install file is run, it runs the role file to pick up the standard role parameters.  The role file then runs the environment default values file which in turn will invoke FineBuild with the combined set of parameters.
+   The _/SetupDistributor:_ parameter should only be included for those servers that will act as a replication distributor.
+
+3) When each install file is run, it runs the role file to pick up the standard role parameters.  
+
+   The role file then runs the environment default values file which in turn will invoke FineBuild with the combined set of parameters.
 
 4) At run time add the _/AdminPassword:_ parameter to specify your password.  This will allow SQL FineBuild to log on automatically when it needs to perform a reboot.
 
