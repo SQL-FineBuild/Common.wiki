@@ -1,7 +1,7 @@
 | Previous [Management Server Role](Management-Server-Role) | [Administration Server Role](Administration-Server-Role) Next |
 --- | ---
 
-This page describes the Developer Workstation Role SQL FineBuild deployment file.
+This page describes the Developer Workstation Role deployment file.
 
 The assumptions relating to this role are:
 
