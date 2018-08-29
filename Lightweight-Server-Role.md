@@ -1,7 +1,7 @@
 | Previous [Workhorse Server Role](Workhorse-Server-Role) | [Legacy Server Build](Legacy-Server-Build) Next |
 --- | ---
 
-This page describes the Lightweight Server Role SQL FineBuild deployment file.
+This page describes the Lightweight Server Role deployment file.
 
 The assumptions relating to this role are:
 
