@@ -1,7 +1,7 @@
 | Previous [Developer Workstation Role](Developer-Workstation-Role) | [Installing SQL Server on Windows Core](Installing-SQL-Server-on-Windows-Core) Next |
 --- | ---
 
-This page describes the Administration Server Role SQL FineBuild deployment file.
+This page describes the Administration Server Role deployment file.
 
 The assumptions relating to this role are:
 
