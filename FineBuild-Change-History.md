@@ -1,9 +1,12 @@
-| Previous [FineBuild Reviews](FineBuild-Reviews) | [FineBuild V3.4.0 Release Contents](FineBuild-V3.4.0-Release-Contents) Next |
+| Previous [FineBuild Reviews](FineBuild-Reviews) | [FineBuild V3.4.1 Release Contents](FineBuild-V3.4.1-Release-Contents) Next |
 --- | ---
+
+The table below shows a list of SQL FineBuild stable releases:
 
 | Version | Date | Description |
 --- | --- | ---
-| 3.4.0 B1 | 16 Dec 2016 | [FineBuild V3.4.0 Release Contents](FineBuild-V3.4.0-Release-Contents) |
+| 3.4.1 | 26 Jul 2018 | [FineBuild V3.4.1 Release Contents](FineBuild-V3.4.1-Release-Contents) |
+| 3.4.0 | 02 Jul 2018 | [FineBuild V3.4.0 Release Contents](FineBuild-V3.4.0-Release-Contents) |
 | 3.3.0 | 24 Aug 2016 | [FineBuild V3.3.0 Release Contents](FineBuild-V3.3.0-Release-Contents) |
 | 3.2.1 | 10 Jul 2014 | [FineBuild V3.2.1 Release Contents](FineBuild-V3.2.1-Release-Contents) |
 | 3.2.0 | 22 Mar 2014 | [FineBuild V3.2.0 Release Contents](FineBuild-V3.2.0-Release-Contents) |
@@ -19,5 +22,5 @@
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Reviews](FineBuild-Reviews) | [Top](FineBuild-Change-History) | [FineBuild V3.4.0 Release Contents](FineBuild-V3.4.0-Release-Contents) Next |
+| Previous [FineBuild Reviews](FineBuild-Reviews) | [Top](FineBuild-Change-History) | [FineBuild V3.4.1 Release Contents](FineBuild-V3.4.1-Release-Contents) Next |
 --- | --- | ---
