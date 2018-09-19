@@ -81,10 +81,10 @@ When installing on Windows 2008 or above, SQL FineBuild must be run using the Ad
 | [Setup User Rights](Setup-User-Rights) | Set Windows Rights and Privileges for Users |
 | [Setup SPNs](Setup-SPNs) | Setup Service Principal Names (SPNs) for Kerberos authentication |
 | [Setup No Windows Global Access](Setup-No-Windows-Global-Access) | Disable Windows Global Access to Server |
-| | **Drive Preparation** |
-| [Setup Drive Labels](Setup-Drive-Labels) | Drive Labels set for all drives used by SQL FineBuild |
-| [Setup Drive Shares](Setup-Drive-Shares) | Network shares created for all drives used by SQL FineBuild |
-| [Setup No Drive Indexing](Setup-No-Drive-Indexing) | Disable Contents Indexing for all drives used by SQL FineBuild |
+| | **Volume Preparation** |
+| [Setup Volume Labels](Setup-Volume-Labels) | Volume Labels set for all local volumes used by SQL FineBuild |
+| [Setup Volume Shares](Setup-Volume-Shares) | Network shares created for all local volumes used by SQL FineBuild |
+| [Setup No Drive Indexing](Setup-No-Drive-Indexing) | Disable Contents Indexing for all local volumes used by SQL FineBuild |
 | | **Folder Preparation** |
 | [Setup SQL Folder Structure](Setup-SQL-Folder-Structure) | Create folders needed for SQL Server installation |
 | [Setup System Temp Folder](Setup-System-Temp-Folder) | Change location of System _\Temp_ folder |
