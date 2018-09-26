@@ -7,7 +7,7 @@
 
 SQL FineBuild supports:
 
-* All SQL Server versions from SQL 2017 through to SQL 2005
+* All SQL Server versions from SQL 2019 through to SQL 2005
 * Clustered, Non-Clustered and Core implementations of server operating systems
 * 64-bit and (where relevant) 32-bit versions of Windows
 
