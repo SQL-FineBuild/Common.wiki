@@ -1,6 +1,6 @@
 # SQL FineBuild Wiki
 
-SQL FineBuild provides 1-click install and best-practice configuration on Windows of SQL Server 2017 down to SQL Server 2005.
+SQL FineBuild provides 1-click install and best-practice configuration on Windows of SQL Server 2019 down to SQL Server 2005.
 
 This Wiki provides the documentation for SQL FineBuild is divided into the following sections:
 * [SQL FineBuild Overview](#sql-finebuild-overview)
