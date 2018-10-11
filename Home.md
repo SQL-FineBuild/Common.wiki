@@ -11,7 +11,7 @@ This Wiki provides the documentation for SQL FineBuild is divided into the follo
 * [SQL Server Configuration](#sql-server-configuration)
 * [User Profile Configuration](#user-profile-configuration)
 
-[![Visitor Count](https://clustrmaps.com/map_v2.png?cache=no&cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)][ClustrMapsVisitorCount]
+[![Visitor Count](https://clustrmaps.com/map_v2.png?camo=no&cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)][ClustrMapsVisitorCount]
 
 [ClustrMapsVisitorCount]: https://clustrmaps.com/site/1abob
 
