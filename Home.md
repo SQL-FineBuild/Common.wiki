@@ -11,9 +11,9 @@ This Wiki provides the documentation for SQL FineBuild is divided into the follo
 * [SQL Server Configuration](#sql-server-configuration)
 * [User Profile Configuration](#user-profile-configuration)
 
-[![Visitor Count](https://clustrmaps.com/map_v2.png?camo=no&cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)][ClustrMapsVisitorCount]
+[![Visitor Count](https://clustrmaps.com/site/1abob)](#)
 
-[ClustrMapsVisitorCount]: https://clustrmaps.com/site/1abob
+<a href="#"><img src="https://clustrmaps.com/map_v2.png?cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba" /></a>
 
 Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  The Wayback Machine documentation is not available in Europe due to GDPR concerns.
 
