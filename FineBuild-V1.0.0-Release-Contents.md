@@ -65,7 +65,7 @@ FineBuild V1.0.0 is the initial version of SQL FineBuild and introduces:
 | Included Configure Windows Preferences | want | done |
 | Included Disable Install Login | want | done |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2008 - 2019  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2008 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Change History](FineBuild-Change-History) | [Top](FineBuild-V1.0.0-Release-Contents) | [FineBuild V1.1.0 Release Contents](FineBuild-V1.1.0-Release-Contents) Next |
 --- | --- | ---
