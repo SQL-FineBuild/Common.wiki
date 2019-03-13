@@ -28,8 +28,8 @@ FineBuild also uses the following parameters to help configure Database Mail:
 
 | Parameter | Default Value | Description |
 --- | --- | ---
-| Mailserver | _see text_ | Name of the Mail Server to be used.  This will default to the nearest Exchange Server in the Domain if one can be found. |
-| DBMailProfile | Public DB Mail | Database Mail profile name. |
+| /Mailserver: | _see text_ | Name of the Mail Server to be used.  This will default to the nearest Exchange Server in the Domain if one can be found. |
+| /DBMailProfile: | Public DB Mail | Database Mail profile name. |
 
 FineBuild will automatically:
 1. Enable the use of Database Mail
