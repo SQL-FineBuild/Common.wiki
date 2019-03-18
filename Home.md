@@ -13,9 +13,9 @@ This Wiki provides the documentation for SQL FineBuild is divided into the follo
 
 [![Visitor Count](https://clustrmaps.com/map_v2.png?cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)](https://clustrmaps.com/site/1abob)
 
-Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  The Wayback Machine documentation is not available in Europe due to GDPR concerns.
+Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.
 
-Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to review and upload plus about 50 new pages to write before the GitHub Wiki is complete. 
+Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to review and upload plus about 70 new pages to write before the GitHub Wiki is complete. 
 
 ## SQL FineBuild Overview
 | Item | Comment |
@@ -30,8 +30,6 @@ Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to rev
 | | **Advanced Features** |
 | [FineBuild Special Builds](FineBuild-Special-Builds) | The advanced Special Builds available in SQL FineBuild |
 | [SQL Media Folder Names](SQL-Media-Folder-Names) | The best names for SQL FineBuild Media folders |
-| Upgrade SQL Server Version | Upgrade to a new version of SQL Server |
-| Apply SQL Server SP or CU | Apply SP or CU after SQL Server has been installed |
 | [SQL Server Cluster Install](SQL-Server-Cluster-Install) | Install SQL Server as a Cluster |
 | [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | Deploying SQL Server across your organisation |
 | [Non-English Versions Of SQL Server](Non-English-Versions-Of-SQL-Server) | Installing non-English versions of SQL Server |
@@ -261,10 +259,10 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | [Backup Reporting Service Encryption Keys](Backup-Reporting-Service-Encryption-Keys) | Backup encryption keys used by Reporting Services |
 | [Configure Reporting Service IIS Alias](Configure-Reporting-Service-IIS-Alias) | Configure IIS Alias for Reporting Services |
 | | **Configure Database Options** |
-| Configure msdb database | Move msdb files to standard locations |
-| Configure tempdb database | Move tempdb files to standard locations and set number of files |
+| Configure msdb Database | Move msdb files to standard locations |
+| Configure tempdb Database | Move tempdb files to standard locations and set number of files |
 | Configure System Index Enhancements | Additional indexes for System Tables to improve performance |
-| Configure Full-Text options | Set optimum Full-Text Search options |
+| Configure Full-Text Options | Set optimum Full-Text Search options |
 | | **Configure SQL Server Management** |
 | [Configure System DB Management](Configure-System-DB-Management) | Configure routines to help manage SQL Server |
 | [Configure DBA Database](Configure-DBA-Database) | Configure database for DBA routines |
@@ -292,4 +290,4 @@ The following items perform the best-practice configuration of SQL Server.  The 
 
 [Top](Home)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
