@@ -20,7 +20,7 @@ There are multiple tasks needed to configure a Report Services Instance:
 | Connect Report Services to the database | Needed for Cluster Install |
 | Configure Report Services URLs | URLs include Cluster name and RS Alias name |
 | [Setup HTTP Reservation Security](Setup-HTTP-Reservation-Security) | Needed when RS uses a Domain Service Account |
-| Setup RS Encryption Key | Save RS Encryption Key in a standard location |
+| Backup RS Service Master Key | Backup RS Service Master Key |
 | Setup DBA Groups as RS Administrators | Replace Windows Administrators with DBA Groups as RS Administrators |
 | Setup RS Unattended Report Execution Account | Account used to run Scheduled Reports |
 | Setup RS Email Account | Account used to send Reports via Email |
