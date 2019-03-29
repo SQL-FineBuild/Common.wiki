@@ -91,31 +91,35 @@ The following steps show what you would have to do to install .Net 4.x manually.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/Explorer.png|alt=Explorer]]
 
-2) If you get a User Account Control message, click _Yes_ to continue.
+2) If you get a File Security Warning message, click _Run_ to continue.
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/UAC.png|alt=UACC]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/FileSecurity.png|alt=File Security]]
 
-3) Wait while the .Net 4.x files are extracted.
+3) If you get a User Account Control message, click _Yes_ to continue.
+
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/UACC.png|alt=UACC]]
+
+4) Wait while the .Net 4.x files are extracted.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/Extract.png|alt=Extract]]
 
-4) Accept the End User License Agreement, and then click _Install_ to continue.
+5) Wait while the .Net Logo is displayed.
+
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/NetLogo.png|alt=Logo]]
+
+6) Accept the End User License Agreement, and then click _Install_ to continue.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/License.png|alt=License]]
 
-5) The Installation Progress window is displayed.  Please wait until the .Net 4.x install is complete.
+7) The Installation Progress window is displayed.  Please wait until the .Net 4.x install is complete.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/Progress.png|alt=Progress]]
 
-6) If you get a message similar to the one below, click either _Yes_ or _No_ to proceed.
-
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/Message.png|alt=Message]]
-
-7) The Installation is Complete window is displayed when the .Net 4.x upgrade is complete.  Click _Finish_ to continue.
+8) The Installation is Complete window is displayed when the .Net 4.x upgrade is complete.  Click _Finish_ to continue.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Windows 2012 KB4019990](Install-Windows-2012-KB4019990) | [Top](Install-.Net-4.x) | [Setup Distributed Replay](Setup-Distributed-Replay) Next |
 --- | --- | ---
