@@ -30,6 +30,8 @@ There are multiple tasks needed to configure a Report Services Instance:
 | Connect RS Instance to Cluster | Needed for Cluster Install |
 | Setup IIS Alias for RS | Allow RS to be accessed via a DNS Alias |
 | Setup RS IE Compatibility | Allow IE Compatibility Mode for Reports |
+| Configure Reporting Services Keep Alive | Configure job to keep Report Servicees running |
+
 
 [Top](Configure-Reporting-Services-Instance)
 
