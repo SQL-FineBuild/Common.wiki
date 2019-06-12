@@ -1,4 +1,4 @@
-| [Proc FB_Failover](Proc-FB_Failover) | [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) Next |
+| [Proc FB_AGFailover](Proc-FB_AGFailover) | [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) Next |
 --- | ---
 
 The FB_AGPostFailover procedure performs a number of tasks needed following an Availability Group state change.
@@ -24,5 +24,5 @@ Authorisation is updated for the Data Quality Databases to reflect the Failover 
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| [Proc FB_Failover](Proc-FB_Failover) | [Top](Proc-FB_AGPostFailover) | [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) Next |
+| [Proc FB_AGFailover](Proc-FB_AGFailover) | [Top](Proc-FB_AGPostFailover) | [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) Next |
 --- | --- | ---
