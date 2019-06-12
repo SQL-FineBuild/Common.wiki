@@ -140,7 +140,7 @@ The Set-AOAlerts script is used to install the following processes:
 | Alert Event - AG State Change | Trigger Job DBA: AG State Change when an AG state change occurrs |
 | Job DBA: AG State Change | Run FB_AGPostFailover in response to an Event Trigger |
 | [Proc FB_AGFailover](Proc-FB_AGFailover) | Process planned failover of an Availability Group |
-| Proc FB_AGPostFailover | Configure DB Synchronisation and Job Schedules following an Availability Group failover |
+| [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) | Configure DB Synchronisation and Job Schedules following an Availability Group failover |
 
 ## The _Set-ASAccounts_ File
 This file sets up the system administrator accounts for SQL 2005 Analysis Services.
