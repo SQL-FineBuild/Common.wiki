@@ -31,6 +31,7 @@ Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to rev
 | [FineBuild Special Builds](FineBuild-Special-Builds) | The advanced Special Builds available in SQL FineBuild |
 | [SQL Media Folder Names](SQL-Media-Folder-Names) | The best names for SQL FineBuild Media folders |
 | [SQL Server Cluster Install](SQL-Server-Cluster-Install) | Install SQL Server as a Cluster |
+| [SQL Server Always On Install](SQL-Server-Always-On-Install) | Install SQL Server as an Always On Cluster |
 | [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | Deploying SQL Server across your organisation |
 | [Non-English Versions Of SQL Server](Non-English-Versions-Of-SQL-Server) | Installing non-English versions of SQL Server |
 | [Security Compliance](Security-Compliance) | Compliance to common security standards |
