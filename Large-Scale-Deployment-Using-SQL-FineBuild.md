@@ -1,4 +1,4 @@
-| Previous [SQL Server Cluster Install](SQL-Server-Cluster-Install) | [Site Level Default Values](Site-Level-Default-Values) Next |
+| Previous [SQL Server Always On Install](SQL-Server-Always-On-Install) | [Site Level Default Values](Site-Level-Default-Values) Next |
 --- | ---
 
 One of the strengths of SQL FineBuild is the ability to deploy standardised builds of SQL Server to a large number of machines.  This section describes how these deployments can be done.
@@ -27,7 +27,7 @@ Details of the parameters used in the Role Files are given in [FineBuild Paramet
 | [Installing SQL Server on Windows Core](Installing-SQL-Server-on-Windows-Core) | Limitations when installing SQL Server on Windows Server Core |
 | [Install SQL Server Using Altiris](Install-SQL-Server-Using-Altiris) | Using SQL FineBuild with a deployment tool |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Server Cluster Install](SQL-Server-Cluster-Install) | [Top](Large-Scale-Deployment-Using-SQL-FineBuild) | [Site Level Default Values](Site-Level-Default-Values) Next |
+| Previous [SQL Server Always On Install](SQL-Server-Always-On-Install) | [Top](Large-Scale-Deployment-Using-SQL-FineBuild) | [Site Level Default Values](Site-Level-Default-Values) Next |
 --- | --- | ---
