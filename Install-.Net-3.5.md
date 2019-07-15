@@ -34,6 +34,8 @@ This covers Windows 2019 Pre-release versions.
 
 The SXS folder contents for Windows 2019 is different to that for earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
 
+If you are planning to install on both Windows 2019 and Windows 2016, then you should ensure the Windows 2019 files for .Net 3.5 are copied after the files for Windows 2016.  Windows 2016 can use the Windows 2019 .Net 3.5 files but Windows 2019 cannot use the Windows 2016 .Net 3.5 files.
+
 ---
 ### Download for Windows 2016 or Windows 10
 
@@ -50,6 +52,8 @@ This covers Windows 10 and Windows 2016.
 5) For Windows 10 x86 servers, copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS\x86_ folder
 
 The SXS folder contents for Windows 2016 is different to that for earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
+
+If you are planning to install on both Windows 2019 and Windows 2016, then you should ensure the Windows 2019 files for .Net 3.5 are copied after the files for Windows 2016.  Windows 2016 can use the Windows 2019 .Net 3.5 files but Windows 2019 cannot use the Windows 2016 .Net 3.5 files.
 
 ---
 ### Download for Windows 2012 R2 or Windows 8.1
@@ -187,7 +191,7 @@ This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018. [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2019. [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install .Net 2.0](Install-.Net-2.0) | [Top](Install-.Net-3.5) | [Install IIS](Install-IIS) Next |
 --- | --- | ---
