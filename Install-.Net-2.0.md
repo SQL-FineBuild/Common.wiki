@@ -12,7 +12,7 @@ The rest of this section only applies to SQL2005 installs, and only if the insta
 | Operating System | SQL Server Version | Express Edition | Other Editions |
 --- | --- | --- | ---
 | [Windows 2008 R2 or Windows 7](#download-for-windows-2008-r2-or-windows-7) | | Included | Included |
-| [Windows 2008 or below](#download-for-windows-2008-or-below) | | **Download** | Included |
+| [Windows 2008 or below](#download-for-windows-2008-or-below) | | **[Download](#download-for-windows-2008-or-below)** | Included |
 
 ### Download for Windows 2008 R2 or Windows 7
 If you are installing on Windows 2008 R2 or Windows 7, FineBuild will always install both .Net 2.0 and .Net 3.5 using the media included with Windows.  No download is needed.
@@ -69,7 +69,7 @@ The following steps show what you would have to do to install .Net 2.0 manually.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net2/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install JRE](Install-JRE) | [Top](Install-.Net-2.0) | [Install .Net 3.5](Install-.Net-3.5) Next |
 --- | --- | ---
