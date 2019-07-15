@@ -9,8 +9,6 @@ The default settings for HTTP Reservation Security do not allow the delegation n
 
 ## FindBuild Setup HTTP Reservation Security
 
-**This process is not live in any released version of SQL FineBuild.  The Manual Process must be performed at this time**
-
 Processing of Setup HTTP Reservation Security relates to Process Id **4RAJ** in the _FineBuild4InstallXtras_ script.  It will always be performed as part of a Report Services install.
 
 SQL FineBuild will perform the following processing:
