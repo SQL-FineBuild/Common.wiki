@@ -29,9 +29,9 @@ The resolution will depend on which scenario has been caused by the problem.  Pr
 
 ### Disaster Recovery Test
 
-This is the most common cause of a Split Brain situation.  
+This is the most common cause of a Split Brain situation.
 
-If a Disaster Recovery Test isolates a Secondary server from the rest of the network and promotes it to a Primary server, then a Split Brain will always occur when the server is rejoined to the network.  This is a deliberate and planned Split Brain situation
+In a Disaster Recovery Test where a Secondary server is isolated from the main network and promoted to a Primary Server, a Split Brain situation will exist when the server is rejoined to the network.  This is a deliberate and planned Split Brain situation.
 
 The resolution is given at [Multiple Servers Hold Primary Role](#multiple-servers-hold-primary-role)
 
