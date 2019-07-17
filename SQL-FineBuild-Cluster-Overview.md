@@ -14,7 +14,7 @@ All of the tasks listed below can be performed by FineBuild, depending on the pa
 * Clustering of PolyBase
 * Installation of other non-clustered components (R Services, client tools, etc)
 
-SQL FineBuild can also combine SQL clustering with AlwaysOn.
+A SQL FineBuild Cluster Install can also combined with a [SQL Server Always On Install](SQL-Server-Always-On-Install).
 
 SQL FineBuild supports both _Active/Passive_ and _Active/Active_ cluster installations for single or multiple instances of SQL Server.  In both of these situations, a given SQL Server instance can only be Active on a single node at any one time.  The situation where multiple nodes can update a single database is not supported by Windows Failover Clustering.
 
@@ -30,6 +30,7 @@ The following aspects of SQL Server clustering are not supported in this version
 
 * Multi-subnet (geographically dispersed) clusters
 * Non-Domain SQL Clusters
+* Non-Windows Clusters
 
 Even though FineBuild makes it easy to install a SQL Server cluster, it cannot provide the DBA skills needed to manage it efficiently.  The specialist skills needed should be planned for, so that any cluster-specific tasks and risks can be understood.
 
@@ -39,7 +40,7 @@ The reasons for creating a cluster should be fully understood and documented, as
 
 The guidance given at https://clusteringformeremortals.wordpress.com is acknowledged for helping in the development of clustering within SQL FineBuild.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL Server Cluster Install](SQL-Server-Cluster-Install) | [Top](SQL-FineBuild-Cluster-Overview) | [Cluster Naming Convention](Cluster-Naming-Convention) Next |
 --- | --- | ---
