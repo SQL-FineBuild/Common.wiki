@@ -33,7 +33,7 @@ FineBuild also uses the following parameters to help configure SQL Service Pack:
 
 | Parameter | Default Value | Description |
 --- | --- | ---
-| SPLevel | _see text_ | The Service Pack to be installed |
+| /SPLevel: | _see text_ | The Service Pack to be installed |
 
 FineBuild needs to know the name of the Service Pack file.  File names for the Service Pack in the table below are coded within FineBuild.  If you want to use a more recent Service Pack then you must supply the file name. 
 
