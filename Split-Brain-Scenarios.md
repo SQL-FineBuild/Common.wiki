@@ -9,14 +9,14 @@ A _Split Brain_ situation is where the the normal Primary and Secondary server r
 
 This can result in one of two situations:
 
-* All servers have the Secondary Role
-* Multiple servers have the Primary Role
+* All servers hold the Secondary Role
+* Multiple servers hold the Primary Role
 
 The potential causes of these situations and their resolution is described the following sections:
 
 * [Split Brain Causes](#split-brain-causes)
-* [All Servers Have Secondary Role](#all-servers-have-secondary-role)
-* [Multiple Servers Have Primary Role](#multiple-servers-have-primary-role)
+* [All Servers Hold Secondary Role](#all-servers-hold-secondary-role)
+* [Multiple Servers Hold Primary Role](#multiple-servers-hold-primary-role)
 
 ## Split Brain Causes
 
@@ -30,7 +30,7 @@ There have been some issues where the failover of the underlying cluster does no
 
 Most situations where a cluster failover has caused a Split Brain have been fixed by Microsoft.  If you are up to date with SQL Server fixes, then it is recommended you raise the problem with Microsoft to find the best way to prevent this problem from happening again.
 
-The resolution will depend on which scenario has been caused by the problem.  Proceed with either [All Servers Have Secondary Role](#all-servers-have-secondary-role) or [Multiple Servers Hold Primary Role](#multiple-servers-hold-primary-role) as appropriate.
+The resolution will depend on which scenario has been caused by the problem.  Proceed with either [All Servers Hold Secondary Role](#all-servers-hold-secondary-role) or [Multiple Servers Hold Primary Role](#multiple-servers-hold-primary-role) as appropriate.
 
 ### Disaster Recovery Test
 
@@ -44,7 +44,7 @@ The resolution is given at [Multiple Servers Hold Primary Role](#multiple-server
 
 ---
 
-## All Servers Have Secondary Role
+## All Servers Hold Secondary Role
 
 In this situation there is no server that holds the Primary Role for a given AG.  This will have the following impacts for that AG:
 
@@ -77,7 +77,7 @@ The resolution for this situation is given below:
 
 ---
 
-## Multiple Servers Have Primary Role
+## Multiple Servers Hold Primary Role
 
 In this situation there is more than one server that is holding the Primary Role for a given AG.  This will have the following impacts for that AG:
 
