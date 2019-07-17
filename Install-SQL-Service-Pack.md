@@ -145,7 +145,7 @@ Each SP is intended to be cumulative, which means (for example) there should be 
 
 10) The Complete window is displayed.  Click _Close_ to end.
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPComplete.png|alt=Complete]]
+    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPComplete.png|alt=Complete]]
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
