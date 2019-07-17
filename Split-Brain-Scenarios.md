@@ -7,11 +7,6 @@ In a normal situation, one server in an AG will hold the Primary Role, and will 
 
 A _Split Brain_ situation is where the the normal Primary and Secondary server roles for Availability Group replication are no longer clear.
 
-This can result in one of two situations:
-
-* All servers hold the Secondary Role
-* Multiple servers hold the Primary Role
-
 The potential causes of these situations and their resolution is described the following sections:
 
 * [Split Brain Causes](#split-brain-causes)
