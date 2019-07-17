@@ -1,7 +1,7 @@
 | Previous Always On Failover | Proc FB_DBRestore Next |
 --- | ---
 
-This page gives some general advice on Availability Group (AG) Split Brain situations.  
+This page gives some general advice on Availability Group (AG) Split Brain situations and their resolutions.
 
 In a normal situation, one server in an AG will hold the Primary Role, and will replicated data to all other servers that hold a Secondary Role within that AG.
 
