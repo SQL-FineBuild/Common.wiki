@@ -1,4 +1,4 @@
-| Previous Always On Failover | Proc FB_DBRestore Next |
+| Previous Always On Failover | [Proc FB_AGFailover](Proc-FB_AGFailover) Next |
 --- | ---
 
 This page gives some general advice on Availability Group (AG) Split Brain situations and their resolutions.
@@ -110,5 +110,5 @@ The resolution for this situation is given below:
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous Always On Failover) | [Top](Split-Brain-Scenarios) | Proc FB_DBRestore Next |
+| Previous Always On Failover | [Top](Split-Brain-Scenarios) | [Proc FB_AGFailover](Proc-FB_AGFailover) Next |
 --- | --- | ---
