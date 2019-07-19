@@ -1,4 +1,4 @@
-| Previous Always On Install | [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) Next |
+| Previous [Split Brain Scenarios](Split Brain Scenarios) | [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) Next |
 --- | ---
 
 The FB_AGFailover procedure performs a failover of the following types of availability group, and can be run on either the Primary server or a Secondary server:  
@@ -88,5 +88,5 @@ Do not use any of the other parameters found within FB_AGFailover, they are used
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous Always On Install | [Top](Proc-FB_AGFailover) | [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) Next |
+| Previous [Split Brain Scenarios](Split Brain Scenarios) | [Top](Proc-FB_AGFailover) | [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) Next |
 --- | --- | ---
