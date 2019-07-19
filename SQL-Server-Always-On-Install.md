@@ -21,9 +21,9 @@ The SQL FineBuild Always On Install process consists of the following:
 | | **Always On Operation** |
 | Always On Failover | Process for performing an Always On failover |
 | [Split Brain Scenarios](Split-Brain-Scenarios) | Scenarios that can cause Split Brain and resolution |
-| Proc FB_DBRestore | Database Restore Procedure |
 | [Proc FB_AGFailover](Proc-FB_AGFailover) | Process planned failover of an Availability Group |
 | [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) | Configure DB Synchronisation and Job Schedules following an Availability Group failover |
+| [Proc FB_DBRestore](Proc-FB_DBRestore) | Database Restore Procedure |
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
