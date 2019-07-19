@@ -64,11 +64,10 @@ Do not use any of the other parameters found within FB_AGFailover, they are used
    If a dAG is being failed over, FB_AGFailover will process the first command to perform the failover, otherwise it will process the second command:
 ```
    ALTER AVAILABILITY GROUP [TFSQLPD] FORCE_FAILOVER_ALLOW_DATA_LOSS;
-```
-
-```
+ 
    ALTER AVAILABILITY GROUP [TFSQLPD] FAILOVER;
 ```
+
 5) Reset Synchronisation Mode
 
    If the availability group was originally using asynchronous replication, FB_AGFailover will process the following command to re-establish asynchronous replication.
