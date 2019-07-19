@@ -212,5 +212,5 @@ TBC
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) | [Top](Proc-FB_AGPostFailover) | [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) Next |
+| Previous [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) | [Top](Proc-FB_DBRestore) | [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) Next |
 --- | --- | ---
