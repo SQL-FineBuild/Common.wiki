@@ -108,7 +108,7 @@ The rest of this page contains the following sections
 
 * ```[ , [ @DBOwner = ]     'owner_account' ]``` Use the specified account as the Database Owner for the restored database
 
-   _owner_account_ is **varchar(120)** with no default, which means use the following table to assign the Database Owner:
+   _owner_account_ is **varchar(120)** with no default, which means the following table will be used to assign the Database Owner:
 
    | Database Name | Owner Account |
    --- | ---
@@ -177,11 +177,12 @@ The rest of this page contains the following sections
 
 ## Return Code Values
 
-TBC
+A return code of 0 means success.  Any other value means failure.
 
 ## Result Sets
 
-TBC
+* If a Restore statement can be generated it will be printed.  It will also be returned in the @SQLRestore OUTPUT variable
+* If a Restore statement can not be generated an error message will be printed
 
 ## Remarks
 
@@ -193,7 +194,7 @@ TBC
 
 ## Permissions
 
-TBC
+**FB_DBRestore** can only be run by a user with _sysadmin_ privileges
 
 ## Examples
 
