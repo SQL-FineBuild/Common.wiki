@@ -1,4 +1,4 @@
-| Previous [Install SQL Cumulative Update](Install-SQL-Cumulative-Update) | [Manual Install](#manual-sql-snac-uupdate) | [Install SQL Books Online Update](Install-SQL-Books-Online-Update) Next |
+| Previous [Install SQL Cumulative Update](Install-SQL-Cumulative-Update) | [Manual Install](#manual-sql-snac-update) | [Install SQL Books Online Update](Install-SQL-Books-Online-Update) Next |
 --- | --- | ---
 
 FineBuild can install the latest SQL Native Client (SNAC) update as part of the SQL install process.
