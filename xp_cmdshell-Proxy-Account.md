@@ -45,9 +45,9 @@ The following process will configure the xp_cmdshell proxy.
 
    Any non-sysadmin user that needs to use xp_cmdshell must be granted _EXECUTE_ rights on xp_cmdshell.
 
-If the password for a proxy needs to be changed, see [Change a Proxy Account Password](Change-a-Proxy-Account-Password).
+If the password for a proxy needs to be changed, see [Change Proxy Account Password](Change-Proxy-Account-Password).
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) | [Top](xp_cmdshell-Proxy-Account) | [SQL Agent Job Proxy Accounts](SQL-Agent-Job-Proxy-Accounts) Next |
 --- | --- | ---
