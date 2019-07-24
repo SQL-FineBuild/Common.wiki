@@ -13,9 +13,9 @@ Users who have sysadmin rights do not need to have any proxies defined for the j
 | [SQL Agent Job Proxy Accounts](SQL-Agent-Job-Proxy-Accounts) | Required where users without sysadmin rights need to own SQL Agent jobs |
 | Start Job Proxy | Required where users without sysadmin rights need to start a job they do not own |
 
-The [Change Proxy Account password](Change-Proxy-Account-password) process must be used to change the password of any type of SQL Server Proxy Account.
+The [Change Proxy Account password](Change-Proxy-Account-Password) process must be used to change the password of any type of SQL Server Proxy Account.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL Server Administration](SQL-Server-Administration) | [Top](SQL-Server-Proxy-Accounts) | [xp_cmdshell Proxy Account](xp_cmdshell-Proxy-Account) Next |
 --- | --- | ---
