@@ -1,4 +1,4 @@
-| Previous [Group Policy Management](Group-Policy-Management) | [Install Preparation](Documentation#InstallPreparation) Next |
+| Previous [Group Policy Management](Group-Policy-Management) | [Install Preparation](Home#install-preparation) Next |
 --- | ---
 
 Setup of SQL Server Certificates is not included in SQL FineBuild automated processing.
@@ -21,5 +21,5 @@ Information about setting up Encryption for SSL connections to SQL Server is giv
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 -2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Group Policy Management](Group-Policy-Management) | [Top](SQL-Server-Certificates) | [Install Preparation](Documentation#InstallPreparation) Next |
+| Previous [Group Policy Management](Group-Policy-Management) | [Top](SQL-Server-Certificates) | [Install Preparation](Home#install-preparation) Next |
 --- | --- | ---
