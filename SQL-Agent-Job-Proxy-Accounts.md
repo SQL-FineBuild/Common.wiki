@@ -15,13 +15,15 @@ In practice, it is rare to create SQL Agent proxies before the server is handed 
 
 The recommended approach is to configure one or more Proxies for each application that needs to run SQL Agent jobs.  Each Proxy would be a separate Windows account, and each account would be given the rights (file access, etc) needed for its tasks.
 
-This will allow application jobs to be run without sysadmin access, and will encapsulate all the authorities needed for the job within a single account.
+The account used for the Proxy should not have any _Administrator_ rights within Windows, and should not have _sysadmin_ rights within SQL Server.  This will allow application jobs to be run with a low privilege account, and will encapsulate all the authorities needed for the job within a single account.
 
 There are four steps needed to prepare a SQL Agent Job Proxy for use:
-
 * [Create the SQL Agent Job Proxy Credential](#create-the-sql-agent-job-proxy-credential)  
 * [Associate Proxy with SQL Agent Subsystem](#associate-proxy-with-sql-agent-subsystem)
 * [Add Additional SQL Agent Subsystems to Proxy](#add-additional-sql-agent-subsystems-to-proxy)
+* [Authorise Job Owner account to use Proxy](#authorise-job-owner-account-to-use-proxy)
+
+The Proxy can then be used in jobs as described below:
 * [Associate Proxy with Job Steps](#associate-proxy-with-job-steps)
 
 [Top](SQL-Agent-Job-Proxy-Accounts)
@@ -182,9 +184,23 @@ The quickest way to add additional SQL Agent subsystems to an existing proxy is 
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/BestPractice/SQLProxyAccounts/SQLAgentJobProxyAccounts/AddProxySubsystem.png|alt=Add Proxy Subsystem]]
 
-SQL Server Management Studio can now be closed
+[Top](SQL-Agent-Job-Proxy-Accounts)
+
+## Authorise Job Owner account to use Proxy
+
+The Job Owner account and the Proxy are two separate entities within SQL Server.  The Job Owner account must be authorised to use the Proxy.
+
+Run the following SQL statement within SSMS:
+
+```
+EXEC msdb.dbo.sp_grant_login_to_proxy @proxy_name=N'APPHelpDesk_SQLJobs', @login_name=N'ROOT\APPHelpDesk_SQLJobs'
+```
+Setup of the SQL Agent Job Proxy account is complete.  SQL Server Management Studio can now be closed
+
 
 [Top](SQL-Agent-Job-Proxy-Accounts)
+
+----
 
 ## Associate Proxy with Job Steps
 
