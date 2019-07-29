@@ -17,7 +17,7 @@ The share permissions are set up on the basis that:
 
 Therefore, there is no benefit in having a permissions list on any share that is more complex than that shown below:
 
-| Drive Letter | Label | Share Name | Permission | User / Group |
+| Volume Letter | Label | Share Name | Permission | User / Group |
 --- | --- | --- | --- | ---
 | C: | System | (C) System | Full Control | (local) Administrators |
 | | | | Change | (local) Users |
@@ -34,9 +34,9 @@ Therefore, there is no benefit in having a permissions list on any share that is
 | T: | Temp | (T) Temp | Full Control | (local) Administrators |
 | | | | Change | (local) Users |
 
-## FineBuild Drive Shares Processing
+## FineBuild Volume Shares Processing
 
-Processing of Drive Shares relates to Process Id **1FA** in the _FineBuild1Preparation_ script, and is controlled by the parameter below:
+Processing of Volume Shares relates to Process Id **1FA** in the _FineBuild1Preparation_ script, and is controlled by the parameter below:
 
 | SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
  --- | --- | :---: | :---: | :---:
@@ -49,7 +49,7 @@ Processing of Drive Shares relates to Process Id **1FA** in the _FineBuild1Prepa
 | SQL2008 | /SetupShares: | Yes | Yes | Yes |
 | SQL2005 | /SetupShares: | Yes | Yes | Yes |
 
-FineBuild will use the labels used to [Setup Drive Labels](Setup-Drive-Labels) to also set up the drive share names.
+FineBuild will use the labels used to [Setup Volume Labels](Setup-Volume-Labels) to also set up the drive share names.
 
 [Top](Setup-Volume-Shares)
 
@@ -57,9 +57,9 @@ FineBuild will use the labels used to [Setup Drive Labels](Setup-Drive-Labels) t
 
 ## Manual Setup Volume Shares Processing
 
-The following steps show what you would have to do to setup Drive Shares manually.  FineBuild does all of this work for you automatically.
+The following steps show what you would have to do to setup Volume Shares manually.  FineBuild does all of this work for you automatically.
 
-1) Right-click on each drive letter and select _Properties_
+1) Right-click on each volume letter and select _Properties_
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Preparation/VolumePreparation/SetupVolumeShares/Properties.png|alt=Properties]]
 
