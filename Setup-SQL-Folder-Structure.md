@@ -15,7 +15,7 @@ All of the examples show the /Vol...parameter used to specify the drive letter. 
 
 * [Main Instance Server Build Folders](#main-instance-server-build-folders)
 * [Additional Named Instance Server Build Folders](#additional-named-instance-server-build-folders)
-* [Workstation Build Folders](#workstation-build-fFolders)
+* [Workstation Build Folders](#workstation-build-folders)
 * [Client Tools Only Build Folders](#client-tools-only-build-folders)
 
 [Top](Setup-SQL-Folder-Structure)
@@ -57,6 +57,8 @@ The following folders will be created for Reporting Services if a [Main Instance
 | /VolData:K | K:\SQLFiles | MSSQL.MSSQLSERVER.Data\ReportServer |
 | /VolTemp:T | T:\SQLFiles | MSSQL.MSSQLSERVER.Data\ ReportServerTempDB |
 
+[Top](Setup-SQL-Folder-Structure)
+
 ### Additional Named Instance Server Build Folders
 
 The following folders will be created for SQL Server database engine if an [Additional Named Instance Server Build](Additional-Named-Instance-Server-Build) is being performed.  In the table below, use the instance name (e.g. HR) in place of _name_.
@@ -73,9 +75,13 @@ The following folders will be created for SQL Server database engine if an [Addi
 | /VolData:K | K:\SQLFiles | MSSQL._name_.Data\msdb |
 | /VolTemp:T | T:\SQLFiles | MSSQL._name_.Data\tempdb |
 
+[Top](Setup-SQL-Folder-Structure)
+
 ### Workstation Build Folders
 
 The folders described at both [Main Instance Server Build Folders](#main-instance-server-build-folders) and [Client Tools Only Build Folders](#client-tools-only-build-folders) should be created, but with all folders normally placed on the System drive.
+
+[Top](Setup-SQL-Folder-Structure)
 
 ### Client Tools Only Build Folders
 
