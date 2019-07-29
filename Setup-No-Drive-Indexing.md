@@ -1,4 +1,4 @@
-| Previous [Setup Drive Shares](Setup-Drive-Shares) | [Manual Install](#manualmsetup-no-drive-indexing-processing) | [Setup SQL Folder Structure](Setup-SQL-Folder-Structure) Next |
+| Previous [Setup Volume Shares](Setup-Volume-Shares) | [Manual Install](#manualmsetup-no-drive-indexing-processing) | [Setup SQL Folder Structure](Setup-SQL-Folder-Structure) Next |
 --- | --- | ---
 
 FineBuild can disable indexing of drive contents.
@@ -52,5 +52,5 @@ The following steps show what you would have to do to setup No Drive Indexing ma
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Setup Drive Shares](Setup-Drive-Shares) | [Top](Setup-No-Drive-Indexing) | [Setup SQL Folder Structure](Setup-SQL-Folder-Structure) Next |
+| Previous [Setup Volume Shares](Setup-Volume-Shares) | [Top](Setup-No-Drive-Indexing) | [Setup SQL Folder Structure](Setup-SQL-Folder-Structure) Next |
 --- | --- | ---
