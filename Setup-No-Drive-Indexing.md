@@ -1,4 +1,4 @@
-| Previous [Setup Volume Shares](Setup-Volume-Shares) | [Manual Install](#manualmsetup-no-drive-indexing-processing) | [Setup SQL Folder Structure](Setup-SQL-Folder-Structure) Next |
+| Previous [Setup Volume Shares](Setup-Volume-Shares) | [Manual Install](#manual-setup-no-drive-indexing-processing) | [Setup SQL Folder Structure](Setup-SQL-Folder-Structure) Next |
 --- | --- | ---
 
 FineBuild can disable indexing of drive contents.
