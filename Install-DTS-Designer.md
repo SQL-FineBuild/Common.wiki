@@ -61,7 +61,7 @@ The FineBuild install for DTS Designer includes the following:
 * For SQL 2005, [Apply KB917406 Fix](#apply-kb917406-fix)
 * For SQL 2008 and SQL 2008 R2, [Integrate into SSMS and BIDS](#integrate-into-ssms-and-bids)
 
-[Top](#install-dts-designer)
+[Top](install-dts-designer)
 
 ----
 
@@ -169,9 +169,9 @@ Certain files for DTS Designer need to be copied to the SQL Server program folde
 
    to ```%ProgramFiles%\Microsoft Visual Studio 9.0\Common7\IDE\Resources\1033```
 
-[Top](#install-dts-designer)
+[Top](install-dts-designer)
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install BIDS Helper](Install-BIDS-Helper) | [Top](#install-dts-designer) | [Install DTS Backup 2000](Install-DTS-Backup-2000) Next |
+| Previous [Install BIDS Helper](Install-BIDS-Helper) | [Top](install-dts-designer) | [Install DTS Backup 2000](Install-DTS-Backup-2000) Next |
 --- | --- | ---
