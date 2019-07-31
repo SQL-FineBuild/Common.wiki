@@ -9,6 +9,9 @@ Details of the components that are installed, server preparation, and required p
 
 | Item | Comment |
 --- | ---
+| Install SQL 2019 Workstation Build | Install a Workstation Build for SQL Server 2019 |
+| Install SQL 2017 Workstation Build | Install a Workstation Build for SQL Server 2017 |
+| Install SQL 2016 Workstation Build | Install a Workstation Build for SQL Server 2016 |
 | Install SQL 2014 Workstation Build | Install a Workstation Build for SQL Server 2014 |
 | Install SQL 2012 Workstation Build | Install a Workstation Build for SQL Server 2012 |
 | Install SQL 2008 R2 Workstation Build | Install a Workstation Build for SQL Server 2008 R2 |
