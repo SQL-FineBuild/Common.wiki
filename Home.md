@@ -147,16 +147,9 @@ The following items are performed after the SQL Server install
 | Item | Comment |
 --- | ---
 | [Check SQL Edition Data](Check-SQL-Edition-Data) | Check data for the SQL Server Edition that has been installed |
-| [Install Visual Studio 2005 SP1](Install-Visual-Studio-2005-SP1) | Install VS 2005 SP1 if SQL 2005 and BIDS installed |
-| [Install Windows 2008 KB932232](Install-Windows-2008-KB932232) | VS 2005 SP1 fix for Windows 2008 |
-| [Install VS 2005 SP1 KB954961](Install-VS-2005-SP1-KB954961) | VS 2005 SP1 fix for SQL Server 2008 and SQL Server 2008 R2 |
 | [Setup Analytics](Setup-Analytics) | Setup R Services Configuration |
-| [Install Visual Studio 2010 SP1](Install-Visual-Studio-2010-SP1) | Install VS 2010 SP1 if SQL2012 or SQL2014 is installed |
-| Setup SSMS | Setup SQL 2016 SSMS |
-| Install Windows 2012 R2 KB2862966 | Cyptography update for Windows 2012 R2 |
 | [Setup SSIS Cluster](Setup-SSIS-Cluster) | Create SSIS cluster |
 | [Setup Cluster Bindings](Setup-Cluster-Bindings) | Cluster post-install configuration |
-| [Post-Install Reboot](Post-Install-Reboot) | Reboot if needed after SQL Server and post-requisites installed |
 
 ## SQL Fixes Install
 The following items are included in the SQL Fixes install.  All tasks in this process are performed by the _FineBuild3InstallFixes_ script.
@@ -178,10 +171,17 @@ Authors of some of the Community components have donation links.  **If you use a
 | Item | Comment |
 --- | ---
 | | **Pre-Requisite Components** | 
+| Install SQL Powershell | Install SQL Powershell Components |
+| [Install Visual Studio 2005 SP1](Install-Visual-Studio-2005-SP1) | Install VS 2005 SP1 if SQL 2005 and BIDS installed |
+| [Install Windows 2008 KB932232](Install-Windows-2008-KB932232) | VS 2005 SP1 fix for Windows 2008 |
+| [Install VS 2005 SP1 KB954961](Install-VS-2005-SP1-KB954961) | VS 2005 SP1 fix for SQL Server 2008 and SQL Server 2008 R2 |
+| [Install Visual Studio 2010 SP1](Install-Visual-Studio-2010-SP1) | Install VS 2010 SP1 if SQL2012 or SQL2014 is installed |
 | [Install Baseline Configuration Analyzer](Install-Baseline-Configuration-Analyzer) | Data collection framework for Best Practice Analyzers |
 | [Install Report Viewer](Install-Report-Viewer) | Enables viewing of Reports in .Net applications |
 | [Install SQL 2005 Backward Compatibility](Install-SQL-2005-Backward-Compatibility) | Allows legacy DMO applications to run and is a pre-requisite for DTS Designer support |
 | Install SQL Compact Edition (SQLCE) | Install SQLCE Embedded Database 4.0 |
+| Setup SSMS | Setup SQL 2016 SSMS |
+| Install Windows 2012 R2 KB2862966 | Cyptography update for Windows 2012 R2 |
 | | **Business Intelligence Components** | 
 | [Install SSDT-BI](Install-SSDT-BI) | Install SQL Server Data Tools for BI |
 | [Install MDX Studio](Install-MDX-Studio) | Significant extra functionality for developers of MDX queries |
