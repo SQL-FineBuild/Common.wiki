@@ -1,4 +1,4 @@
-| Previous [Install SQL Server](Documentation#InstallSQLServer) | [Install SQL Post Install Tasks](Documentation#InstallSQLPostInstallTasks) Next |
+| Previous [Install SQL Server](Home#install-sql-server) | [Install SQL Post Install Tasks](Home#install-sql-post-install-tasks) Next |
 --- | ---
 
 It is intended that this would be the build used for a Development Workstation, or for a small server where all components are installed on to a single disk.
@@ -20,5 +20,5 @@ Details of the components that are installed, server preparation, and required p
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install SQL Server](Documentation#InstallSQLServer) | [Top](FineBuild-Workstation-Build) | [Install SQL Post Install Tasks](Documentation#InstallSQLPostInstallTasks) Next |
+| Previous [Install SQL Server](Home#install-sql-server) | [Top](FineBuild-Workstation-Build) | [Install SQL Post Install Tasks](Home#install-sql-post-install-tasks) Next |
 --- | --- | ---
