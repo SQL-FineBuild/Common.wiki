@@ -111,7 +111,7 @@ The following steps show what you would have to do to install DTS Designer manua
 
 This section is performed for SQL Server 2005 only.
 
-The _sqlwb.exe.manifest_ file supplied with SQL Server 2005 has a known fault (described in [KB917406](http://support.microsoft.com/kb/917406)) that prevents downward compatibility with DTS 2000 from working.  A correct version of this file is held in the FineBuild media, and this must be copied to the relevant program library.
+The _sqlwb.exe.manifest_ file supplied with SQL Server 2005 has a known fault (described in [KB917406](https://support.microsoft.com/kb/917406)) that prevents downward compatibility with DTS 2000 from working.  A correct version of this file is held in the FineBuild media, and this must be copied to the relevant program library.
 
 1) Rename the following file:
 
@@ -139,7 +139,7 @@ The _sqlwb.exe.manifest_ file supplied with SQL Server 2005 has a known fault (d
 
 This section is performed for SQL Server 2008 and 2008 R2 only.
 
-Certain files for DTS Designer need to be copied to the SQL Server program folders so that DTS Designer can be used with SSMS and BIDS.  This processing is taken from [http://msdn.microsoft.com/en-us/library/ms143755.aspx](http://msdn.microsoft.com/en-us/library/ms143755.aspx)
+Certain files for DTS Designer need to be copied to the SQL Server program folders so that DTS Designer can be used with SSMS and BIDS.  This processing is taken from [https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2008-r2/ms143755(v=sql.105)](https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2008-r2/ms143755(v=sql.105))
 
 1) To integrate DTS Designer with SSMS:
 
