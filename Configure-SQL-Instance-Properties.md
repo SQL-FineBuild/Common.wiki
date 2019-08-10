@@ -45,7 +45,7 @@ The following steps show what you would have to do for manual SQL Instance Prope
 
 1) Use SQL Server Management Studio to connect to the SQL instance 
 
-   Right-click on the instance and select _Properties_.
+   Right-click on the instance and select _Properties_
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureSQLInstanceProperties/SSMSInstanceProperties.png|alt=Instance Properties]]
 
