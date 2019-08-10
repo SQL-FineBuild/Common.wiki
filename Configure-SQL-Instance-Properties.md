@@ -8,13 +8,18 @@ The SQL Instance General properties should be reviewed to confirm that the Editi
 
 The SQL Instance General Properties configuration relates to Process Id **5BD** and is controlled by the parameters below:
 
-| Parameter | Build | SQL2005 | SQL2008 | SQL2008 R2 | SQL2012 | SQL2014 | SQL2016 | SQL2017 |
---- | --- | --- | --- | --- | --- | --- | --- | ---
-| SetupSQLInst | _FULL_ | Yes  | Yes | Yes | Yes | Yes | Yes | Yes |
-| SetupSQLInst | _WORKSTATION_ | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| SetupSQLInst | _CLIENT_ | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
+ --- | --- | :---: | :---: | :---:
+| SQL2019 | /SetupSQLInst: | Yes | Yes | N/A |
+| SQL2017 | /SetupSQLInst: | Yes | Yes | N/A |
+| SQL2016 | /SetupSQLInst: | Yes | Yes | N/A |
+| SQL2014 | /SetupSQLInst: | Yes | Yes | N/A |
+| SQL2012 | /SetupSQLInst: | Yes | Yes | N/A |
+| SQL2008R2 | /SetupSQLInst: | Yes | Yes | N/A |
+| SQL2008 | /SetupSQLInst: | Yes | Yes | N/A |
+| SQL2005 | /SetupSQLInst: | Yes | Yes | N/A |
 
-In order to maintain compatibility with older versions of SQL FineBuild, the parameter _ConfigSQLInst_ can also be used.
+In order to maintain compatibility with older versions of SQL FineBuild, the parameter _/ConfigSQLInst:_ can also be used.
 
 [Top](Configure-SQL-Instance-General-Properties)
 
