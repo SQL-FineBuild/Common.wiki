@@ -1,4 +1,4 @@
-| Previous [Install Visual Studio 2005 SP1](Install-Visual-Studio-2005-SP1) | [Manual Install](#manualmkb932232-install) | [Install VS 2005 SP1 KB954961](Install-VS-2005-SP1-KB954961) Next |
+| Previous [Install Visual Studio 2005 SP1](Install-Visual-Studio-2005-SP1) | [Manual Install](#manual-kb932232-install) | [Install VS 2005 SP1 KB954961](Install-VS-2005-SP1-KB954961) Next |
 --- | --- | ---
 
 FineBuild can install and configure KB932232 VS2005 SP1 Windows 2008 Toleration Fix as part of the SQL Server install process.
