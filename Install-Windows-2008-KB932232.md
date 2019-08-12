@@ -13,7 +13,7 @@ Download the KB932232 fix from the location below and put it in to the _Addition
 
 ## FineBuild KB932232 Install
 
-Automated silent installation of KB932232 is performed by Process Id **2CC** and is controlled by the parameters below:
+Automated silent installation of KB932232 is performed by Process Id **4ABB** and is controlled by the parameters below:
 
 | SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
  --- | --- | :---: | :---: | :---:
