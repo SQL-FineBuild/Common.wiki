@@ -112,6 +112,10 @@ This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
    | SQL 2008 R2 | \redist\DotNetFrameworks | Additional Components\Redist |
    | SQL 2008 | \x86\redist\DotNetFrameworks | Additional Components\Redist |
 
+You must install .Net 3.5 before .Net 4 is installed.  SQL FineBuild will install these components in the correct order, but cannot install .Net 3.5 if .Net 4 is already installed on Windows 2008.
+
+If Windows Update has applied fixes before .Net 3.5 is installed, then you will have .Net 4 already installed.  The only way forward is to rebuild Windows 2008 and run SQL FineBuild before you allow Windows Update to bring your server up to date.
+
 ---
 ## FineBuild .Net 3.5 Install
 
