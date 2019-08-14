@@ -20,7 +20,7 @@ The SQL Agent General Properties configuration relates to Process Id **5BE** and
 | SQL2008 | /SetupSQLAgent: | Yes | Yes | N/A |
 | SQL2005 | /SetupSQLAgent: | Yes | Yes | N/A |
 
-In order to maintain compatibility with older versions of SQL FineBuild, the parameter _ConfigSQLAgent_ can also be used.
+In order to maintain compatibility with older versions of SQL FineBuild, the parameter _/ConfigSQLAgent:_ can also be used.
 
 [Top](Configure-SQL-Agent-General-Properties)
 
