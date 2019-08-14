@@ -26,7 +26,7 @@ FineBuild also uses the following parameters to help configure SQL Agent Alert S
 
 | Parameter | Default | Description |
 --- | --- | ---
-| MailProfile | Public DB Mail | Value of DB Mail profile |
+| /MailProfile: | Public DB Mail | Value of DB Mail profile |
 
 [Top](Configure-SQL-Agent-Alert-System-Properties)
 
@@ -49,7 +49,7 @@ The following steps show what you would have to do for manual SQL Agent Alert Sy
    | Property | Value |
    --- | ---
    | Mail system | Database Mail |
-   | Mail profile | _MailProfile_ |
+   | Mail profile | _/MailProfile:_ value |
 
    If SQL Mail is being configured (Valid for SQL 2005 and SQL 2008 only), set the following values:
 
