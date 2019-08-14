@@ -1,4 +1,4 @@
-| Previous [Configure SQL Agent Job System Properties](Configure-SQL-Agent-Job-System-Properties) | [Manual Configuration](#manual-configure-sql-aAgent-connection-properties) | [Configure SQL Agent History Properties](Configure-SQL-Agent-History-Properties) Next |
+| Previous [Configure SQL Agent Job System Properties](Configure-SQL-Agent-Job-System-Properties) | [Manual Configuration](#manual-configure-sql-agent-connection-properties) | [Configure SQL Agent History Properties](Configure-SQL-Agent-History-Properties) Next |
 --- | --- | ---
 
 FineBuild can Configure the Connection Properties available in SSMS for the SQL Server Agent.
