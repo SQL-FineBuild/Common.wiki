@@ -3,7 +3,7 @@
 
 This page gives some general advice on Availability Group (AG) Split Brain situations and their resolutions.
 
-In a normal situation, one server in an AG will hold the Primary Role, and will replicated data to all other servers that hold a Secondary Role within that AG.
+In a normal situation, one server in an AG will hold the Primary Role, and will replicate data to all other servers that hold a Secondary Role within that AG.
 
 A _Split Brain_ situation is where the the normal Primary and Secondary server roles for Availability Group replication are no longer clear.
 
@@ -89,6 +89,10 @@ The resolution for this situation is given below:
 
 2) Force all other Primary Role servers into Secondary Role
 
+   Use the following command in SSMS, replacing _dAGName_ with your Distributed Availability Group name
+```
+  ALTER AVAILABILITY GROUP [dAGName] SET (ROLE=SECONDARY);
+```
 3) Resynchronise databases on all Secondary Servers
 
    Normal or Basic AG:
