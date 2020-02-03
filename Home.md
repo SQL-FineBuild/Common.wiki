@@ -2,6 +2,8 @@
 
 SQL FineBuild provides 1-click install and best-practice configuration on Windows of SQL Server 2019 down to SQL Server 2005.
 
+If you are new to SQL FineBuild, please look at [SQL FineBuild Quickstart](SQL-FineBuild-Quickstart)
+
 This Wiki provides the documentation for SQL FineBuild is divided into the following sections:
 * [SQL FineBuild Overview](#sql-finebuild-overview)
 * [Install Preparation](#install-preparation)
@@ -13,7 +15,7 @@ This Wiki provides the documentation for SQL FineBuild is divided into the follo
 
 [![Visitor Count](https://clustrmaps.com/map_v2.png?cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)](https://clustrmaps.com/site/1abob)
 
-Most documentation for SQL FineBuild is still on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.
+About half the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.
 
 Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to review and upload plus about 70 new pages to write before the GitHub Wiki is complete. 
 
@@ -55,9 +57,11 @@ When installing on Windows 2008 or above, SQL FineBuild must be run using the Ad
 
 | Item | Comment |
 --- | ---
+| | **FineBuild Preparation** |
 | [SQL Media Preparation](SQL-Media-Preparation) | Preparing the SQL install media for SQL FineBuild |
-| [FineBuild Initialisation](FineBuild-Initialisation) | Initialisation of SQL FineBuild |
+| [SQL FineBuild Execution](SQL-FineBuild-Execution) | Start a SQL FineBuild install |
 | | **Server Preparation** |
+| [FineBuild Initialisation](FineBuild-Initialisation) | Initialisation of SQL FineBuild |
 | [Setup Server Name](Setup-Server-Name) | Server name set to upper case if in mixed case |
 | | **Windows Preparation** |
 | [Setup Service Timeout](Setup-Service-Timeout) | Service startup timeout adjusted if server is slow |
@@ -105,14 +109,18 @@ The following items are installed because they are pre-requisites for SQL Server
 | Item | Comment |
 --- | ---
 | [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) | Merge SP and CU into install media for SQL 2008 and SQL 2008 R2 |
+| [Install Windows 2003 KB925336](Install-Windows-2003-KB925336) | Windows Installer fix for Windows 2003 |
+| [Install Windows 2003 KB933789](Install-Windows-2003-KB933789) | Registry permissions fix for Windows 2003 |
+| [Install Windows 2003 KB937444](Install-Windows-2003-KB937444) | Filestream compatibility fix for Windows 2003 |
+| [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | Preparation fix for .Net 4 for Windows 2008 |
 | Install Windows 2012 R2 KB2919442 | Update 1 Pre-requisite for Windows 2012 R2 |
 | Install Windows 2012 R2 KB2919355 | Update 1 for Windows 2012 R2 |
+| [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | Windows MSDTC fix for Windows 2012 R2 |
 | [Setup MSDTC CID](Setup-MSDTC-CID) | Create new CID (GUID) for local MDTC |
 | [Setup MSDTC Network Access](Setup-MSDTC-Network-Access) | Allows MSDTC to be accessed over the network |
 | [Setup MSDTC Cluster](Setup-MSDTC-Cluster) | Create MSDTC Cluster(s) for SQL cluster installs |
 | Register MSDTC Cluster | Register MSDTC Cluster Resource Name within FineBuild |
 | Check MSDTC Cluster Service | Check MSDTC Cluster Service is operational |
-| [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | Windows MSDTC fix for Windows 2012 R2 |
 | [Install JRE](Install-JRE) | Install Java Runtime Engine |
 | [Install .Net 2.0](Install-.Net-2.0) | Install .Net 2.0 for SQL Server 2005 |
 | [Install .Net 3.5](Install-.Net-3.5) | Install .Net 3.5 SP1 for all SQL Server versions |
@@ -120,10 +128,6 @@ The following items are installed because they are pre-requisites for SQL Server
 | [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | Install Windows Installer 4.5 for SQL 2008 onwards |
 | [Install PowerShell V1](Install-PowerShell-V1) | Install PowerShell V1 for SQL Server 2008 and 2008 R2 |
 | [Install PowerShell V2](Install-PowerShell-V2) | Install PowerShell V2 for all SQL Server versions |
-| [Install Windows 2003 KB925336](Install-Windows-2003-KB925336) | Windows Installer fix for Windows 2003 |
-| [Install Windows 2003 KB933789](Install-Windows-2003-KB933789) | Registry permissions fix for Windows 2003 |
-| [Install Windows 2003 KB937444](Install-Windows-2003-KB937444) | Filestream compatibility fix for Windows 2003 |
-| [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | Preparation fix for .Net 4 for Windows 2008 |
 | [Install .Net 4.0](Install-.Net-4.0) | Install .Net 4.0 on Windows 2008 and above |
 | [Install Windows 2012 KB4019990](Install-Windows-2012-KB4019990) | Missing d3dcompiler update for Windows 2008 R2 and Windows 2012 |
 | [Install .Net 4.x](Install-.Net-4.x) | Install .Net 4.x on Windows 2008 and above |
@@ -171,17 +175,18 @@ Authors of some of the Community components have donation links.  **If you use a
 | Item | Comment |
 --- | ---
 | | **Pre-Requisite Components** | 
-| Install SQL Powershell | Install SQL Powershell Components |
-| [Install Visual Studio 2005 SP1](Install-Visual-Studio-2005-SP1) | Install VS 2005 SP1 if SQL 2005 and BIDS installed |
-| [Install Windows 2008 KB932232](Install-Windows-2008-KB932232) | VS 2005 SP1 fix for Windows 2008 |
-| [Install VS 2005 SP1 KB954961](Install-VS-2005-SP1-KB954961) | VS 2005 SP1 fix for SQL Server 2008 and SQL Server 2008 R2 |
+| [Install SQL PowerShell](Install-SQL-PowerShell) | Install SQL PowerShell Components |
+| [Install Visual Studio 2005 Fixes](Install-Visual-Studio-2005-Fixes) | Install VS 2005 Fixes |
 | [Install Visual Studio 2010 SP1](Install-Visual-Studio-2010-SP1) | Install VS 2010 SP1 if SQL2012 or SQL2014 is installed |
 | [Install Baseline Configuration Analyzer](Install-Baseline-Configuration-Analyzer) | Data collection framework for Best Practice Analyzers |
 | [Install Report Viewer](Install-Report-Viewer) | Enables viewing of Reports in .Net applications |
 | [Install SQL 2005 Backward Compatibility](Install-SQL-2005-Backward-Compatibility) | Allows legacy DMO applications to run and is a pre-requisite for DTS Designer support |
 | Install SQL Compact Edition (SQLCE) | Install SQLCE Embedded Database 4.0 |
 | Setup SSMS | Setup SQL 2016 SSMS |
+| Install Windows 2012 R2 KB2854082 | Enable Availability Group Listeners for Windows 2008 R2 and Windows 2012 |
 | Install Windows 2012 R2 KB2862966 | Cyptography update for Windows 2012 R2 |
+| Install Visual C 2010 | Install Visual C 2010 |
+| Setup Always On | Setup Always On |
 | | **Business Intelligence Components** | 
 | [Install SSDT-BI](Install-SSDT-BI) | Install SQL Server Data Tools for BI |
 | [Install MDX Studio](Install-MDX-Studio) | Significant extra functionality for developers of MDX queries |
@@ -291,4 +296,4 @@ The following items perform the best-practice configuration of SQL Server.  The 
 
 [Top](Home)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
