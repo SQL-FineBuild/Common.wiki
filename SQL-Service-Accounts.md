@@ -69,15 +69,15 @@ The optimum type of managed Service Account is shown below:
 
 The Microsoft documentation about Virtual Accounts and Group Managed Service Accounts (gMSA) is fragmented across a number of pages:
 
-* [Service Accounts Step-by-Step Guide](http://technet.microsoft.com/en-us/library/dd548356(v=ws.10).aspx)
+* [Service Accounts Step-by-Step Guide](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd548356(v=ws.10))
 
   Ignore information about Managed Service Accounts, it does not apply to Windows 2012
 
-* [Windows 2012 Group Managed Service Accounts](http://blogs.technet.com/b/askpfeplat/archive/2012/12/17/windows-server-2012-group-managed-service-accounts.aspx)
+* [Windows 2012 Group Managed Service Accounts](https://techcommunity.microsoft.com/t5/Core-Infrastructure-and-Security/Windows-Server-2012-Group-Managed-Service-Accounts/ba-p/255910)
 
   Ingore the claim that gMSA accounts do not work with SQL 2012.  They do provided the account ends with a $
 
-* [Configure Windows Service Accounts and Permissions](http://msdn.microsoft.com/en-us/library/ms143504(v=sql.110).aspx).
+* [Configure Windows Service Accounts and Permissions](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-windows-service-accounts-and-permissions?view=sql-server-2017).
 
 If Local Accounts or Domain Accounts are used, each SQL service should use a separate service account.  This is to avoid the risk of all services being compromised if the security of a single service account is breached.  Although it is not best practice, SQL FineBuild does support all services being installed using a single account if required.  
 
@@ -93,7 +93,7 @@ There are some pre-requisites that must be completed before a gMSA account can b
 
 * The root encryption key must have been created using 
 
->   _Add-KDSRootKey -EffectiveImmediately_
+  ```Add-KDSRootKey -EffectiveImmediately```
 
 * The computer accounts of the servers that will use a given set of gMSA accounts must be added to a Windows Group created for that specific purpose
 
@@ -123,7 +123,7 @@ After you have created the gMSA accounts there are post-requisites that must be 
 
 The advice seen on some pages that _Install-ADServiceAccount_ must be run on the server that will use the gMSA is obsolete as it applies only to Windows 2008 R2 simple managed service accounts and is not needed for a gMSA.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [DBA Role Accounts](DBA-Role-Accounts) | [Top](SQL-Service-Accounts) | [Software Install Account](Software-Install-Account) Next |
 --- | --- | ---
