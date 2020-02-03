@@ -1,4 +1,4 @@
-| Previous [FineBuild Execution](FineBuild-Execution) | Check Install Requirements Next |
+| Previous [SQL FineBuild Execution](SQL-FineBuild-Execution) | Check Install Requirements Next |
 --- | ---
 
 FineBuild needs to do some internal initialisation before starting the SQL Server install process.
@@ -13,5 +13,5 @@ FineBuild will automatically perform the FineBuild Initialisation processing for
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Execution](FineBuild-Execution) | [Top](FineBuild-Initialisation) | Check Install Requirements Next |
+| Previous [SQL FineBuild Execution](SQL-FineBuild-Execution) | [Top](FineBuild-Initialisation) | Check Install Requirements Next |
 --- | --- | ---
