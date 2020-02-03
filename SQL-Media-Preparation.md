@@ -1,4 +1,4 @@
-| Previous [Install Preparation](Documentation#InstallPreparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
+| Previous [Install Preparation](Documentation#InstallPreparation) | [FineBuild Execution](FineBuild-Execution) Next |
 --- | ---
 
 Before FineBuild can be used, the following items must be downloaded and placed in specified folders.  
@@ -41,7 +41,7 @@ Click on the relevant link below for details of setting up the install media for
 | [SQL 2005 Media Preparation](SQL-2005-Media-Preparation) | Install media preparation for all editions of SQL Server 2005 _except_ Express Edition |
 | [SQL 2005 Express Edition Media Preparation](SQL-2005-Express-Edition-Media-Preparation) | Install media preparation for SQL Server 2005 Express Edition |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install Preparation](Documentation#InstallPreparation) | [Top](SQL-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
+| Previous [Install Preparation](Documentation#InstallPreparation) | [Top](SQL-Media-Preparation) | [FineBuild Execution](FineBuild-Execution) Next |
 --- | --- | ---
