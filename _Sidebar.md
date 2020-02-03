@@ -2,7 +2,7 @@
 
 * [SQL FineBuild Wiki](https://github.com/SQL-FineBuild/Common/wiki)
 * [Latest Stable Release](https://github.com/SQL-FineBuild/v3.4/releases)
-* [Latest Beta Release](https://github.com/SQL-FineBuild/v3.4/tree/v3.4.2) with SQL2019
+* [Latest Beta Release](https://github.com/SQL-FineBuild/v3.5) with SQL2019
 * [Issues Log](https://github.com/SQL-FineBuild/Common/issues)
 
 SQL FineBuild supports:
