@@ -13,13 +13,14 @@ If you make any changes to the FineBuild scripts, it is important that the scope
 --- | ---
 | [FineBuild Configuration File](FineBuild-Configuration-File) | Description of the SQL FineBuild Configuration file |
 | [FineBuild Log File](FineBuild-Log-File) | Details of the FineBuild Log File |
+| FineBuild State File | Details of the FineBuild State File |
 | [Configuration Report File](Configuration-Report-File) | Details of the Configuration Report |
 | [FineBuild Folder Contents](FineBuild-Folder-Contents) | Scripts that can be run directly by the FineBuild user |
 | [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) | Scripts and other routines that are unlikely to be run directly by the FineBuild user |
 
 If a script fails, it can normally be rerun after completing any relevant [FineBuild Troubleshooting](FineBuild-Troubleshooting), except where noted otherwise.  
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2018  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2020  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Security Compliance](Security-Compliance) | [Top](FineBuild-Components-Inventory) | [FineBuild Configuration File](FineBuild-Configuration-File) Next |
 --- | --- | ---
