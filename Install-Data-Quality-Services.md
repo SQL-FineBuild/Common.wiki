@@ -36,7 +36,7 @@ FineBuild also uses the following parameters to help install Data Quality Servic
 
 | Parameter | Default Value | Description |
 --- | --- | ---
-| DQPassword | _/sapwd: value_ | Password for DQS Administrator. This must comply with normal Windows password rules. It will default to the _sa_ account password if not specified. The password should be recorded in the [DBA Password Store](/wikipage?title=DBA%20Password%20Store&referringTitle=Install%20Data%20Quality%20Services). |
+| /DQPassword: | _/sapwd: value_ | Password for DQS Administrator. This must comply with normal Windows password rules. It will default to the _sa_ account password if not specified. The password should be recorded in the [DBA Password Store](/wikipage?title=DBA%20Password%20Store&referringTitle=Install%20Data%20Quality%20Services). |
 
 FineBuild will not by default install Data Quality Services, because most sites do not need this functionality.
 
