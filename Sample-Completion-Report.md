@@ -2,17 +2,16 @@
 | --- |
 
 A sample SQL FineBuild Completion report is shown below.  This report was produced using the following parameters, with other options allowed to use default values:
-  ```
- /IAcceptLicenseTerms                                    ^
- /Type:Workstation                                       ^
- /SAPWD:"UseAL0ngPa55phrase!"                            ^
- /GroupDBA:"GBGGDBAS01"                                  ^
- /SetupAlwaysOn:Yes                                      ^
- /AGName:PDGB01SQLS7181                                  ^
- /SQLSVCAccount:"ROOT\ServGB_SQLDB_1$"                   ^
+ ```
+ /IAcceptLicenseTerms                                    
+ /Type:Workstation                                       
+ /SAPWD:"UseAL0ngPa55phrase!"                            
+ /GroupDBA:"GBGGDBAS01"                                  
+ /SetupAlwaysOn:Yes                                      
+ /AGName:PDGB01SQLS7181                                  
+ /SQLSVCAccount:"ROOT\ServGB_SQLDB_1$"                   
  /RSSVCACCOUNT:"ROOT\ServGB_SQLRS_1$"
 ```
-
 
 ```
 SQL FineBuild Configuration Report
