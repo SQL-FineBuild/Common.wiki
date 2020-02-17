@@ -46,7 +46,7 @@ CALL "SqlFineBuild.bat" %*     /Type:Full /IAcceptLicenseTerms           ^
  /CmdshellAccount:"ROOT\AppGB_SQLCS_0001"                                ^
    /CmdshellPassword:"j25Fb*ef$36ySIyBW7hZ"
 ```
-A TCP Port number must be specified for a named instance . The value to use is normally obtained from your _Support Centre_. Many port numbers are assigned to specific programs by international agreement, and these port numbers should not be used. See [www.iana.org/assignments/port-numbers](www.iana.org/assignments/port-numbers) for a list of ports to avoid.
+A TCP Port number must be specified for a named instance . The value to use is normally obtained from your _Support Centre_. Many port numbers are assigned to specific programs by international agreement, and these port numbers should not be used. See  https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml for a list of ports to avoid.
 
 If the values for the various accounts and passwords are not given, they will default to the values provided for the SQL Server service account (apart from the /FTSVCACCOUNT: value which defaults to the local NETWORK SERVICE account).
 
@@ -68,7 +68,7 @@ The following tasks must be completed manually after the completion of the FineB
 
    c) If SQL Mail is being used, the Configure Outlook Mail Profile processing in the FineBuild Reference Manual is required.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018. [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020. [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Main Instance Server Build](Main-Instance-Server-Build) | [Top](Additional-Named-Instance-Server-Build) | [Workstation Build](Workstation-Build) Next |
 --- | --- | ---
