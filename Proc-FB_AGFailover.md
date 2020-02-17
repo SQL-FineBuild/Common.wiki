@@ -47,45 +47,45 @@ Do not use any of the other parameters found within FB_AGFailover, they are used
 2) Ensure Primary And Secondary Servers Synchronised
 
    If asynchronous replication is being used, FB_AGFailover will issue the following commands to put the availability group into synchronous replication.  FB_AGFailover will then wait until the Primary server reports all databases are synchronised:
-```
+   ```
    ALTER AVAILABILITY GROUP [AvailabilityGroup] 
     MODIFY AVAILABILITY GROUP ON 
     'PrimaryServer' WITH (AVAILABILITY_MODE=SYNCHRONOUS_COMMIT),
     'SecondaryServer' WITH (AVAILABILITY_MODE=SYNCHRONOUS_COMMIT);
-```
+   ```
 3) Reset Server Roles
 
    If a dAG is being failed over, FB_AGFailover will process the following command to reverse the role of the Primary server.  FB_AGFailover will then wait until the Secondary server reports all databases are synchronised:
-```
-   ALTER AVAILABILITY GROUP [TFSQLPD] SET (ROLE=SECONDARY);
-```
+   ```
+   ALTER AVAILABILITY GROUP [AvailabilityGroup] SET (ROLE=SECONDARY);
+   ```
 4) Perform Failover
 
    If a dAG is being failed over, FB_AGFailover will process the first command to perform the failover, otherwise it will process the second command:
-```
-   ALTER AVAILABILITY GROUP [TFSQLPD] FORCE_FAILOVER_ALLOW_DATA_LOSS;
+   ```
+   ALTER AVAILABILITY GROUP [AvailabilityGroup] FORCE_FAILOVER_ALLOW_DATA_LOSS;
  
-   ALTER AVAILABILITY GROUP [TFSQLPD] FAILOVER;
-```
+   ALTER AVAILABILITY GROUP [AvailabilityGroup] FAILOVER;
+   ```
 
 5) Reset Synchronisation Mode
 
    If the availability group was originally using asynchronous replication, FB_AGFailover will process the following command to re-establish asynchronous replication.
 
    This step is bypassed if the availability group was originally using synchronous replication
-```
+   ```
    ALTER AVAILABILITY GROUP [AvailabilityGroup] 
     MODIFY AVAILABILITY GROUP ON 
     'PrimaryServer' WITH (AVAILABILITY_MODE=ASYNCHRONOUS_COMMIT),
     'SecondaryServer' WITH (AVAILABILITY_MODE=ASYNCHRONOUS_COMMIT);
-```
+   ```
 6) Report Results
 
    A summary of the results of the failover are printed.
 
    If a dAG was failed over, a reminder to update the DNS alias is also printed
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Split Brain Scenarios](Split-Brain-Scenarios) | [Top](Proc-FB_AGFailover) | [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) Next |
 --- | --- | ---
