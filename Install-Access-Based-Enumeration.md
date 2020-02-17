@@ -66,43 +66,43 @@ The following steps show what you would have to do to install Access Based Enume
    | 32-bit systems | ABEUIx86.msi |
    | 64-bit systems | ABEUIx64.msi |
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/ExtraComponents/ToolsExtras/ABE/Explorer.png|alt=Explorer]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ToolsExtras/ABE/Explorer.png|alt=Explorer]]
 
 2) The Welcome screen is displayed
 
    Click _Next_ to continue
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/ExtraComponents/ToolsExtras/ABE/Welcome.png|alt=Welcome]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ToolsExtras/ABE/Welcome.png|alt=Welcome]]
 
 3) Accept the license agreement
 
    Click _Next_ to continue
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/ExtraComponents/ToolsExtras/ABE/License.png|alt=License]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ToolsExtras/ABE/License.png|alt=License]]
 
 4) Use the default installation folder
 
    Select the option to install for _Everyone_, then click _Next_ to continue
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/ExtraComponents/ToolsExtras/ABE/Location.png|alt=Location]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ToolsExtras/ABE/Location.png|alt=Location]]
 
 5) Select the option to _Enable Access-based enumeration on all existing folders_
 
    Click _Next_ to continue
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/ExtraComponents/ToolsExtras/ABE/Enumeration.png|alt=Enumeration]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ToolsExtras/ABE/Enumeration.png|alt=Enumeration]]
 
 6) Confirm the installation parameters
 
    Click _Next_ to continue
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/ExtraComponents/ToolsExtras/ABE/Ready.png|alt=Ready]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ToolsExtras/ABE/Ready.png|alt=Ready]]
 
 7) The installation is complete
 
    Click _Close_ to exit
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/ExtraComponents/ToolsExtras/ABE/Complete.png|alt=Complete]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ToolsExtras/ABE/Complete.png|alt=Complete]]
 
 ### Configure ABE
 
@@ -114,11 +114,11 @@ This section describes how to configure Access-Based Enumeration to protect file
    ```
    ABECMD /enable /all
    ```
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/ExtraComponents/ToolsExtras/ABE/Enable.png|alt=Enable]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ToolsExtras/ABE/Enable.png|alt=Enable]]
 
 2) The following message should be displayed:
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/ExtraComponents/ToolsExtras/ABE/Confirm.png|alt=Confirm]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ToolsExtras/ABE/Confirm.png|alt=Confirm]]
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
