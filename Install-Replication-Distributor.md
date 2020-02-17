@@ -15,6 +15,8 @@ Replication Distributor can not be installed on Express Edition.
 
 SQL Server Replication is a vast topic, and the links above only give the briefest introduction. Running replication in a Production environment is a skilled operation, but when done correctly it is reliable and resilient. Anybody considering using replication for the first time is advised to investigate the materials available on the internet, and consider hiring someone with skills in replication to provide knowledge transfer.
 
+SQL Server also provides other methods of copying data from one server to another.  If you are using SQL Server 2012 or above a [SQL Server Always On Install](SQL-Server-Always-On-Install) often meets data distribution requirements in a far more simple manner than Replication.
+
 ## FineBuild Replication Distributor Install
 
 Automated silent installation of Replication Distributor is performed by Process Id **4SN** and is controlled by the parameters below:
