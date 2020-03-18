@@ -12,15 +12,15 @@ The FB_AGFailover procedure encapsulates all of the processes needed to complete
 
 The following items must be in place in order for FB_AGFailover to be used:
 
-1) Install FB_AGFailover on all servers within the availability group
+1. Install FB_AGFailover on all servers within the availability group
 
-2) Ensure Linked Server definitions exist for all the servers in the availability group
+2. Ensure Linked Server definitions exist for all the servers in the availability group
 
    The linked server name must be the same as the AG or bAG name.  For a dAG, the linked server name must be the same as the underlying AG name
 
    All servers in the availability group must have the full set of linked server names, in order to allow failover to or from any of the servers
 
-3) dAG Failovers: DNS Alias exists
+3. dAG Failovers: DNS Alias exists
 
    A dAG does not have a listener, so routing application connections for a dAG cannot be performed within SQL Server and this process must be performed manually.  
 
@@ -38,13 +38,13 @@ Do not use any of the other parameters found within FB_AGFailover, they are used
 
 ## FB_AGFailover Processing
 
-1) Gather Data
+1. Gather Data
 
    FB_AGFailover gathers data about the availability group to be failed over, in order to control which processes should be used to perform the failover
 
    A summary of the data gathering results are printed
 
-2) Ensure Primary And Secondary Servers Synchronised
+2. Ensure Primary And Secondary Servers Synchronised
 
    If asynchronous replication is being used, FB_AGFailover will issue the following commands to put the availability group into synchronous replication.  FB_AGFailover will then wait until the Primary server reports all databases are synchronised:
    ```
@@ -53,22 +53,27 @@ Do not use any of the other parameters found within FB_AGFailover, they are used
     'PrimaryServer' WITH (AVAILABILITY_MODE=SYNCHRONOUS_COMMIT),
     'SecondaryServer' WITH (AVAILABILITY_MODE=SYNCHRONOUS_COMMIT);
    ```
-3) Reset Server Roles
+3. Reset Server Roles
 
    If a dAG is being failed over, FB_AGFailover will process the following command to reverse the role of the Primary server.  FB_AGFailover will then wait until the Secondary server reports all databases are synchronised:
    ```
    ALTER AVAILABILITY GROUP [AvailabilityGroup] SET (ROLE=SECONDARY);
    ```
-4) Perform Failover
+4. Perform Failover
 
-   If a dAG is being failed over, FB_AGFailover will process the first command to perform the failover, otherwise it will process the second command:
-   ```
-   ALTER AVAILABILITY GROUP [AvailabilityGroup] FORCE_FAILOVER_ALLOW_DATA_LOSS;
- 
-   ALTER AVAILABILITY GROUP [AvailabilityGroup] FAILOVER;
-   ```
+   a. Perform Failover: **not dAG**
 
-5) Reset Synchronisation Mode
+       If a normal AG is being failed over, FB_AGFailover will process the following command to perform the failover:
+      ```
+      ALTER AVAILABILITY GROUP [AvailabilityGroup] FAILOVER;
+      ```
+   b. Perform Failover: **dAG only**
+
+       If a Distributed AG is being failed over, FB_AGFailover will process the following command to perform the failover:
+      ```
+      ALTER AVAILABILITY GROUP [AvailabilityGroup] FORCE_FAILOVER_ALLOW_DATA_LOSS;
+      ```
+5. Reset Synchronisation Mode
 
    If the availability group was originally using asynchronous replication, FB_AGFailover will process the following command to re-establish asynchronous replication.
 
@@ -79,7 +84,7 @@ Do not use any of the other parameters found within FB_AGFailover, they are used
     'PrimaryServer' WITH (AVAILABILITY_MODE=ASYNCHRONOUS_COMMIT),
     'SecondaryServer' WITH (AVAILABILITY_MODE=ASYNCHRONOUS_COMMIT);
    ```
-6) Report Results
+6. Report Results
 
    A summary of the results of the failover are printed.
 
