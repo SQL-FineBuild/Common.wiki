@@ -33,7 +33,7 @@ Download the KB933789 fix from the location below and put it in to the _Addition
 The KB933789 fix is not available for Windows XP 32-bit.  No download or install is possible.
 
 ## FineBuild Windows 2003 KB933789 Install
-Automated silent installation of Windows 2003 KB933789 is performed by Process Id **2AL** and is controlled by the parameters below:
+Automated silent installation of Windows 2003 KB933789 is performed by Process Id **2AABB** and is controlled by the parameters below:
 
 | SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
  --- | --- | :---: | :---: | :---:
@@ -77,7 +77,7 @@ The following steps show what you would have to do to install Windows 2003 KB933
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallKB933789/KB933789Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Windows 2003 KB925336](Install-Windows-2003-KB925336) | [Top](Install-Windows-2003-KB933789) | [Install Windows 2003 KB937444](Install-Windows-2003-KB937444) Next |
 --- | --- | ---
