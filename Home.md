@@ -280,6 +280,7 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | Configure SQL Agent Job Corrections | Fix SQL Agent jobs set up by Microsoft to cope with a Cluster Install |
 | Configure SQL Server Menu Items | Set up Menu items for SQL Server components |
 | Configure Old Accounts | Remove Redundant SQL Server Accounts |
+| [AutoConfig Processing](AutoConfig-Processing) | Process AutoConfig scripts |
 
 [Top](Home)
 ## User Profile Configuration
