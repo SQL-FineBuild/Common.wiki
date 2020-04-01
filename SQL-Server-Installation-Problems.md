@@ -8,10 +8,13 @@ The following failure situations are the most common that have occurred during t
 * [Password is Invalid Message](#password-is-invalid-message)
 * [Network Interface Error](#network-interface-error)
 * [Timing Issues on Guest Servers](#timing-issues-on-guest-servers)
+* [SQL Install Error 2068578304 0x85190002](#sql-install-error-2068578304-0x85190002)
 * [MSDTC Cluster Failure](#msdtc-cluster-failure)
 * [SQL2005 Cluster SCC failure](#sql2005-cluster-scc-failure)
 
+---
 ## SQL Server Install Logs
+
 The Microsoft SQL Server install logs provide detailed information about the progress of the SQL Server install.  They form an important part of troubleshooting any failure in the SQL Server install process.  However, there is no simple and reliable process that will always identify the cause of a failure.  Some errors are clearly identified, while others will take time to find and resolve.
 
 The first part of the install process, installing the _Setup Support Files_, is not included in the install logs.  Most of the problems caused at this stage are due to pre-requisite software not being installed, but due to the lack of logging these problems can be difficult to troubleshoot.
@@ -39,8 +42,8 @@ If you do  seek help from the community, it is good practice to only post your p
 [Top](SQL-Server-Installation-Problems)
 
 ----
-
 ## .Net 3.5 SP1 Problems
+
 Experience has shown that the most frequent problem during the install of SQL Server is the installation of .Net 3.5 SP1.  The .Net 3.5 SP1 installation also installs .Net 2.0, .Net 2.0 SP2, and .Net 3.0, and it is these components that cause the most problems.
 
 This type of problem occurs most often on Windows 2003, Windows 2008 and Windows 2008 R2 (along with XP, Vista and Windows 7).  Windows 2012 and above are not normally affected because of the way .Net 3.5 SP1 is installed on those systems.  Therefore, the remainder of this note does not apply to Windows 2012 and above.
@@ -64,8 +67,8 @@ After you have installed all available fixes, there are two options for further 
 [Top](SQL-Server-Installation-Problems)
 
 ----
-
 ## Password is Invalid Message
+
 There are two main causes of this problem.  The first is obvious, the wrong password has been supplied.  The second is less obvious, a connectivity problem with the Domain Controller.
 
 For SQL2014 and below, the SQL Agent account is the first account that gets validated during a SQL Server install.  For more recent versions the Polybase account is checked first.  If there are any problems performing account validation then you will get a message relating to the first account that is checked.
@@ -75,8 +78,8 @@ If you get this message, and you are certain that the password is correct, then 
 [Top](SQL-Server-Installation-Problems)
 
 ----
-
 ## Network Interface Error
+
 If you are performing a cluster install of SQL Server and you get a message similar to the one below, then review the list of potential causes.
 
 [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/Troubleshooting/SQLServerInstallationProblems/NetworkInterface.png|alt=Network Interface]]
@@ -90,8 +93,8 @@ If you are performing a cluster install of SQL Server and you get a message simi
 [Top](SQL-Server-Installation-Problems)
 
 ----
-
 ## Timing Issues on Guest Servers
+
 The Microsoft SQL Server install performs a number of timing tests during the install, and if one of these fail the install is cancelled.  Most of these tests relate to service start and stop times, but even components that do not appear to use services (e.g. the PowerShell install) include timing tests.
 
 It is very unusual to get a timing issue problem using FineBuild, because it automatically detects a slow system and increases the Service Startup Time, which overcomes most occurrences of this problem.
@@ -113,8 +116,23 @@ In all situations during the development of FineBuild where a timing problem occ
 [Top](SQL-Server-Installation-Problems)
 
 ----
+## SQL Install Error 2068578304 0x85190002
 
+A SQL Server install failure with error -2068578304 (0x85190002) means it has not been possible to include updates during the SQL Server install.
+
+* If you have set up your install media as described in [SQL Media Folder Names](SQL-Media-Folder-Names) then this error should never happen
+* If you have set up custom install media folders then you can get this problem if your server cannot access the Windows Update service  
+
+If you have custom install media and want to prevent this error, then set the following parameters:
+```
+/SetupSP:NO
+/SetupSPCU:No
+```
+[Top](SQL-Server-Installation-Problems)
+
+----
 ## MSDTC Cluster Failure
+
 In a Cluster Install, if the MSDTC cluster does not come online then FineBuild will halt the install process.  It is very rare for this problem to occur, especially if you are installing on Windows 2012 or below.
 
 If you are installing on Windows 2012 R2 or above, the most likely cause of this problem is described in [Delegation of Control](Delegation-of-Control).  Please follow the guidelines on that page to troubleshoot this issue.  After the problem has been fixed there is no need to roll back any of the work already performed by SQL FineBuild.  Rerun FineBuild and it will attempt again to bring the MSDTC cluster online and then continue with the install process.
@@ -122,7 +140,6 @@ If you are installing on Windows 2012 R2 or above, the most likely cause of this
 [Top](SQL-Server-Installation-Problems)
 
 ----
-
 ## SQL2005 Cluster SCC Failure
 The SQL2005 Cluster Install for an additional node will fail if the primary node has an outstanding reboot situation.  This is a restriction of the Microsoft SQL2005 install process.
 
@@ -130,7 +147,7 @@ This situation is normally shown by the following message.  To fix this problem 
 
 [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/Troubleshooting/SQLServerInstallationProblems/SQL2005SCC.png|alt=SQL2005 SCC]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Generic Troubleshooting](FineBuild-Generic-Troubleshooting) | [Top](SQL-Server-Installation-Problems) | [SQL Configuration Problems](SQL-Configuration-Problems) Next |
 --- | --- | ---
