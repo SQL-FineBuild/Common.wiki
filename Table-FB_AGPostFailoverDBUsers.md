@@ -16,7 +16,7 @@ This table will be populated by SQL FineBuild with the following rows needed for
 
 | DBName | DBUser | Login |
 --- | --- | ---
-| DQS_MAIN | dqs_service | '##MS_dqs_service_login## |
+| DQS_MAIN | dqs_service | ##MS_dqs_service_login## |
 | DQS_PROJECTS | dqs_service | ##MS_dqs_service_login## |
 | DQS_STAGING_DATA | dqs_service | ##MS_dqs_service_login## |
 | SSISDB | ##MS_SSISServerCleanupJobUser## | ##MS_SSISServerCleanupJobLogin## |
