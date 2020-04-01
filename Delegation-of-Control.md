@@ -71,7 +71,7 @@ This process must be performed by a user who has _Domain Administrator_ rights.
 
 10) Delegation of Control is now complete.  Click _Finish_ to end the Wizard
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/SQLServerClusterInstall/DelegationOfControl/Complete.png|alt=Complete]]
+    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/SQLServerClusterInstall/DelegationOfControl/Complete.png|alt=Complete]]
 
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2016 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
