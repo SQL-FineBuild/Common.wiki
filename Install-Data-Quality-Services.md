@@ -23,11 +23,11 @@ Automated silent installation of Data Quality Services is performed by Process I
 
 | SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
  --- | --- | :---: | :---: | :---:
-| SQL2019 | /SetupDQ: | No | No | No |
-| SQL2017 | /SetupDQ: | No | No | No |
-| SQL2016 | /SetupDQ: | No | No | No |
-| SQL2014 | /SetupDQ: | No | No | No |
-| SQL2012 | /SetupDQ: | No | No | No |
+| SQL2019 | /SetupDQ: | No | Yes | No |
+| SQL2017 | /SetupDQ: | No | Yes | No |
+| SQL2016 | /SetupDQ: | No | Yes | No |
+| SQL2014 | /SetupDQ: | No | Yes | No |
+| SQL2012 | /SetupDQ: | No | Yes | No |
 | SQL2008R2 | /SetupDQ: | N/A | N/A | N/A |
 | SQL2008 | /SetupDQ: | N/A | N/A | N/A |
 | SQL2005 | /SetupDQ: | N/A | N/A | N/A |
