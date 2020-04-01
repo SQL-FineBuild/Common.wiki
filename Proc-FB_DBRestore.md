@@ -1,4 +1,4 @@
-| Previous [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) | [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) Next |
+| Previous [Proc FB_AGSystemData](Proc-FB_AGSystemData) | [Table FB_AGPostFailoverDBUsers](Table-FB_AGPostFailoverDBUsers) Next |
 --- | ---
 
 The FB_DBRestore procedure performs a database restore that includes the following features:
@@ -331,7 +331,7 @@ If no @DBOwner parameter is supplied, the database owner will be set as describe
 
 * [RESTORE Statements (T-SQL)](https://docs.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019-2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) | [Top](Proc-FB_DBRestore) | [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) Next |
+| Previous [Proc FB_AGSystemData](Proc-FB_AGSystemData) | [Top](Proc-FB_DBRestore) | [Table FB_AGPostFailoverDBUsers](Table-FB_AGPostFailoverDBUsers) Next |
 --- | --- | ---
