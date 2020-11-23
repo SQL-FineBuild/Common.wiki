@@ -43,7 +43,8 @@ Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to rev
 | | **Best Practice Advice** |
 | [Best Practice Guidelines](Best-Practice-Guidelines) | Guidelines for what forms _Best Practice_ |
 | [SQL Server Administration](SQL-Server-Administration) | Best Practice for administering SQL Server |
-| [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) | Management of Proxy Accounts for _xp_cmdshell_ and SQL Agent |
+| [SQL Server Accounts](SQL-Server-Accounts) | Recommendations for accounts used with SQL Server |
+| [Connection String Stability](Connection-String-Stability) | Maintaining Connection String stability across changes to the SQL Server topography |
 | [DBA Password Store](DBA-Password-Store) | A secure place to store passwords used by DBAs |
 | [SQL Server Memory Management](SQL-Server-Memory-Management) | Management of memory used by SQL Server components |
 | [Group Policy Management](Group-Policy-Management) | Management of Group Policy Objects |
