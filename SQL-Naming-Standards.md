@@ -1,4 +1,4 @@
-| Previous [Software Install Account](Software-Install-Account) | [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) Next |
+| Previous [DBA Role Accounts](DBA-Role-Accounts) | [SQL Server Accounts](SQL-Server-Accounts) Next |
 --- | ---
 
 Many sites choose to use standardised names for servers and other objects.
@@ -162,7 +162,7 @@ Service Accounts and Application Accounts often have a structured name, such as 
 | SQL | Account Role.  SQL has been assigned for SQL Server service accounts |
 | 0001 | Suffix.  Each SQL Server service account is assigned a unique sequence |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Software Install Account](Software-Install-Account) | [Top](SQL-Naming-Standards) | [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) Next |
+| Previous [DBA Role Accounts](DBA-Role-Accounts) | [Top](SQL-Naming-Standards) | [SQL Server Accounts](SQL-Server-Accounts) Next |
 --- | --- | ---
