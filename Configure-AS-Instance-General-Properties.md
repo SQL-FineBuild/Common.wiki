@@ -92,3 +92,4 @@ The following steps show what you would have to do for manual AS Instance Genera
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Configure Analysis Services Instance](Configure-Analysis-Services-Instance) | [Top](Configure-AS-Instance-General-Properties) | [Configure AS Instance Collation Properties](Configure-AS-Instance-Collation-Properties) Next |
+--- | --- | ---
