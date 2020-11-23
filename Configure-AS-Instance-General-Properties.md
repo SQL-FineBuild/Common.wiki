@@ -55,11 +55,11 @@ The following steps show what you would have to do for manual AS Instance Genera
 
    Connect to it for Object Explorer
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/SSMS Explorer.png|alt=SSMS Explorer]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/SSMS Explorer.png|alt=SSMS Explorer]]
 
 2) Right-click and select _Properties_
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/SSMS Properties.png|alt=SSMS Properties]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/SSMS Properties.png|alt=SSMS Properties]]
 
 3) Select the _General_ tab
 
@@ -75,7 +75,7 @@ The following steps show what you would have to do for manual AS Instance Genera
    | LogDir | K:\SQLFiles\MSAS.MSSQLSERVER.Log |
    | TempDir | T:\SQLFiles\MSAS.MSSQLSERVER.Temp |
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/Directories.png|alt=Directories]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/Directories.png|alt=Directories]]
 
 3) Scroll and set the following value. For a _Full_ build, the local _Administrators_ access must be removed.
 
@@ -83,11 +83,11 @@ The following steps show what you would have to do for manual AS Instance Genera
    --- | ---
    | Security \ BuiltinAdminsAreServerAdmins | False |
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/BuiltIn Admins.png|Alt=Builtin Admins]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/BuiltIn Admins.png|Alt=Builtin Admins]]
 
 4) Scroll to see the Port number and set the following value:
 
-   [[https://github.com/SQL-FineBuild/Common/tree/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/Port.png|alt=Port]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/InstanceConfiguration/ConfigureAnalysisServicesInstance/ConfigureASInstanceGeneralProperties/Port.png|alt=Port]]
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
