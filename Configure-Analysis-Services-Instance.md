@@ -1,4 +1,4 @@
-| Previous [Configure SQL Agent Properties](Configure-SQL-Agent-Properties) | [Manual Configuration](#manual-configure-analysis-services-properties) | [Configure AS Instance Properties](Configure-AS-Instance-Properties) Next |
+| Previous [Configure SQL Agent Properties](Configure-SQL-Agent-Properties) | [Manual Configuration](#manual-configure-analysis-services-properties) | [Configure AS Instance General Properties](Configure-AS-Instance-General-Properties) Next |
 --- | --- | ---
 
 SQL FineBuild can Configure the Properties available for Analysis Services.
@@ -31,5 +31,5 @@ The following steps show what you would have to do for manual Analysis Services 
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Configure SQL Agent Properties](Configure-SQL-Agent-Properties) | [Top](Configure-Analysis-Services-Instance) | [Configure AS Instance Properties](Configure-AS-Instance-Properties) Next |
+| Previous [Configure SQL Agent Properties](Configure-SQL-Agent-Properties) | [Top](Configure-Analysis-Services-Instance) | [Configure AS Instance General Properties](Configure-AS-Instance-General-Properties) Next |
 --- | --- | ---
