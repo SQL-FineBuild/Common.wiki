@@ -1,4 +1,4 @@
-| Previous [SQL Administration Server](SQL-Administration-Server) | [SQL Service Accounts](SQL-Service-Accounts) Next |
+| Previous [SQL Administration Server](SQL-Administration-Server) | [SQL Naming Standards](SQL-Naming-Standards) Next |
 --- | ---
 
 To comply with best practice for security, each member of the DBA team should have two accounts.  One account should have _sysadmin_ rights, while the other account should not have syadmin rights.  Neither of these accounts should have Windows local Administrator authority except when supporting legacy versions of SQL Server.
@@ -25,7 +25,7 @@ The accounts that DBA team members use for day to day work that does not need sy
 
 The rights assigned to these groups mean that Windows local Administrator authority is not required for any DBA activity.  The only time local Administrator authority is required is when SQL Server is installed or when patches (Service Packs, Cumulative Updates, etc) are applied.  In this situation, the best practice is to use a separate [Software Install Account](Software-Install-Account) that has Administrator rights.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Administration Server](SQL-Administration-Server) | [Top](DBA-Role-Accounts) | [SQL Service Accounts](SQL-Service-Accounts) Next |
+| Previous [SQL Administration Server](SQL-Administration-Server) | [Top](DBA-Role-Accounts) | [SQL Naming Standards](SQL-Naming-Standards) Next |
 --- | --- | ---
