@@ -1,4 +1,4 @@
-| Previous [DBA Role Accounts](DBA-Role-Accounts) | [Software Install Account](Software-Install-Account) Next |
+| Previous [Software Install Account](Software-Install-Account) | [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) Next |
 --- | ---
 
 This section contains the following:
@@ -7,6 +7,7 @@ This section contains the following:
 * [Legacy Service Accounts](#legacy-service-accounts)
 * [Managed Service Accounts](#managed-service-accounts)
 * [Prepare for gMSA Accounts](#prepare-for-gmsa-accounts)
+* [Plan gMSA Group Requirements](#plan-gmsa-group-requirements)
 * [Creating gMSA Accounts](#creating-gmsa-accounts)
 
 ## Service Account Overview
@@ -91,11 +92,19 @@ There are some pre-requisites that must be completed before a gMSA account can b
 
 * The Domain Functional Level must be at least Windows 2012
 
-* The root encryption key must have been created using 
+* The root encryption key must be created.  Use the command below then wait 24 hours for the Root Key to become operative: 
 
   ```Add-KDSRootKey -EffectiveImmediately```
 
-* The computer accounts of the servers that will use a given set of gMSA accounts must be added to a Windows Group created for that specific purpose
+### Plan gMSA Group Requirements
+
+All gMSA accounts must have a Windows Group assigned in the _PrincipalsAllowedToRetrieveManagedPassword_ parameter of the _New-ADServiceAccount_ cmdlet to allow the account to be used.  It is important to plan a strategy for these group names.
+
+The recommended approach is to have a dedicated group for each SQL Server environment (Development, Acceptance, Production, etc) in your environment, and to use that group for all gMSA accounts intended for that environment.  If your environment has specific security policies for a set of servers you may want to use a separate group for each set of servers, but most organisations are likely to find that a single group for each environment is sufficient.  Even if you do use multiple groups, all Primary site and Disaster Recovery site installations for a given set of servers should normally use the same group.
+
+All the gMSA acounts and servers that will use a given gMSA account must be a member of the group specified for the account.  SQL FineBuild will automatically assign any memberships that are missing.
+
+If the gMSA account is to be used for a cluster build, also see [Delegation of Control](Delegation-of-Control) as this will need to be set up manually for the group.
 
 ### Creating gMSA Accounts 
 
@@ -105,25 +114,27 @@ The following syntax for _New-ADServiceAccount_ is recommended as this will allo
 --- | ---
 | accountname | Name of the gMSA account.  Must be 15 characters or less and prior to SQL 2016 it must end with $ |
 | fdqndomain | The fully qualified name of your domain |
-| groupname | Name of the group used to host the server and gMSA accounts |
-| accountdescription | Short description of account usage |
+| groupname | Name of the group used to host the gMSA accounts and the servers that will use tham |
+| accountdescription | Short description of the account |
 
 ```
 New-ADServiceAccount -Name accountname -DNSHostName accountname.fdqndomain -PrincipalsAllowedToRetrieveManagedPassword groupname -TrustedForDelegation $true -Description 'accountdescription'
 ```
 Example command:
 ```
-New-ADServiceAccount -Name SRV_SQLDB_PD01$ -DNSHostName SRV_SQLDB_PD01$.ROOT.local -PrincipalsAllowedToRetrieveManagedPassword SRV_SQLPD -TrustedForDelegation $true -Description 'SQL DB'
+New-ADServiceAccount -Name ServGB_SQLDB_1$ -DNSHostName ServGB_SQLDB_1$.ROOT.local -PrincipalsAllowedToRetrieveManagedPassword ServGB_SQL -TrustedForDelegation $true -Description 'SQL DB'
 ```
-After you have created the gMSA accounts there are post-requisites that must be completed:
+The advice seen on some pages that _Install-ADServiceAccount_ must be run on the server that will use the gMSA is obsolete as it applies only to Windows 2008 R2 simple managed service accounts and is not relevant for a gMSA.
 
-* Add the gMSA accounts to the same Windows Group used to hold the computer accounts
+After you have created the gMSA accounts there are post-requisites that must be completed.  SQL FineBuild will do these tasks automatically or you can perform them manually:
+
+* Add the gMSA accounts to the Windows Group specified in _-PrincipalsAllowedToRetrieveManagedPassword_ 
+
+* Add the Computer Account for each server that will use the gMSA account to the Windows Group specified in _-PrincipalsAllowedToRetrieveManagedPassword_ 
 
 * Reboot the servers in the group, because the group membership information is only read by the server at boot time
 
-The advice seen on some pages that _Install-ADServiceAccount_ must be run on the server that will use the gMSA is obsolete as it applies only to Windows 2008 R2 simple managed service accounts and is not needed for a gMSA.
-
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [DBA Role Accounts](DBA-Role-Accounts) | [Top](SQL-Service-Accounts) | [Software Install Account](Software-Install-Account) Next |
+| Previous [Software Install Account](Software-Install-Account) | [Top](SQL-Service-Accounts) | [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) Next |
 --- | --- | ---
