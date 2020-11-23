@@ -1,4 +1,4 @@
-| Previous [SQL Service Accounts](SQL-Service-Accounts) | [SQL Naming Standards](SQL-Naming-Standards) Next |
+| Previous [SQL Server Accounts](SQL-Server-Accounts) | [SQL Service Accounts](SQL-Service-Accounts) Next |
 --- | ---
 
 It is Best Practice to use a dedicated account for performing software installs, fixes and upgrades.
@@ -14,7 +14,7 @@ When an installation is performed on Windows 2008 or above, the installation sho
 
 After SQL Server install activity has completed, the install account should be disabled within SQL Server, and only re-enabled when it is required to install SQL Server fixes or upgrades.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Service Accounts](SQL-Service-Accounts) | [Top](Software-Install-Account) | [SQL Naming Standards](SQL-Naming-Standards) Next |
+| Previous [SQL Server Accounts](SQL-Server-Accounts) | [Top](Software-Install-Account) | [SQL Service Accounts](SQL-Service-Accounts) Next |
 --- | --- | ---
