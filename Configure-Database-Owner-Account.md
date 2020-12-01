@@ -30,14 +30,14 @@ The Database Owner Account configuration relates to Process Id **5CF**. It is co
 | SQL2008 | /SetupStdAccounts: | Yes | Yes | N/A |
 | SQL2005 | /SetupStdAccounts: | Yes | Yes | N/A |
 
-In order to maintain compatibility with older versions of SQL FineBuild, the parameter _ConfigStdAccounts_ can also be used.
+In order to maintain compatibility with older versions of SQL FineBuild, the parameter _/ConfigStdAccounts:_ can also be used.
 
 FineBuild also uses the following parameters to help Configure Database Owner Account:
 
 | Parameter | Default Value | Description |
 --- | --- | ---
-| DBOwnerAccount | DBOwner | Name of DB Owner account |
-| SAPwd | (none) | Password for _sa_ account |
+| /DBOwnerAccount: | DBOwner | Name of DB Owner account |
+| /SAPwd: | (none) | Password for _sa_ account |
 
 FineBuild will automatically:
 
@@ -74,7 +74,7 @@ The following steps show what you would have to do for manual Database Owner Acc
 
 [Top](Configure-Database-Owner-Account)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2019. [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020. [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Configure xp_cmdshell Proxy Account](Configure-xp_cmdshell-Proxy-Account) | [Top](Configure-Database-Owner-Account) | [Configure User Accounts](Configure-User-Accounts) Next |
 --- | --- | ---
