@@ -20,14 +20,14 @@ The _xp_cmdshell_ Proxy Account configuration relates to Process Id **5CE** and 
 | SQL2008 | /SetupCmdshell: | No | No | N/A |
 | SQL2005 | /SetupCmdshell: | No | No | N/A |
 
-In order to maintain compatibility with older versions of SQL FineBuild, the parameter _ConfigCmdshell_ can also be used.
+In order to maintain compatibility with older versions of SQL FineBuild, the parameter _/ConfigCmdshell:_ can also be used.
 
 FineBuild also uses the following parameters to help Configure _xp_cmdshell_ Proxy Account:
 
 | Parameter | Default Value | Description |
 --- | --- | ---
-| CmdShellAccount | _none_ | Name of the _xp_cmdshell_ Proxy Account |
-| CmdShellPassword | _none_ | Password for the _xp_cmdshell_ Proxy Account |
+| /CmdShellAccount: | _none_ | Name of the _xp_cmdshell_ Proxy Account |
+| /CmdShellPassword: | _none_ | Password for the _xp_cmdshell_ Proxy Account |
 
 FineBuild will not by default configure the _xp_cmdshell_ Proxy Account, because most sites do not need this functionality.
 
@@ -47,7 +47,7 @@ To configure the XP_Cmdshell Proxy Account, follow the procedure given in [xp_cm
  
 [Top](Configure-xp_cmdshell-Proxy-Account)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Configure SA Account](Configure-SA-Account) | [Top](Configure-xp_cmdshell-Proxy-Account) | [Configure Database Owner Account](Configure-Database-Owner-Account) Next |
 --- | --- | ---
