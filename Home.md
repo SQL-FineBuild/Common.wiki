@@ -15,9 +15,7 @@ This Wiki provides the documentation for SQL FineBuild is divided into the follo
 
 [![Visitor Count](https://clustrmaps.com/map_v2.png?cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)](https://clustrmaps.com/site/1abob)
 
-About half the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.
-
-Please be patient while the GitHub Wiki is uploaded.  There are 285 pages to review and upload plus about 70 new pages to write before the GitHub Wiki is complete. 
+About half the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  Please be patient while the GitHub Wiki is uploaded, there are still about 100 pages to convert plus about 90 new pages to write before the GitHub Wiki is complete. 
 
 ## SQL FineBuild Overview
 | Item | Comment |
@@ -198,6 +196,7 @@ Authors of some of the Community components have donation links.  **If you use a
 | [Install SSIS Dimension Merge SCD](Install-SSIS-Dimension-Merge-SCD) | A major building block within SSIS for implementing the Kimball methodology |
 | [Install SSIS Raw File Reader](Install-SSIS-Raw-File-Reader) | Examine the contents of SSIS Raw Files |
 | | **Report Services Components** | 
+| [Configure Reporting Services Instance](Configure-Reporting-Services-Instance) | Configure Reporting Services Instance |
 | [Install Taskpad View Report](Install-Taskpad-View-Report) | A report similar to the Taskpad View in SQL Server 2000 |
 | [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | Enables scripting of all Microsoft SQL Server Reporting Services catalogue items |
 | [Install Linked Report Generator](Install-Linked-Report-Generator) | Enables automatic generation of linked reports to any number of Reporting Services folders based on a single base report |
@@ -252,7 +251,6 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | [Configure Analysis Services Instance](Configure-Analysis-Services-Instance) | Configure Analysis Services Instance |
 | [Configure Integration Services Instance](Configure-Integration-Services-Instance) | Configure Integration Services Instance |
 | [Configure Notification Services Instance](Configure-Notification-Services-Instance) | Configure Notification Services Instance |
-| [Configure Reporting Services Instance](Configure-Reporting-Services-Instance) | Configure Reporting Services Instance |
 | | **Configure Accounts** |
 | [Configure Standard Accounts](Configure-Standard-Accounts) | Setup accounts needed within SQL Server |
 | [Configure Sysadmin Accounts](Configure-Sysadmin-Accounts) | Setup authorities for sysadmin accounts |
@@ -261,10 +259,6 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | [Configure xp_cmdshell Proxy Account](Configure-xp_cmdshell-Proxy-Account) | Setup the _xp_cmdshell_ Proxy Account |
 | [Configure Database Owner Account](Configure-Database-Owner-Account) | Setup low-privilege account to own user databases |
 | [Configure User Accounts](Configure-User-Accounts) | Add end-user accounts to SQL Server |
-| [Configure Reporting Service Administration Accounts](Configure-Reporting-Service-Administration-Accounts) | Configure Administration Accounts for Reporting Services |
-| [Configure Reporting Service Unattended Execution Account](Configure-Reporting-Service-Unattended-Execution-Account) | Setup account for SSRS Unattended report execution |
-| [Backup Reporting Service Encryption Keys](Backup-Reporting-Service-Encryption-Keys) | Backup encryption keys used by Reporting Services |
-| [Configure Reporting Service IIS Alias](Configure-Reporting-Service-IIS-Alias) | Configure IIS Alias for Reporting Services |
 | | **Configure Database Options** |
 | Configure msdb Database | Move msdb files to standard locations |
 | Configure tempdb Database | Move tempdb files to standard locations and set number of files |
