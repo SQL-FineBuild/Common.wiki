@@ -1,13 +1,14 @@
 | Previous [Install Preparation](Documentation#InstallPreparation) | [FineBuild Execution](FineBuild-Execution) Next |
 --- | ---
 
-Before FineBuild can be used, the following items must be downloaded and placed in specified folders.  
+Before FineBuild can be used, the following items should be downloaded and placed in specified folders.  
 
 * SQL Server Install Media
 * Mandatory Pre-Requisite media for the SQL version and edition being installed
 * Optional Upgrades to SQL Install Media
 * Optional SQL Service Pack (SP) and Cumulative Update (CU)
 * Optional Microsoft and Community components
+* Site-Sepecific routines
 
 Click on the relevant link below for details of setting up the install media for the SQL Server version and edition to be installed.
 
@@ -17,10 +18,10 @@ Click on the relevant link below for details of setting up the install media for
 | Item | Comment |
 --- | ---
 | | **SQL Server 2019** |
-| SQL 2019 Media Preparation | Install media preparation for all editions of SQL Server 2019 _except_ Express Edition |
+| [SQL 2019 Media Preparation](SQL-2019-Media-Preparation) | Install media preparation for all editions of SQL Server 2019 _except_ Express Edition |
 | SQL 2019 Express Edition Media Preparation | Install media preparation for SQL Server 2019 Express Edition |
 | | **SQL Server 2017** |
-| SQL 2017 Media Preparation | Install media preparation for all editions of SQL Server 2017 _except_ Express Edition |
+| [SQL 2017 Media Preparation](SQL-2017-Media-Preparation) | Install media preparation for all editions of SQL Server 2017 _except_ Express Edition |
 | SQL 2017 Express Edition Media Preparation | Install media preparation for SQL Server 2017 Express Edition |
 | | **SQL Server 2016** |
 | [SQL 2016 Media Preparation](SQL-2016-Media-Preparation) | Install media preparation for all editions of SQL Server 2016 _except_ Express Edition |
