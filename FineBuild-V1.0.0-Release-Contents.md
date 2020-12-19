@@ -10,8 +10,8 @@ FineBuild V1.0.0 is the initial version of SQL FineBuild and introduces:
 --- | --- | --- 
 | Support SQL2005 install | must | Done |
 | Support Windows 2003 | must | Done |
-| [Setup Drive Labels](Setup-Drive-Labels) | must | Done |
-| [Setup Drive Shares](Setup-Drive-Shares) | must | Done |
+| [Setup Drive Labels](Setup-Volume-Labels) | must | Done |
+| [Setup Drive Shares](Setup-Volume-Shares) | must | Done |
 | [Setup SQL Folder Structure](Setup-SQL-Folder-Structure) | must | done |
 | [Setup System Temp Folder](Setup-System-Temp-Folder) | must | Done |
 | [Setup All Users Temp Folder](Setup-All-Users-Temp-Folder) | must | Done |
@@ -65,7 +65,7 @@ FineBuild V1.0.0 is the initial version of SQL FineBuild and introduces:
 | Included Configure Windows Preferences | want | done |
 | Included Disable Install Login | want | done |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2008 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2008 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Change History](FineBuild-Change-History) | [Top](FineBuild-V1.0.0-Release-Contents) | [FineBuild V1.1.0 Release Contents](FineBuild-V1.1.0-Release-Contents) Next |
 --- | --- | ---
