@@ -41,9 +41,9 @@ The following steps show what you would have to do for manual Backup Reporting S
 
    | Item | Comment |
    --- | ---
-   | File Location (model) | _/VolBackup:_:\_/DirSQL:_\MSSQL._/Instance:_.Backup.SystemDataBackup.RSEncryptionKey.snk |
+   | File Location (model) | _/VolBackup:_ :\ _/DirSQL:_ \MSSQL. _/Instance:_ .Backup.SystemDataBackup.RSEncryptionKey.snk |
    | File Location (example) | I:\SQLFiles\MSSQL.MSSQLSERVER.Backup.SystemDataBackup.RSEncryptionKey.snk |
-   | Password | Use the /RSExecPassword: value if supplied, otherwise use the /SAPwd: value |
+   | Password | Use the _/RSExecPassword:_ value if supplied, otherwise use the _/SAPwd:_ value |
    | Confirm Password | repeat value |
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ReportServiceExtras/BackupRSMasterKey/BackupKey.png|alt=Backup Key]]
