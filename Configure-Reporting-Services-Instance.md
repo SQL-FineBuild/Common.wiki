@@ -22,13 +22,13 @@ There are multiple tasks needed to configure a Report Services Instance:
 | [Setup HTTP Reservation Security](Setup-HTTP-Reservation-Security) | Needed when RS uses a Domain Service Account |
 | [Backup Reporting Service Encryption Keys](Backup-Reporting-Service-Encryption-Keys) | Backup encryption keys used by Report Services |
 | [Setup Reporting Service Administration Accounts](Setup-Reporting-Service-Administration-Accounts) | Setup Administration Accounts for Report Services |
-| [Setup Reporting Service Unattended Execution Account](Setup-Reporting-Service-Unattended-Execution-Account) | Account used to run Scheduled Reports |
+| Setup Reporting Service Unattended Execution Account | Account used to run Scheduled Reports |
 | Setup RS Email Account | Account used to send Reports via Email |
 | Setup RS File Share Account | Account used to store Report output on File Share |
 | Setup RS Resource Options | Set important RS Resource Use parameters |
 | Connect RS Instance to RS Farm | Needed for Cluster Install |
 | Connect RS Instance to Cluster | Needed for Cluster Install |
-| [Setup Reporting Service IIS Alias](Setup-Reporting-Service-IIS-Alias) | Configure IIS Alias for Reporting Services |
+| Setup Reporting Service IIS Alias | Configure IIS Alias for Reporting Services |
 | Setup RS Service Dependency | Set service startup dependency to ensure SQL DB starts first |
 | Setup RS IE Compatibility | Allow IE Compatibility Mode for Reports |
 | Configure Reporting Services Keep Alive | Configure job to keep Report Servicees running |
