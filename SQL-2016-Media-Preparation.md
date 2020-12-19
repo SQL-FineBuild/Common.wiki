@@ -15,14 +15,16 @@ SQL Server 2016 can only be installed on Windows 8 or Windows 2012 and above.
 | **[Optional Items](#optional-items)** | [Upgrades to SQL Install Media](#upgrades-to-sql-install-media) |
 | | [SQL Service Packs and Cumulative Updates](#sql-service-packs-and-cumulative-updates) |
 | | [Microsoft and Community Components](#microsoft-and-community-components) |
+| | [Site-Specific Routines](#site-specific-routines) |
 
 The install media for SQL Server 2016 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.
 
-When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below.
+When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below:
 
 | Folder | Description |
 --- | ---
 | SQL Install | Top-level folder containing all SQL Server install media |
+| [Site SQL Files Folder](Site SQL Files Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
 | Additional Components | Additional Microsoft and community components used in this build |
 | SQL2016 | Folder to contain all SQL Server 2016 install media |
 | FineBuild | Install scripts.  These are described in [FineBuild Components Inventory](FineBuild-Components-Inventory) |
@@ -34,7 +36,7 @@ When the preparation is complete, the install media will contain [SQL Media Fold
 ## Install Media Preparation Example
 The procedure for preparing the install media for Evaluation Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Folder Names](SQL-Media-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 17 August 2016, but they may change if new versions of these components are released or non-English versions are downloaded.  
+The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  
 
 The file names given in the _SQL2016Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
@@ -44,15 +46,19 @@ The following items must be completed before FineBuild can be used.
 #### SQL Server Install Media
 This section prepares the SQL install media for use by FineBuild.
 
-1) Create a folder on a Network Drive.  This can be called _SQL Install_ or any other name you prefer.
+1) Create a folder on a Network Drive.  This can be called _SQL Install_ or any other name you prefer
 
-2) Create a sub-folder called _SQL2016_
+2) Create a folder to hold files needed for a large-scale rollout of SQL Server
 
-3) Copy the _FineBuild_ folder into the _SQL2016_ folder
+   This can have any name you prefer.  See [Site SQL Files Folder](Site SQL Files Folder) for details
 
-4) Create a sub-folder of _SQL2016_ called _SQL2016_Eval_
+3) Create a sub-folder called _SQL2016_
 
-5) Copy into _SQL2016_Eval_ the contents of install media DVD for SQL Server 2016 Enterprise Evauation Edition.  If your install media is in an ISO file, this can be browsed using [Pismo File Mount](Pismo-File-Mount).
+4) Copy the _FineBuild_ folder into the _SQL2016_ folder
+
+5) Create a sub-folder of _SQL2016_ called _SQL2016_Eval_
+
+6) Copy into _SQL2016_Eval_ the contents of install media DVD for SQL Server 2016 Enterprise Evauation Edition.  If your install media is in an ISO file, this can be browsed using [Pismo File Mount](Pismo-File-Mount).
 
 #### Pre-Requisite media
 The following items are required in order to allow the SQL Server install to run
@@ -142,9 +148,15 @@ FineBuild can optionally include various Microsoft and Community components in t
    | XML Notepad 2007 | See [Install XML Notepad](Install-XML-Notepad) | N |
    | Zoomit | See [Install Zoomit](Install-Zoomit) | N |
 
+#### Site-Specific Routines
+
+1) SQL FineBuild can automatically install site-specific components and process site-specific scripts
+
+   See [AutoConfig Processing](AutoConfig-Processing) for more details
+
 2) The SQL 2016 Evaluation Edition install media is now ready for use.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2015 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2015 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL Media Preparation](SQL-Media-Preparation) | [Top](SQL-2016-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
 --- | --- | ---
