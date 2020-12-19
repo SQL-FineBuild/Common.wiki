@@ -34,14 +34,14 @@ FineBuild V2.0.0 introduces:
 | [Configure SQL Startup Parameters](Configure-SQL-Startup-Parameters) | want | Done | Done |
 | [Configure xp_cmdshell Proxy Account](Configure-xp_cmdshell-Proxy-Account) | want | Done | Done |
 | [Configure Database Owner Account](Configure-Database-Owner-Account) | want | Done | Done |
-| [Configure Reporting Services Administration Accounts](Configure-Reporting-Services-Administration-Accounts) | want | N/A | Done |
+| [Configure Reporting Services Administration Accounts](Configure-Reporting-Service-Administration-Accounts) | want | N/A | Done |
 | Configure Full-Text options | want | Done | Done |
 | [Configure Management Data Warehouse](Configure-Management-Data-Warehouse) | want | N/A | Done |
 | [Configure Policy Based Management](Configure-Policy-Based-Management) | want | Done | Done |
 | Configure Standard Database Properties | want | Done | Done |
 | Configure 'My Documents' location | want | Done | Done |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2009 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2009 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild V1.1.0 Release Contents](FineBuild-V1.1.0-Release-Contents) | [Top](FineBuild-V2.0.0-Release-Contents) | [FineBuild V2.1.0 Release Contents](FineBuild-V2.1.0-Release-Contents) Next |
 --- | --- | ---
