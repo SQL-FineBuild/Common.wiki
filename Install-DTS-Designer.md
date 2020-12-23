@@ -40,16 +40,16 @@ Automated silent installation of DTS Designer is performed by Process Id **4IA**
 | SQL2005 | /SetupDTSDesigner: | Yes | Yes | Yes |
 | | /SetupSQLTools: | No | Yes | Yes |
 
-In order to maintain compatibility with older versions of SQL FineBuild, the parameters _InstDTSDesigner_ and _InstSQLTools_ can also be used.
+In order to maintain compatibility with older versions of SQL FineBuild, the parameters _/InstDTSDesigner:_ and _/InstSQLTools:_ can also be used.
 
 FineBuild also uses the following parameters to help install DTS Designer:
 
 | Parameter |  Default Value | Description |
 --- | --- | ---
-| DTSmsi | SQLServer2005_DTS.msi | Name of DTS Designer install file |
-| DTSFix | KB917406.sqlwb.exe.manifest | Name of DTS Designer fix file for SQL 2005 |
+| /DTSmsi: | SQLServer2005_DTS.msi | Name of DTS Designer install file |
+| /DTSFix: | KB917406.sqlwb.exe.manifest | Name of DTS Designer fix file for SQL 2005 |
 
-DTS Designer will be installed with _CLIENT_ and _WORKSTATION_ builds, but not with a _FULL_ build.
+DTS Designer is only included with _CLIENT_ and _WORKSTATION_ builds, but not with a _FULL_ build.  It cannot be installed on SQL2012 or above.
 
 If you want to install it with a _FULL_ build, the following parameter should be added at run time:
 
@@ -171,7 +171,7 @@ Certain files for DTS Designer need to be copied to the SQL Server program folde
 
 [Top](install-dts-designer)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install BIDS Helper](Install-BIDS-Helper) | [Top](install-dts-designer) | [Install DTS Backup 2000](Install-DTS-Backup-2000) Next |
 --- | --- | ---
