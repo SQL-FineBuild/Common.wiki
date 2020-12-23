@@ -33,20 +33,20 @@ Automated silent installation of Access Based Enumeration is performed by Proces
 | SQL2008 | /SetupABE: | Yes | Yes | Yes |
 | SQL2005 | /SetupABE: | Yes | Yes | Yes |
 
-In order to maintain compatibility with older versions of SQL FineBuild, the parameter _InstABE_ can also be used.
+In order to maintain compatibility with older versions of SQL FineBuild, the parameter _/InstABE:_ can also be used.
 
 FineBuild also uses the following parameters to help install Access Based Enumeration:
 
 | Parameter | Platform | Default Value | Description |
 --- | --- | --- | ---
-| ABEX86msi | 32-bit | ABEUIx86.msi | Name of Access Based Enumeration install file |
-| ABEX64msi | 64-bit | ABEUIx64.msi | Name of Access Based Enumeration install file |
+| /ABEX86msi: | 32-bit | ABEUIx86.msi | Name of Access Based Enumeration install file |
+| /ABEX64msi: | 64-bit | ABEUIx64.msi | Name of Access Based Enumeration install file |
 
 Access Based Enumeration cannot be installed on a Windows Core operating system.
 
 The FineBuild install for Access Based Enumeration includes the following:
 
-* [Install Access Based Enumeration](#iInstall-access-based-enumeration)
+* [Install Access Based Enumeration](#install-access-based-enumeration)
 * [Configure ABE](#configure-abe)
 
 [Top](Install-Access-Based-Enumeration)
