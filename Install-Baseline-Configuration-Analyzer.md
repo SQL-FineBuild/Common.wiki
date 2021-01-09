@@ -1,4 +1,4 @@
-| Previous [Extra Components Install](Documentation#ExtraComponentsInstall) | [Manual Install](#manual-baseline-configuration-analyzer-install) | [Install Report Viewer](Install-Report-Viewer) Next |
+| Previous Install KB2549864 | [Manual Install](#manual-baseline-configuration-analyzer-install) | [Install Report Viewer](Install-Report-Viewer) Next |
 --- | --- | ---
 
 FineBuild can install and configure the Microsoft Baseline Configuration Analyzer (MBCA) as part of the SQL Server install process.  If you do not want to include Baseline Configuration Analyzer in your FineBuild install, then do not download it.
@@ -110,5 +110,5 @@ The following steps show what you would have to do to install Baseline Configura
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Extra Components Install](Documentation#ExtraComponentsInstall) | [Top](Install-Baseline-Configuration-Analyzer) | [Install Report Viewer](Install-Report-Viewer) Next |
+| Previous Install KB2549864 | [Top](Install-Baseline-Configuration-Analyzer) | [Install Report Viewer](Install-Report-Viewer) Next |
 --- | --- | ---
