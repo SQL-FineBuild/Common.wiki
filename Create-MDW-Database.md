@@ -101,25 +101,25 @@ The following steps show what you would have to do for manual create MDW Databas
 
    Right-click and select _Configure Management Data Warehouse_
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/SSMS.png|alt=SSMS]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/SSMS.png|alt=SSMS]]
 
 2) The Welcome screen is displayed
 
    Click _Next_ to continue
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Welcome.png|alt=Welcome]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Welcome.png|alt=Welcome]]
 
 3) Select _Create or upgrade a management data warehouse_
 
    Click _Next_ to continue
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/SelectTask.png|alt=Select Task]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/SelectTask.png|alt=Select Task]]
 
 4) The Configure Management Data Warehouse Storage window is displayed
 
    Click _New_ to create the MDW database
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Storage.png|alt=Location]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Storage.png|alt=Location]]
 
 5) Enter the following information then click _OK_ to create the database
 
@@ -129,41 +129,41 @@ The following steps show what you would have to do for manual create MDW Databas
    --- | ---
    | Database Name | ManagementDW |
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/DBName.png|alt=DB Name]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/DBName.png|alt=DB Name]]
 
 6) The map logins and Users window is displayed
 
-   Three logins must be mapped to roles in the MDW
+   Three logins must be mapped to roles in the MDW:
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/MapLogins.png|alt=Map Logins]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/MapLogins.png|alt=Map Logins]]
 
 7) Locate the DBA Sysadmin group and grant use of the _mdw_admin_ role
 
    This will automatically enable the remaining roles
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/DBALogin.png|alt=DBA Login]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/DBALogin.png|alt=DBA Login]]
 
 8) Locate the DBA Non-sysadmin group and grant use of the _mdw_reader_ role
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/NonsaLogin.png|alt=DBA Non-sa Login]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/NonsaLogin.png|alt=DBA Non-sa Login]]
 
 9) Locate the SQL Server service account and grant use of the _mdw_reader_ and _mdw_writer_ roles
 
    Click _Next_ to continue
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/SQLLogin.png|alt=SQL Service login]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/SQLLogin.png|alt=SQL Service login]]
 
 10) The Complete the Wizard window is displayed
 
     Click _Finish_ to continue
 
-    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Complete.png|alt=Complete]]
+    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Complete.png|alt=Complete]]
 
 11) The Configure Data Collection Wizard progress window is displayed
 
     Click _Close_ to end
 
-    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Close.png|alt=Close]]
+    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLConfiguration/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Close.png|alt=Close]]
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
