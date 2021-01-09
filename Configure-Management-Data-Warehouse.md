@@ -32,7 +32,7 @@ The Management Data Warehouse configuration relates to Process Id **5ED** and is
 | SQL2008 | /SetupManagementDW: | Yes | Yes | N/A |
 | SQL2005 | /SetupManagementDW: | N/A | N/A | N/A |
 
-In order to maintain compatibility with older versions of SQL FineBuild, the parameter _ConfigManagementDW_ can also be used.
+In order to maintain compatibility with older versions of SQL FineBuild, the parameter _/ConfigManagementDW:_ can also be used.
 
 FineBuild also uses the following parameters to help configure the Management Data Warehouse:
 
@@ -47,7 +47,7 @@ The _/ManagementServer:_ parameter can specify a server name, a DNS Vanity Name,
 
 The MDW database is created with an initial size of 100MB.  This may need to be adjusted depending on the volume of data collected and the duration for which it is kept.  
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Configure DBA Database](Configure-DBA-Database) | [Top](Configure-Management-Data-Warehouse) | [Create MDW Database](Create-MDW-Database) Next |
 --- | --- | ---
