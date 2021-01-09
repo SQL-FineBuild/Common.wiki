@@ -157,13 +157,13 @@ The following steps show what you would have to do for manual create MDW Databas
 
     Click _Finish_ to continue
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Complete.png|alt=Complete]]
+    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Complete.png|alt=Complete]]
 
 11) The Configure Data Collection Wizard progress window is displayed
 
-   Click _Close_ to end
+    Click _Close_ to end
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Close.png|alt=Close]]
+    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ManagementProcesses/ConfigureManagementDataWarehouse/CreateMDWDatabase/Close.png|alt=Close]]
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
