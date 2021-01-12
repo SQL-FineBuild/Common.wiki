@@ -74,8 +74,8 @@ The following items are required in order to allow the SQL Server install to run
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
-   | Python | See [Install Machine Learning](Install-Machine-Learning) | Y |
-   | R Services | See [Install Machine Learning](Install-Machine-Learning) | Y |
+   | Python | See [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Y |
+   | R Services | See [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Y |
 
 3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source.  See [Setup Utilities](Setup-Utilities) for details
 
@@ -145,7 +145,7 @@ FineBuild can optionally include various Microsoft and Community components in t
 
 2) The SQL 2019 Evaluation Edition install media is now ready for use
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2020 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL Media Preparation](SQL-Media-Preparation) | [Top](SQL-2019-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
 --- | --- | ---
