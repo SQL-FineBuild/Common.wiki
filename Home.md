@@ -13,9 +13,11 @@ This Wiki provides the documentation for SQL FineBuild is divided into the follo
 * [SQL Server Configuration](#sql-server-configuration)
 * [User Profile Configuration](#user-profile-configuration)
 
+Do you want to help improve SQL FineBuild, if to please [Join The FineBuild Team](Join-The-FineBuild-Team)
+
 [![Visitor Count](https://clustrmaps.com/map_v2.png?cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)](https://clustrmaps.com/site/1abob)
 
-About half the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  Please be patient while the GitHub Wiki is uploaded, there are still about 100 pages to convert plus about 90 new pages to write before the GitHub Wiki is complete. 
+About half the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  Please be patient while the GitHub Wiki is uploaded, there are still about 70 pages to convert plus about 90 new pages to write before the GitHub Wiki is complete. 
 
 ## SQL FineBuild Overview
 | Item | Comment |
@@ -57,6 +59,7 @@ When installing on Windows 2008 or above, SQL FineBuild must be run using the Ad
 | Item | Comment |
 --- | ---
 | | **FineBuild Preparation** |
+| DBA Team Preparation | Tasks for the DBA Team prior to running SQL FineBuild |
 | [SQL Media Preparation](SQL-Media-Preparation) | Preparing the SQL install media for SQL FineBuild |
 | [SQL FineBuild Execution](SQL-FineBuild-Execution) | Start a SQL FineBuild install |
 | | **Server Preparation** |
@@ -107,6 +110,7 @@ The following items are installed because they are pre-requisites for SQL Server
 
 | Item | Comment |
 --- | ---
+| [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Setup Install Media for Machine Learning (R, Python, etc) |
 | [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) | Merge SP and CU into install media for SQL 2008 and SQL 2008 R2 |
 | [Install Windows 2003 KB925336](Install-Windows-2003-KB925336) | Windows Installer fix for Windows 2003 |
 | [Install Windows 2003 KB933789](Install-Windows-2003-KB933789) | Registry permissions fix for Windows 2003 |
@@ -150,7 +154,7 @@ The following items are performed after the SQL Server install
 | Item | Comment |
 --- | ---
 | [Check SQL Edition Data](Check-SQL-Edition-Data) | Check data for the SQL Server Edition that has been installed |
-| [Setup Analytics](Setup-Analytics) | Setup R Services Configuration |
+| [Setup Machine Learning](Setup-Machine-Learning) | Setup Machine Learning Configuration (R, Python, etc) |
 | [Setup SSIS Cluster](Setup-SSIS-Cluster) | Create SSIS cluster |
 | [Setup Cluster Bindings](Setup-Cluster-Bindings) | Cluster post-install configuration |
 
@@ -292,4 +296,4 @@ The following items perform the best-practice configuration of SQL Server.  The 
 
 [Top](Home)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
