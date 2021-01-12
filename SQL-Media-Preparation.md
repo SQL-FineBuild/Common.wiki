@@ -41,8 +41,10 @@ Click on the relevant link below for details of setting up the install media for
 | | **SQL Server 2005** |
 | [SQL 2005 Media Preparation](SQL-2005-Media-Preparation) | Install media preparation for all editions of SQL Server 2005 _except_ Express Edition |
 | [SQL 2005 Express Edition Media Preparation](SQL-2005-Express-Edition-Media-Preparation) | Install media preparation for SQL Server 2005 Express Edition |
+| | **Miscellaneous Install Media** |
+| [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Install media preparation for Machine Learning Services (R, Python, etc) |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Preparation](Documentation#InstallPreparation) | [Top](SQL-Media-Preparation) | [FineBuild Execution](FineBuild-Execution) Next |
 --- | --- | ---
