@@ -19,7 +19,7 @@ The primary node of the cluster must be active in order to add a SQL Server node
 
 4) Complete the [Residual Interactive Tasks](Main-Instance-Server-Build#residual-interactive-tasks) given for [Main Instance Server Build](Main-Instance-Server-Build).
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install First SQL Server Cluster Node](Install-First-SQL-Server-Cluster-Node) | [Top](Install-Remaining-SQL-Server-Cluster-Nodes) | [Install Additional SQL Server Clusters](Install-Additional-SQL-Server-Clusters) Next |
 --- | --- | ---
