@@ -1,7 +1,7 @@
 | Previous [SQL FineBuild Wiki](Home) | [SQL FineBuild Overview](Home#sql-finebuild-overview) Next |
 --- | ---
 
-The SQL FineBuild Team are always pleased to have more people joining the team.  You would become one of the world's very few experts on what is needed to install and configure SQL Server components on-premise and to best practices.
+The SQL FineBuild Team are always pleased to have more people joining the team.  You would become one of the world's very few experts on what is needed to install and configure SQL Server components for IaaS and on-premise and to best practices.
 
 The FineBuild Wiki provides a hub of knowledge about installing and configuring SQL Server that does not exist in any other single place.  It is gaining a growing recognition as a centre of knowledge for all aspects of installing SQL Server.
 
