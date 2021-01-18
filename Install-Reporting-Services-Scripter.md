@@ -3,7 +3,7 @@
 
 FineBuild can install and configure Reporting Services Scripter (RS Scripter) as part of the SQL Server install process.  If you do not want to include RS Scripter in your FineBuild install, then do not download it.
 
-**RS Scripter** was written by Jasper Smith, a SQL Server MVP.  It was chosen to be included in FineBuild because it enables scripting of Microsoft SQL Server Reporting Services catalog items to aid in transferring them from one server to another. 
+**RS Scripter** was written by Jasper Smith, a former SQL Server MVP.  It was chosen to be included in FineBuild because it enables scripting of Microsoft SQL Server Reporting Services catalog items to aid in transferring them from one server to another. 
 
 RS Scripter works with all SSRS components up to SQL Server 2008, but does not process Report Parts or any other components introduced from SQL Server 2008 R2 onwards.  The original web site that hosted RS Scripter is no longer available and a copy captured by Web Archive is used below.
 
@@ -49,9 +49,9 @@ FineBuild also uses the following parameters to help install RS Scripter:
 RS Scripter will be installed with _CLIENT_ and _WORKSTATION_ builds, but not with a _FULL_ build.
 
 If you want to install it with a _FULL_ build, the following parameter should be added at run time:
-
-   _/SetupSQLTools:Yes_
-
+```
+   /SetupSQLTools:Yes
+```
 RS Scripter cannot be installed by FineBuild on a Windows Core operating system because it is supplied in zip file format.
 
 The FineBuild install for RS Scripter includes the following:
@@ -99,9 +99,7 @@ The following steps show what you would have to do to install RS Scripter manual
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ReportServiceExtras/ReportServicesScripter/RS Scripter Shortcut Rename.png|alt=Rename Shortcut]]
 
-[Top](Install-Reporting-Services-Scripter)
-
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Taskpad View Report](Install-Taskpad-View-Report) | [Top](Install-Reporting-Services-Scripter) | [Install Linked Report Generator](Install-Linked-Report-Generator) Next |
 --- | --- | ---
