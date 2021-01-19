@@ -17,7 +17,7 @@ Do you want to help improve SQL FineBuild, if to please [Join The FineBuild Team
 
 [![Visitor Count](https://clustrmaps.com/map_v2.png?cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)](https://clustrmaps.com/site/1abob)
 
-About half the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  Please be patient while the GitHub Wiki is uploaded, there are still about 70 pages to convert plus about 90 new pages to write before the GitHub Wiki is complete. 
+About a quarter of the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  Please be patient while the GitHub Wiki is uploaded, there are still about 70 pages to convert plus about 90 new pages to write before the GitHub Wiki is complete. 
 
 ## SQL FineBuild Overview
 | Item | Comment |
