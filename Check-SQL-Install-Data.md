@@ -11,7 +11,7 @@ The Check SQL Edition Data processing relates to Process Id **2CA**.  A number o
 | Save Client Tools Paths | Save Paths to Client Tools |
 | Save SQL Menu Names | Save SQL Server Menu Names |
 | Check SQL Services | Check required SQL services were installed |
-| [Setup DBA File Permissions](Setup-File-Permissions) | Setup File Permissions for DBAs |
+| [Setup DBA File Permissions](Setup-DBA-File-Permissions) | Setup File Permissions for DBAs |
 | [Setup DBA Registry Permissions](Setup-DBA-Registry-Permissions) | Setup Registry Permissions for DBAs |
 | Setup WMI Permissions | Setup WMI Permissions for DBAs |
 
