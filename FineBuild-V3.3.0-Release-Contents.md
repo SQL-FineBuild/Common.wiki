@@ -1,5 +1,5 @@
-| Previous [FineBuild V3.2.1 Release Contents](FineBuild-V3.2.1-Release-Contents) | [Release:V3.3.0 Download](625469) | [FineBuild V3.4.0 Release Contents](FineBuild-V3.4.0-Release-Contents) Next |
---- | --- | ---
+| Previous [FineBuild V3.2.1 Release Contents](FineBuild-V3.2.1-Release-Contents) | [FineBuild V3.4.0 Release Contents](FineBuild-V3.4.0-Release-Contents) Next |
+--- | ---
 
 FineBuild V3.3.0 introduces:
 * Support for Windows 10 and Windows 2016
