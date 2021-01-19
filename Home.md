@@ -153,7 +153,7 @@ The following items are performed after the SQL Server install
 
 | Item | Comment |
 --- | ---
-| [Check SQL Edition Data](Check-SQL-Edition-Data) | Check data for the SQL Server Edition that has been installed |
+| [Check SQL Install Data](Check-SQL-Install-Data) | Check data for the SQL Server services that have been installed |
 | [Setup Machine Learning](Setup-Machine-Learning) | Setup Machine Learning Configuration (R, Python, etc) |
 | [Setup SSIS Cluster](Setup-SSIS-Cluster) | Create SSIS cluster |
 | [Setup Cluster Bindings](Setup-Cluster-Bindings) | Cluster post-install configuration |
