@@ -11,8 +11,8 @@ SQL Best Practice Analyzer is no longer supported by Microsoft.  However, if you
 --- | ---
 | SQL Best Practice Analyzer home page | See  SQL Server 2012 Feature Pack https://www.microsoft.com/en-us/download/details.aspx?id=56041 |
 | SQL Best Practice Analyzer download SQL 2012 | https://www.microsoft.com/download/en/details.aspx?id=29302 |
-| SQL Best Practice Analyzer download SQL 2008 R2 | https://www.microsoft.com/download/en/details.aspx?id=15289 |
-| SQL Best Practice Analyzer download SQL 2005 | https://www.microsoft.com/download/en/details.aspx?id=23864 |
+| SQL Best Practice Analyzer download SQL 2008 R2 | This download is no longer available |
+| SQL Best Practice Analyzer download SQL 2005 | This download is no longer available |
 | SQL Best Practice Analyzer Tutorial by Pinal Dave | https://blog.sqlauthority.com/2007/07/05/sql-server-2005-best-practices-analyzer-tutorial-sample-example/ |
 
 ## FineBuild SQL Best Practice Analyzer Install
