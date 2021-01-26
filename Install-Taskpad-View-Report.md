@@ -68,7 +68,7 @@ The following steps show what you would have to do to install the Taskpad View R
    ```
    SQL2000 Taskpad View.rdl
    ```
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ReportExtras/RptTaskpad/Explorer.png|alt=Explorer]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/ReportServiceExtras/RptTaskpad/Explorer.png|alt=Explorer]]
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021. [License and Acknowledgements](License-and-Acknowledgements)
 
