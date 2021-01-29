@@ -10,7 +10,7 @@ SQL FineBuild is written using a mixture of Windows batch commands, VBScript, an
 
 In order to support SQL FineBuild you will need access to a Test Lab with the following specification:
 
-* Use of a MSDN License
+* Use of a Visual Studio Subscription
 * Multi-core processor (6 or 8 cores recommended)
 * Minimum 32GB RAM (64GB recommended)
 * Minimum 2TB storage (4TB or more with a mixture of NVMe, SSD, fast disk and slow disk recommended)
