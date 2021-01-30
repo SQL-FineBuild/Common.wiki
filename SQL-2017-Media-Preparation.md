@@ -1,4 +1,4 @@
-| Previous [SQL Media Preparation](SQL-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
+| Previous [SQL Media Preparation](SQL-Media-Preparation) | [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) Next |
 --- | ---
 
 Before FineBuild can be used, the install media must be prepared.  This section explains what needs to be done.
@@ -17,9 +17,7 @@ SQL Server 2017 can only be installed on Windows 8 or Windows 2012 and above.
 | | [Microsoft and Community Components](#microsoft-and-community-components) |
 | | [Site-Specific Routines](#site-specific-routines) |
 
-The install media for SQL Server 2017 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.
-
-When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below:
+The install media for SQL Server 2017 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.  When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names):
 
 | Folder | Description |
 --- | ---
@@ -46,7 +44,9 @@ The following items must be completed before FineBuild can be used.
 #### SQL Server Install Media
 This section prepares the SQL install media for use by FineBuild.
 
-1) Create a folder on a Network Drive.  This can be called _SQL Install_ or any other name you prefer
+1) Create a folder on a Network Drive
+
+   This can be called _SQL Install_ or any other name you prefer
 
 2) Create a folder to hold files needed for a large-scale rollout of SQL Server
 
@@ -58,7 +58,9 @@ This section prepares the SQL install media for use by FineBuild.
 
 5) Create a sub-folder of _SQL2017_ called _SQL2017_Eval_
 
-5) Copy into _SQL2017_Eval_ the contents of install media DVD for SQL Server 2017 Enterprise Evauation Edition.  If your install media is in an ISO file, this can be browsed using [Pismo File Mount](Pismo-File-Mount).
+5) Copy into _SQL2017_Eval_ the contents of install media DVD for SQL Server 2017 Enterprise Evauation Edition
+
+   If your install media is in an ISO file, this can be browsed using [Pismo File Mount](Pismo-File-Mount)
 
 #### Pre-Requisite media
 The following items are required in order to allow the SQL Server install to run
@@ -76,7 +78,9 @@ The following items are required in order to allow the SQL Server install to run
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
    | R Services | See [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Y |
 
-3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source.  See [Setup Utilities](Setup-Utilities) for details
+3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+
+   See [Setup Utilities](Setup-Utilities) for details
 
 4) If you want to use PolyBase then you must also [Install JRE](Install-JRE).
 
@@ -90,7 +94,7 @@ The following items are optional.  **If you do not want a given component then d
 #### Upgrades to SQL Install Media
 FineBuild can optionally upgrade various components supplied in the SQL install media to more recent versions.  If you want to take advantage of this, then download the components listed below.
 
-1) There are no optional upgrades to the SQL Install Media for SQL 2017 currently available.
+1) There are no optional upgrades to the SQL Install Media for SQL 2017 currently available
 
 #### SQL Service Packs and Cumulative Updates
 FineBuild can optionally include SQL Server Service Packs and Cumulative Updates in the SQL install process.
@@ -112,9 +116,9 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 #### Microsoft and Community Components
 FineBuild can optionally include various Microsoft and Community components in the SQL install process.
 
-1) Download the following Microsoft and Community components into the _Additional Components_ folder.  If you do not want a given component then do not download it
+1) Download the following Microsoft and Community components into the _Additional Components_ folder
 
-   It is suggested that where any of the Community components are used, **a donation is made to the author of the component**
+   If you do not want a given component then do not download it.  It is suggested that where any of the Community components are used, **a donation is made to the author of the component**
 
    | Component | Download Location | NLS |
    --- | --- | ---
@@ -152,5 +156,5 @@ FineBuild can optionally include various Microsoft and Community components in t
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2020 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Media Preparation](SQL-Media-Preparation) | [Top](SQL-2017-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
+| Previous [SQL Media Preparation](SQL-Media-Preparation) | [Top](SQL-2017-Media-Preparation) | [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) Next |
 --- | --- | ---
