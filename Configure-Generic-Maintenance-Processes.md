@@ -16,7 +16,7 @@ The Generic Maintenance Processes configuration relates to Process Id **5EF** an
 | SQL2019 | /SetupGenMaint: | Yes | Yes | N/A |
 | SQL2017 | /SetupGenMaint: | Yes | Yes | N/A |
 | SQL2016 | /SetupGenMaint: | Yes | Yes | N/A |
-| SQL2014 | /SetupGenMaintM: | Yes | Yes | N/A |
+| SQL2014 | /SetupGenMaint: | Yes | Yes | N/A |
 | SQL2012 | /SetupGenMaint: | Yes | Yes | N/A |
 | SQL2008R2 | /SetupGenMaint: | Yes | Yes | N/A |
 | SQL2008 | /SetupGenMaint: | Yes | Yes | N/A |
