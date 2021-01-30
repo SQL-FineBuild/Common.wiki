@@ -15,14 +15,14 @@ SQL Server 2008R2 can be installed on Windows XP or Windows 2003 through to Wind
 | **[Optional Items](#optional-items)** | [Upgrades to SQL Install Media](#upgrades-to-sql-install-media) |
 | | [SQL Service Packs and Cumulative Updates](#sql-service-packs-and-cumulative-updates) |
 | | [Microsoft and Community Components](#microsoft-and-community-components) |
+| | [Site-Specific Routines](#site-specific-routines) |
 
-Each of the editions Express, Workgroup, Web, Standard, Enterprise, Data Center, and Developer Editions has its own install media.  You should obtain the correct media for the edition you want to install.  The install media for SQL Server 2016 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.
-
-When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below.
+Each of the editions Express, Workgroup, Web, Standard, Enterprise, Data Center, and Developer Editions has its own install media.  You should obtain the correct media for the edition you want to install.  The install media for SQL Server 2008 R2 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.  When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names):
 
 | Folder | Description |
 --- | ---
 | SQL Install | Top-level folder containing all SQL Server install media |
+| [Site SQL Files Folder](Site SQL Files Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
 | Additional Components | Additional Microsoft and community components used in this build |
 | SQL2008R2 | Folder to contain all SQL Server 2008R2 install media |
 | FineBuild | Install scripts.  These are described in [FineBuild Components Inventory](FineBuild-Components-Inventory) |
@@ -34,7 +34,7 @@ When the preparation is complete, the install media will contain [SQL Media Fold
 ## Install Media Preparation Example
 The procedure for preparing the install media for Enterprise Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Folder Names](SQL-Media-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 17 August 2016, but they may change if new versions of these components are released or non-English versions are downloaded.  
+The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  
 
 The file names given in the _SQL2008R2Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
@@ -44,15 +44,23 @@ The following items must be completed before FineBuild can be used.
 #### SQL Server Install Media
 This section prepares the SQL install media for use by FineBuild.
 
-1) Create a folder on a Network Drive.  This can be called _SQL Install_ or any other name you prefer.
+1) Create a folder on a Network Drive
 
-2) Create a sub-folder called _SQL2008R2_
+   This can be called _SQL Install_ or any other name you prefer
 
-3) Copy the _FineBuild_ folder into the _SQL2008R2_ folder
+2) Create a folder to hold files needed for a large-scale rollout of SQL Server
 
-4) Create a sub-folder of _SQL2008R2_ called _SQL2008R2_Ent_
+   This can have any name you prefer.  See [Site SQL Files Folder](Site SQL Files Folder) for details
 
-5) Copy into _SQL2008R2_Ent_ the contents of install media DVD for SQL Server 2008 R2 Enterprise Edition.  If your install media is in an ISO file, this can be browsed using [Pismo File Mount](Pismo-File-Mount).
+3) Create a sub-folder called _SQL2008R2_
+
+4) Copy the _FineBuild_ folder into the _SQL2008R2_ folder
+
+5) Create a sub-folder of _SQL2008R2_ called _SQL2008R2_Ent_
+
+6) Copy into _SQL2008R2_Ent_ the contents of install media DVD for SQL Server 2008 R2 Enterprise Edition
+
+   If your install media is in an ISO file, this can be browsed using [Pismo File Mount](Pismo-File-Mount)
 
 #### Pre-Requisite media
 The following items are required in order to allow the SQL Server install to run
@@ -75,7 +83,9 @@ The following items are required in order to allow the SQL Server install to run
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
 
-4) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source.  See [Setup Utilities](Setup-Utilities) for details.
+4) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+
+   See [Setup Utilities](Setup-Utilities) for details
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
@@ -98,6 +108,8 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
 1) Create a sub-folder of _SQL2008R2_ called _Service Packs_
 
+2) Download the required Service Pack for SQL Server 2008 R2
+
    The Service Pack must be placed in a sub-folder of the _\Service Packs_ folder, as shown in the table below.  All Service Packs are cumulative, so if you want to install Service Pack 2 you do not need to also install the previous Service Packs.
 
    | Component | Sub Folder | Download Location | NLS |
@@ -108,7 +120,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    For more details see [Install SQL Service Pack](Install-SQL-Service-Pack).
 
-2) Download the required Cumulative Update for the Service Pack
+3) Download the required Cumulative Update for the Service Pack
 
    The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\SP3_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
 
@@ -123,13 +135,13 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
    | SP1 | [KB2567616](https://support.microsoft.com/kb/2567616) |
    | RTM | [KB981356](https://support.microsoft.com/kb/981356) |
 
-   For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update).
+   For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update)
 
-3) Download the SQL Server Native Client (SNAC) update, if one has been published for the CU.
+4) Download the SQL Server Native Client (SNAC) update, if one has been published for the CU.
 
    See [Install SNAC update](Install-SNAC-update) for details.
 
-4) Special items for SQL 2008 R2 SP3
+5) Special items for SQL 2008 R2 SP3
 
    If you download SQL 2008 R2 SP3, it is recommended that you also download the fix below into the _Service Packs\SP3_ folder.  This is known within FineBuild as CU2 for SP3, and is the most recent publicly available fix for SQL Server 2008 R2, and provides support for TLS 1.2 for SQL 2008R2.
 
@@ -140,9 +152,9 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 #### Microsoft and Community Components
 FineBuild can optionally include various Microsoft and Community components in the SQL install process.
 
-1) Download the following Microsoft and Community components into the _Additional Components_ folder.  If you do not want a given component then do not download it.
+1) Download the following Microsoft and Community components into the _Additional Components_ folder
 
-   It is suggested that where any of the Community components are used, **a donation is made to the author of the component**
+   If you do not want a given component then do not download it.  It is suggested that where any of the Community components are used, **a donation is made to the author of the component**
 
    | Component | Download Location | NLS |
    --- | --- | ---
@@ -179,9 +191,15 @@ FineBuild can optionally include various Microsoft and Community components in t
    | XML Notepad 2007 | See [Install XML Notepad](Install-XML-Notepad) | N |
    | ZoomIt | See [Install ZoomIt](Install-ZoomIt) | N |
 
-3) The SQL2008 R2 Enterprise Edition install media is now ready for use.
+#### Site-Specific Routines
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+1) SQL FineBuild can automatically install site-specific components and process site-specific scripts
+
+   See [AutoConfig Processing](AutoConfig-Processing) for more details
+
+2) The SQL2008 R2 Enterprise Edition install media is now ready for use.
+
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL Media Preparation](SQL-Media-Preparation) | [Top](SQL-2008-R2-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
 --- | --- | ---
