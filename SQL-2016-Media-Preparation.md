@@ -1,4 +1,4 @@
-| Previous [SQL Media Preparation](SQL-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
+| Previous [SQL Media Preparation](SQL-Media-Preparation) | [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) Next |
 --- | ---
 
 Before FineBuild can be used, the install media must be prepared.  This section explains what needs to be done.
@@ -17,9 +17,7 @@ SQL Server 2016 can only be installed on Windows 8 or Windows 2012 and above.
 | | [Microsoft and Community Components](#microsoft-and-community-components) |
 | | [Site-Specific Routines](#site-specific-routines) |
 
-The install media for SQL Server 2016 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.
-
-When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below:
+The install media for SQL Server 2016 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.  When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names):
 
 | Folder | Description |
 --- | ---
@@ -46,7 +44,9 @@ The following items must be completed before FineBuild can be used.
 #### SQL Server Install Media
 This section prepares the SQL install media for use by FineBuild.
 
-1) Create a folder on a Network Drive.  This can be called _SQL Install_ or any other name you prefer
+1) Create a folder on a Network Drive
+
+   This can be called _SQL Install_ or any other name you prefer
 
 2) Create a folder to hold files needed for a large-scale rollout of SQL Server
 
@@ -58,7 +58,9 @@ This section prepares the SQL install media for use by FineBuild.
 
 5) Create a sub-folder of _SQL2016_ called _SQL2016_Eval_
 
-6) Copy into _SQL2016_Eval_ the contents of install media DVD for SQL Server 2016 Enterprise Evauation Edition.  If your install media is in an ISO file, this can be browsed using [Pismo File Mount](Pismo-File-Mount).
+6) Copy into _SQL2016_Eval_ the contents of install media DVD for SQL Server 2016 Enterprise Evauation Edition
+
+   If your install media is in an ISO file, this can be browsed using [Pismo File Mount](Pismo-File-Mount)
 
 #### Pre-Requisite media
 The following items are required in order to allow the SQL Server install to run
@@ -74,12 +76,17 @@ The following items are required in order to allow the SQL Server install to run
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
+   | R Services | See [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Y |
 
-3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source.  See [Setup Utilities](Setup-Utilities) for details.
+3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+
+   See [Setup Utilities](Setup-Utilities) for details
 
 4) If you want to use PolyBase then you must also [Install JRE](Install-JRE).
 
 5) If you are planning to install SQL 2016 on Windows 2012, then you must install the latest Service Pack for the operating system before you run FineBuild.
+
+6) If you are planning to install SQL 2016 on Windows 2012 R2 or Windows 8.1, then you must also [Install KB2919355](Install-KB2919355) (also known as _Update 1_) either before or as part of running SQL FineBuild.
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
@@ -87,12 +94,14 @@ The following items are optional.  **If you do not want a given component then d
 #### Upgrades to SQL Install Media
 FineBuild can optionally upgrade various components supplied in the SQL install media to more recent versions.  If you want to take advantage of this, then download the components listed below.
 
-1) There are no optional upgrades to the SQL Install Media for SQL 2016 currently available.
+1) There are no optional upgrades to the SQL Install Media for SQL 2016 currently available
 
 #### SQL Service Packs and Cumulative Updates
 FineBuild can optionally include SQL Server Service Packs and Cumulative Updates in the SQL install process.
 
 1) Create a sub-folder of _SQL2016_ called _Service Packs_
+
+2) Download the required Service Pack for SQL Server 2016
 
    The Service Pack must be placed in a sub-folder of the _\Service Packs_ folder, as shown in the table below.  All Service Packs are cumulative, so if you want to install Service Pack 2 you do not need to also install the previous Service Packs.
 
@@ -101,24 +110,24 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
    | SQL 2016 SP2 | SP2 | [KB4052908](https://www.microsoft.com/en-us/download/details.aspx?id=56836) | Y |
    | SQL 2016 SP1 | SP1 | [KB3182545](https://www.microsoft.com/en-us/download/details.aspx?id=54276) | Y |
 
-   For more details see [Install SQL Service Pack](Install-SQL-Service-Pack).
+   For more details see [Install SQL Service Pack](Install-SQL-Service-Pack)
 
 3) Download the required Cumulative Update for the Service Pack
 
-   The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\SP1_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
+   The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\SP2_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
 
-   The _SQL2016Config.xml_ configuration file holds details of Cumulative Updates up to SP2 CU1.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
+   The _SQL2016Config.xml_ configuration file holds details of Cumulative Updates up to SP2 CU14.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
 
    [KB3177312](https://support.microsoft.com/en-gb/help/3177312/sql-server-2016-build-versions) provides a list of all Cumulative Updates for SQL Server 2016.  For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update).
 
-**IMPORTANT** As a minimum you should include [KB3164398](https://support.microsoft.com/en-us/kb/3164398) with your SQL 2016 install media, as this fixes a critical problem with the original RTM install media.  If you install SQL 2016 RTM CU1 or higher you do not need to download KB3164398 as this is included in CU1.
+   **IMPORTANT** As a minimum you should include [KB3164398](https://support.microsoft.com/en-us/kb/3164398) with your SQL 2016 install media, as this fixes a critical problem with the original RTM install media.  If you install SQL 2016 RTM CU1 or higher you do not need to download KB3164398 as this is included in CU1.
 
 #### Microsoft and Community Components
 FineBuild can optionally include various Microsoft and Community components in the SQL install process.
 
-1) Download the following Microsoft and Community components into the _Additional Components_ folder.  If you do not want a given component then do not download it.
+1) Download the following Microsoft and Community components into the _Additional Components_ folder
 
-   It is suggested that where any of the Community components are used, **a donation is made to the author of the component**
+   If you do not want a given component then do not download it.  It is suggested that where any of the Community components are used, **a donation is made to the author of the component**
 
    | Component | Download Location | NLS |
    --- | --- | ---
@@ -154,9 +163,9 @@ FineBuild can optionally include various Microsoft and Community components in t
 
    See [AutoConfig Processing](AutoConfig-Processing) for more details
 
-2) The SQL 2016 Evaluation Edition install media is now ready for use.
+2) The SQL 2016 Evaluation Edition install media is now ready for use
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2015 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2015 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Media Preparation](SQL-Media-Preparation) | [Top](SQL-2016-Media-Preparation) | [FineBuild Initialisation](FineBuild-Initialisation) Next |
+| Previous [SQL Media Preparation](SQL-Media-Preparation) | [Top](SQL-2016-Media-Preparation) | [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) Next |
 --- | --- | ---
