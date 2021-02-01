@@ -27,7 +27,7 @@ Download the KB933789 fix from the location below and put it in to the _Addition
 
 | File | Location |
 --- | ---
-| KB933789 download | [https://support.microsoft.com/kb/933789](https://support.microsoft.com/kb/933789) |
+| KB933789 download | https://web.archive.org/web/20100516151227/https://support.microsoft.com/kb/933789 |
 
 ### Download for Windows XP 32-bit
 The KB933789 fix is not available for Windows XP 32-bit.  No download or install is possible.
@@ -77,7 +77,7 @@ The following steps show what you would have to do to install Windows 2003 KB933
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallKB933789/KB933789Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Windows 2003 KB925336](Install-Windows-2003-KB925336) | [Top](Install-Windows-2003-KB933789) | [Install Windows 2003 KB937444](Install-Windows-2003-KB937444) Next |
 --- | --- | ---
