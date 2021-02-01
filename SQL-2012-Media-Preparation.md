@@ -78,9 +78,13 @@ The following items are required in order to allow the SQL Server install to run
    | Windows Installer 4.5 | See [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | N |
    | Powershell V2 | See [Install Powershell V2](Install-Powershell-V2) | N |
 
-3) If you are planning to install SQL 2012 on Windows 7 or Windows 2008 R2, then you must install the latest Service Pack for the operating system.
+3) If you are planning to install SQL 2012 on Windows 7 or Windows 2008 R2:
 
-4) If you are installing on Windows 8 or Windows 2012 and above, you must also install the following components:
+   You must install the latest Service Pack for the operating system before running SQL FineBuild
+
+4) If you are installing on Windows 8 or Windows 2012 and above:
+
+   You must also install the following components either before or as part of running SQL FineBuild:
 
    | Component | Download Location | NLS |
    --- | --- | ---
