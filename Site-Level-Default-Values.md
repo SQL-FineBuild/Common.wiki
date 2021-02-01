@@ -1,7 +1,7 @@
 | Previous [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | [Site Level Default Values](Site-Level-Default-Values) Next |
 --- | ---
 
-For [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) the SQL FineBuild scripts should be stored in a site SQL Files folder.
+For [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) the SQL FineBuild scripts should be stored in a site SQL Files folder.   The use of such a folder will allow you to upgrade to a this folder means you can upgrade to a new SQL Server version or new SQL FineBuild version without having to change your install files.
 
 Depending on the number of servers to be built, it may help administration of the build process if more than one SQL Files folder is used.  The following suggestions are made regarding the number of folders:
 
