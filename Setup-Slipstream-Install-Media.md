@@ -1,4 +1,4 @@
-| Previous [Install SQL Pre Install Tasks](Documentation#InstallSQLPreInstallTasks) | [Manual Configuration](#manual-setup-slipstream-install-media) | [Setup MSDTC CID](Setup-MSDTC-CID) Next |
+| Previous [Setup Windows Pre Requisite Components](Setup-Windows-Pre-Requisite-Components) | [Manual Configuration](#manual-setup-slipstream-install-media) | [Setup MSDTC](Setup-MSDTC) Next |
 --- | --- | ---
 
 FineBuild can setup Slipstream Install Media for SQL Server 2005, SQL Server 2008 and SQL Server 2008 R2.  SQL Server 2012 and above do not need Slipstream Install Media.
@@ -137,7 +137,7 @@ The example below shows how to create Slipstream media for SP1 CU6.  The same pr
 
 2) The Slipstream Install Media is now ready for use
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install SQL Pre Install Tasks](Documentation#InstallSQLPreInstallTasks) | [Top](Setup-Slipstream-Install-Media) | [Setup MSDTC CID](Setup-MSDTC-CID) Next |
+| Previous [Setup Windows Pre Requisite Components](Setup-Windows-Pre-Requisite-Components) | [Top](Setup-Slipstream-Install-Media) | [Setup MSDTC](Setup-MSDTC) Next |
 --- | --- | ---
