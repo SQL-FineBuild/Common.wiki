@@ -17,7 +17,7 @@ Do you want to help improve SQL FineBuild, if to please [Join The FineBuild Team
 
 [![Visitor Count](https://clustrmaps.com/map_v2.png?cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)](https://clustrmaps.com/site/1abob)
 
-About a quarter of the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  Please be patient while the GitHub Wiki is uploaded, there are still about 70 pages to convert plus about 90 new pages to write before the GitHub Wiki is complete. 
+About a quarter of the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  Please be patient while the GitHub Wiki is uploaded, there are still about 50 pages to convert plus about 90 new pages to write before the GitHub Wiki is complete. 
 
 ## SQL FineBuild Overview
 | Item | Comment |
@@ -100,7 +100,7 @@ When installing on Windows 2008 or above, SQL FineBuild must be run using the Ad
 ## SQL Install
 The SQL Server install process is split internally into 3 sections.  All tasks in this process are performed by the _FineBuild2InstallSQL_ script.
 
-* [Install SQL Pre Install Tasks](#install-sql-pre-install-tasks) 
+* [Install SQL Pre Install Tasks](#install-sql-pre-install-tasks)
 * [Install SQL Server](#install-sql-server) 
 * [Install SQL Post Install Tasks](#install-sql-post-install-tasks)
 
@@ -110,20 +110,9 @@ The following items are installed because they are pre-requisites for SQL Server
 
 | Item | Comment |
 --- | ---
-| [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Setup Install Media for Machine Learning (R, Python, etc) |
-| [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) | Merge SP and CU into install media for SQL 2008 and SQL 2008 R2 |
-| [Install Windows 2003 KB925336](Install-Windows-2003-KB925336) | Windows Installer fix for Windows 2003 |
-| [Install Windows 2003 KB933789](Install-Windows-2003-KB933789) | Registry permissions fix for Windows 2003 |
-| [Install Windows 2003 KB937444](Install-Windows-2003-KB937444) | Filestream compatibility fix for Windows 2003 |
-| [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | Preparation fix for .Net 4 for Windows 2008 |
-| Install Windows 2012 R2 KB2919442 | Update 1 Pre-requisite for Windows 2012 R2 |
-| Install Windows 2012 R2 KB2919355 | Update 1 for Windows 2012 R2 |
-| [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | Windows MSDTC fix for Windows 2012 R2 |
-| [Setup MSDTC CID](Setup-MSDTC-CID) | Create new CID (GUID) for local MDTC |
-| [Setup MSDTC Network Access](Setup-MSDTC-Network-Access) | Allows MSDTC to be accessed over the network |
-| [Setup MSDTC Cluster](Setup-MSDTC-Cluster) | Create MSDTC Cluster(s) for SQL cluster installs |
-| Register MSDTC Cluster | Register MSDTC Cluster Resource Name within FineBuild |
-| Check MSDTC Cluster Service | Check MSDTC Cluster Service is operational |
+| [Setup Windows Pre-Requisite Components](Setup-Windows-Pre-Requisite-Components) | Install Pre-Requisite Windows components required for a SQL Server Install |
+| [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) | Merge SP and CU into install media for SQL 2005, SQL 2008 and SQL 2008 R2 |
+| [Setup MSDTC](Setup-MSDTC) | Setup and configure MSDTC |
 | [Install JRE](Install-JRE) | Install Java Runtime Engine |
 | [Install .Net 2.0](Install-.Net-2.0) | Install .Net 2.0 for SQL Server 2005 |
 | [Install .Net 3.5](Install-.Net-3.5) | Install .Net 3.5 SP1 for all SQL Server versions |
