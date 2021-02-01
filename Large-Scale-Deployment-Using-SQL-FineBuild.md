@@ -9,7 +9,7 @@ The servers that form a given role should all be built in the same way.  Each or
 
 In addition to the role file, a separate install file will normally be created for each SQL instance that is to be installed, which would also be stored in the [Site SQL Files Folder](Site-SQL-Files-Folder).  As shown by the [Developer Workstation Role](Developer-Workstation-Role), it is useful to be pragmatic about when separate files for each SQL instance are used, compared to running the role file directly.
 
-Details of the parameters used in the Role Files are given in [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory).
+Details of the parameters used in the Role Files are given in [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory).  Site-specific items can be configured automatically by SQL FineBuild, see [AutoConfig Processing](AutoConfig-Processing) for details.
 
 | Item | Comment |
 --- | ---
