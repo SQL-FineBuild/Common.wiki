@@ -22,7 +22,7 @@ The install media for SQL Server 2012 supplied by Microsoft is is normally downl
 | Folder | Description |
 --- | ---
 | SQL Install | Top-level folder containing all SQL Server install media |
-| [Site SQL Files Folder](Site SQL Files Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
+| [Site SQL Files Folder](Site-SQL-Files-Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
 | Additional Components | Additional Microsoft and community components used in this build |
 | SQL2012 | Folder to contain all SQL Server 2012 install media |
 | FineBuild | Install scripts.  These are described in [FineBuild Components Inventory](FineBuild-Components-Inventory) |
@@ -50,7 +50,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 2) Create a folder to hold files needed for a large-scale rollout of SQL Server
 
-   This can have any name you prefer.  See [Site SQL Files Folder](Site SQL Files Folder) for details
+   This can have any name you prefer.  See [Site SQL Files Folder](Site-SQL-Files-Folder) for details
 
 3) Create a sub-folder called _SQL2012_
 
@@ -67,8 +67,8 @@ The following items are required in order to allow the SQL Server install to run
 
 1) Create a sub-folder of _SQL Install_ called _Additional Components_
 
-   * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_.
-   * The same _Additional Components_ folder can be used for all versions of FineBuild.
+   * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_
+   * The same _Additional Components_ folder can be used for all versions of SQL FineBuild
 
 2) If you are installing on Windows Vista or Windows 2008, you must install the latest Service Pack for the operating system, and also install the following components:
 
@@ -123,11 +123,11 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
 3) Download the required Cumulative Update for the Service Pack
 
-  The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\SP1_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
+   The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\SP1_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
 
-  The _SQL2012Config.xml_ configuration file holds details of Cumulative Updates up to SP4 CU2.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
+   The _SQL2012Config.xml_ configuration file holds details of Cumulative Updates up to SP4 CU2.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
 
-  The table below gives the KB Article to find the list of Cumulative Updates for your Service Pack.
+   The table below gives the KB Article to find the list of Cumulative Updates for your Service Pack.
 
    | Service Pack  | Cumulative Update List |
    --- | ---
