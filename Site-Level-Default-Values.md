@@ -1,31 +1,30 @@
-| Previous [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | [Workhorse Server Role](Workhorse-Server-Role) Next |
+| Previous [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | [Site Level Default Values](Site-Level-Default-Values) Next |
 --- | ---
 
-This page describes the Site Level SQL FineBuild deployment file.
+For [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) the SQL FineBuild scripts should be stored in a site SQL Files folder.
 
-The assumptions relating to this role are:
+Depending on the number of servers to be built, it may help administration of the build process if more than one SQL Files folder is used.  The following suggestions are made regarding the number of folders:
 
-* A separate Defaults file will be created for each of the Production, Test, and Development environments
-* A DNS Vanity Name will be used to identify the Mail Server for the Database Mail configuration
-* A Management Server will be defined to host MDS, MDW, Distributed Replay Controller, etc.
+| Number of Servers | Folders | Notes |
+--- | --- | ---
+| Less than 20 | 1 Folder | For a small number of servers, all SQL FineBuild parameter files can exist in the same folder |
+| 20 to 100 | 1 per Environment | For this number of servers, use one folder for each of the [Development, Test and Production Environments](Development,-Test-and-Production-Environments) |
+| Over 100 | 1 per Business Unit / Environment combination | A large organisation typically consists of multiple business units, so separate SQL FineBuild Files folders for each Business Unit are appropriate | 
 
-1) Create a file in the [Site SQL Files Folder](Site-SQL-Files-Folder) similar to the example below.  Call the file _SQLProd.bat_ and use accounts and server names used by your organisation.
 
-   The site defaults file enforces the use of the DBA Sysadmin and Non-sysadmin groups for all FineBuild SQL installations.  It also identifies a specific server to be used to host the Master component of Master/Target facilities within SQL Server.  All servers that are built using these parameters will by default install SQL Server 2016.  If you want to use a different default version of SQL Server, then change the value of the _SQLVERSION_ variable.
-```
-  REM Copyright FineBuild Team © 2014 - 2016.  Distributed under Ms-Pl License
-  REM
-  IF '%SQLVERSION%' == '' SET SQLVERSION=SQL2016
-  CALL "..\%SQLVERSION%\FineBuild\SQLFineBuild.bat" %*             ^
-   /IAcceptLicenseTerms                                            ^
-   /GroupDBA:"GBGGDBAS01"        /GroupDBANonSA:"GBGGDBAN01"       ^
-   /MailServer:"Acme.Mail.Prod.fs"                                 ^
-   /ManagementServer:"PDGB01SQLS0010"                              ^
-   /MDWAccount:"ROOT\AppGB_SQLMDW_0001" /MDWPassword:"Q5vnf3h$ym*mnrHJdgLc"
-```
-2) Create similar files called _SQLTest.bat_ and _SQLDev.bat_ for use with those environments.
+The process for creating a SQL FineBuild SQL Files Folder is:
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+1) Create a folder under the same network share used for the SQL FineBuild install media.
 
-| Previous [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | [Top](Site-Level-Default-Values) | [Workhorse Server Role](Workhorse-Server-Role) Next |
+   Give it a suitable name for your organisation (eg _\AcmeSQLFiles_) as shown in [SQL Media Folder Names](SQL-Media-Folder-Names).
+
+2) Copy the file _CmdHere.bat_ from one of the FineBuild folders into your Site SQL Files Folder
+
+   All the other files shown in this folder are described in [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild).
+
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/LargeScaleDeployment/SiteSQLFiles/SiteSQLFiles.png|alt=Site SQL Files]]
+
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
+
+| Previous [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | [Top](Site-SQL-Files-Folder) | [Site Level Default Values](Site-Level-Default-Values) Next |
 --- | --- | ---
