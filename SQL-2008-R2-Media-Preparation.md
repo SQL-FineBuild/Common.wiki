@@ -17,12 +17,12 @@ SQL Server 2008R2 can be installed on Windows XP or Windows 2003 through to Wind
 | | [Microsoft and Community Components](#microsoft-and-community-components) |
 | | [Site-Specific Routines](#site-specific-routines) |
 
-Each of the editions Express, Workgroup, Web, Standard, Enterprise, Data Center, and Developer Editions has its own install media.  You should obtain the correct media for the edition you want to install.  The install media for SQL Server 2008 R2 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.  When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names):
+Each of the editions Express, Workgroup, Web, Standard, Enterprise, Data Center, and Developer Editions has its own install media.  You should obtain the correct media for the edition you want to install.  The install media for SQL Server 2008 R2 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO file.  When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names)
 
 | Folder | Description |
 --- | ---
 | SQL Install | Top-level folder containing all SQL Server install media |
-| [Site SQL Files Folder](Site SQL Files Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
+| [Site SQL Files Folder](Site-SQL-Files-Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
 | Additional Components | Additional Microsoft and community components used in this build |
 | SQL2008R2 | Folder to contain all SQL Server 2008R2 install media |
 | FineBuild | Install scripts.  These are described in [FineBuild Components Inventory](FineBuild-Components-Inventory) |
@@ -50,7 +50,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 2) Create a folder to hold files needed for a large-scale rollout of SQL Server
 
-   This can have any name you prefer.  See [Site SQL Files Folder](Site SQL Files Folder) for details
+   This can have any name you prefer.  See [Site SQL Files Folder](Site-SQL-Files-Folder) for details
 
 3) Create a sub-folder called _SQL2008R2_
 
@@ -67,17 +67,21 @@ The following items are required in order to allow the SQL Server install to run
 
 1) Create a sub-folder of _SQL Install_ called _Additional Components_
 
-   * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_.
-   * The same _Additional Components_ folder can be used for all versions of FineBuild.
+   * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_
+   * The same _Additional Components_ folder can be used for all versions of SQL FineBuild
 
-2) If you are installing on Windows XP or Windows 2003, you must install the latest Service Pack for the operating system, andalso install the following components:
+2) If you are installing on Windows XP or Windows 2003:
+
+   You must install the latest Service Pack for the operating system, and also install the following components:
 
    | Component | Download Location | NLS |
    --- | --- | ---
    | Windows 2003 Permissions fix | See [Install Windows 2003 KB933789](Install-Windows-2003-KB933789) | N |
    | Windows 2003 Filestream Fix | See [Install Windows 2003 KB937444](Install-Windows-2003-KB937444) | N |
 
-3) If you are installing on Windows 8 or Windows 2012 or above, you must install the latest Service Pack for the operating system, andalso install the following components:
+3) If you are installing on Windows 8 or Windows 2012 or above:
+
+   You must install following components either before or as part of running SQL FineBuild:
 
    | Component | Download Location | NLS |
    --- | --- | ---
@@ -101,7 +105,7 @@ FineBuild can optionally upgrade various components supplied in the SQL install 
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
    | Powershell V2 | See [Install PowerShell V2](Install-PowerShell-V2) | N |
 
-2) If you [Install .Net 4.0](Install-.Net-4.0) on Windows 2003, you must also [Install KB925336](Install-KB925336).
+2) If you [Install .Net 4.0](Install-.Net-4.0) on Windows 2003, you must also [Install KB925336](Install-KB925336)
 
 #### SQL Service Packs and Cumulative Updates
 FineBuild can optionally include SQL Server Service Packs and Cumulative Updates in the SQL install process.
@@ -128,8 +132,8 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    The table below gives the KB Article to find the list of Cumulative Updates for your Service Pack.
 
-   | Component | Sub Folder | Download Location | NLS |
-   --- | --- | --- | ---
+   | Component | Sub Folder | 
+   --- | --- 
    | SP3 | No list is available |
    | SP2 | [KB2730301](https://support.microsoft.com/kb/2730301) |
    | SP1 | [KB2567616](https://support.microsoft.com/kb/2567616) |
@@ -137,7 +141,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update)
 
-4) Download the SQL Server Native Client (SNAC) update, if one has been published for the CU.
+4) Download the SQL Server Native Client (SNAC) update, if one has been published for the CU
 
    See [Install SNAC update](Install-SNAC-update) for details.
 
@@ -147,7 +151,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    | Component | Sub Folder | Download Location | NLS |
    --- | --- | --- | ---
-   | SP3 Security Fix KB 3135244 | [https://support.microsoft.com/en-us/hotfix/kbhotfix?kbnum=3144114&kbln=en-us](https://support.microsoft.com/en-us/hotfix/kbhotfix?kbnum=3144114&kbln=en-us) | Y |
+   | SP3 Security Fix KB 3135244 | https://support.microsoft.com/en-us/hotfix/kbhotfix?kbnum=3144114&kbln=en-us | Y |
 
 #### Microsoft and Community Components
 FineBuild can optionally include various Microsoft and Community components in the SQL install process.
