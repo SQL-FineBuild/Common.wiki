@@ -1,11 +1,9 @@
 | Previous [SQL Server Administration](SQL-Server-Administration) | [SQL Client Tools](SQL-Client-Tools) Next |
 --- | ---
 
-A fundamental best-practice principle for SQL Server is to use separate servers for Development, Test and Production use.  This is to cover both separation of responsibilities governance issues and server stability and performance issues.
+A fundamental best-practice principle for SQL Server is to use separate servers for Development, Test and Production use.  This is to cover both separation of responsibilities governance issues and server stability and performance issues.  
 
-If the same server is used for both non-Production and Production use, the organisation risks damage to its reputation if a Production issue is caused by a Development process running on the same server.  Case law has also shown that any regulatory failings are punished more severely if standard best practice processes have not been followed.
-
-The functions of each environment are listed below:
+A description of each environment is listed below:
 
 | Environment | Description of Use |
 --- | ---
@@ -13,9 +11,17 @@ The functions of each environment are listed below:
 | Test | End to End regression and integration testing, prior to deployment in Production |
 | Development | Development of new and updated databases and applications |
 
+## Technical Notes
+
 It is customary to deploy Development and Test servers as Guest machines in a virtual environment.  Licences for non-Production use are available for nominal cost or no cost from  both Microsoft and all other responsible vendors.  There should therefore be no Business or Technical reasons to run both non-Production and Production on the same server.  
 
 Some small organisations can safely combine Development and Test on the same SQL instance by timesharing these functions.  However, many organisations will have multiple non-Production environments to meet the requirements of specific aspects of the Development and Test process.
+
+If the total SQL Server estate is more than 20 servers, it is suggested to use a separate [Site SQL Files Folder](Site-SQL-Files-Folder) for each environment.
+
+## Usage Notes
+
+If the same server is used for both non-Production and Production use, the organisation risks damage to its reputation if a Production issue is caused by a Development process running on the same server.  Case law has also shown that any regulatory failings are punished more severely if standard best practice processes have not been followed.
 
 A non-Production environment should not contain the same data as the Production environment.  There are a number of reasons for this:
 
@@ -31,8 +37,7 @@ In addition to pre-production automated testing, some organisations will also sc
 * Provide a known sequence of events to assist troubleshooting if an alert is raised
 * Confirm through not hitting problems that the application meets Production quality requirements
 
-
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL Server Administration](SQL-Server-Administration) | [Top](Development,-Test-and-Production-Environments) | [SQL Client Tools](SQL-Client-Tools) Next |
 --- | --- | ---
