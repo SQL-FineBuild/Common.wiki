@@ -3,7 +3,7 @@
 
 One of the strengths of SQL FineBuild is the ability to deploy standardised builds of SQL Server to a large number of machines.  This section describes how these deployments can be done.
 
-When SQL Server is deployed on to a number of servers, the best practice is to identify a set of server roles and store these details in a [Site SQL Files Folder](Site-SQL-Files-Folder).  
+When SQL Server is deployed on to a number of servers, the best practice is to identify a set of server roles and store these details in a [Site SQL Files Folder](Site-SQL-Files-Folder).  The organisation should also use separate [Development, Test and Production Environments](Development,-Test-and-Production-Environments).
 
 The servers that form a given role should all be built in the same way.  Each organisation will have its own unique server roles, and the examples below show some roles that can be adapted as required.  Each role file would contain the FineBuild parameters that define the role, so that all servers in a given role can be built with the same configuration.
 
