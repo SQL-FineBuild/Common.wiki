@@ -1,4 +1,4 @@
-| Previous Check MSDTC Kerberos | [Manual Configuration](#manual-msdtc-cid-cconfiguration) | [Setup MSDTC Network Access](Setup-MSDTC-Network-Access) Next |
+| Previous Check MSDTC Kerberos | [Manual Configuration](#manual-msdtc-cid-configuration) | [Setup MSDTC Network Access](Setup-MSDTC-Network-Access) Next |
 --- | --- | ---
 
 FineBuild can configure MSDTC a new CID GUID for MSDTC. 
