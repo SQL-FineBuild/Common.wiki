@@ -22,7 +22,7 @@ The install media for SQL Server 2017 supplied by Microsoft is normally download
 | Folder | Description |
 --- | ---
 | SQL Install | Top-level folder containing all SQL Server install media |
-| [Site SQL Files Folder](Site SQL Files Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
+| [Site SQL Files Folder](Site-SQL-Files-Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
 | Additional Components | Additional Microsoft and community components used in this build |
 | SQL2017 | Folder to contain all SQL Server 2017 install media |
 | FineBuild | Install scripts.  These are described in [FineBuild Components Inventory](FineBuild-Components-Inventory) |
@@ -50,7 +50,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 2) Create a folder to hold files needed for a large-scale rollout of SQL Server
 
-   This can have any name you prefer.  See [Site SQL Files Folder](Site SQL Files Folder) for details
+   This can have any name you prefer.  See [Site SQL Files Folder](Site-SQL-Files-Folder) for details
 
 3) Create a sub-folder called _SQL2017_
 
@@ -67,8 +67,8 @@ The following items are required in order to allow the SQL Server install to run
 
 1) Create a sub-folder of _SQL Install_ called _Additional Components_
 
-   * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_.
-   * The same _Additional Components_ folder can be used for all versions of FineBuild.
+   * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_
+   * The same _Additional Components_ folder can be used for all versions of SQL FineBuild
 
 2) Download the following mandatory routines into the _Additional Components_ folder
 
@@ -82,11 +82,15 @@ The following items are required in order to allow the SQL Server install to run
 
    See [Setup Utilities](Setup-Utilities) for details
 
-4) If you want to use PolyBase then you must also [Install JRE](Install-JRE).
+4) If you want to use PolyBase then you must also [Install JRE](Install-JRE)
 
-5) If you are planning to install SQL 2017 on Windows 2012, then you must install the latest Service Pack for the operating system before you run SQL FineBuild
+5) If you are planning to install SQL 2017 on Windows 2012:
 
-6) If you are planning to install SQL 2017 on Windows 2012 R2, then you must [Install KB2919355] before you run SQL FineBuild
+   You must install the latest Service Pack for the operating system before you run SQL FineBuild
+
+6) If you are planning to install SQL 2017 on Windows 2012 R2: 
+
+   You must also [Install KB2919355](Install-KB2919355) (also known as _Update 1_) either before or as part of running SQL FineBuild
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
@@ -129,7 +133,6 @@ FineBuild can optionally include various Microsoft and Community components in t
    | Plan Explorer | See [Install Plan Explorer](Install-Plan-Explorer) | N |
    | Plan Explorer SSMS Addin | See [Install Plan Explorer SSMS Addin](Install-Plan-Explorer-SSMS-Addin) | N |
    | Report Viewer Component | See [Install Report Viewer](Install-Report-Viewer) | N |
-   | RML Utilities  | See [Install RML Utilities](Install-RML-Utilities) | N |
    | RS Linked Report Generator  | See [Install Linked Report Generator](Install-Linked-Report-Generator) | N |
    | RS Scripter  | See [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | N |
    | SQL Internals Viewer | See [Install SQL Internals Viewer](Install-SQL-Internals-Viewer) | N |
