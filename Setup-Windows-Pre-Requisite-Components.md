@@ -16,7 +16,7 @@ The following components can be installed:
 | | **Windows Vista and Windows 2008 Components** |
 | [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | Preparation fix for .Net 4 for Windows 2008 |
 | | **Windows 7 and Windows 2008 R2 Components** |
-| [Install Windows 2008 R2 KB4019990](Install-Windows-2008R2-KB4019990) | Update for D3DCompiler for Windows 2008 R2 |
+| Install Windows 2008 R2 KB4019990 | Update for D3DCompiler for Windows 2008 R2 |
 | | **Windows 8.1 and Windows 2012 R2 Components** |
 | Install Windows 2012 R2 KB2919442 | Update 1 Pre-requisite for Windows 2012 R2 |
 | Install Windows 2012 R2 KB2919355 | Update 1 for Windows 2012 R2 |
