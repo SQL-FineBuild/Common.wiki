@@ -1,4 +1,4 @@
-| Previous [Install SQL Pre Install Tasks](#install-sql-pre-install-tasks) |  Setup DCOM Security Next |
+| Previous [Install SQL Pre Install Tasks](Home#install-sql-pre-install-tasks) |  Setup DCOM Security Next |
 --- | ---
 
 FineBuild can install the pre-requisite Windows components that are required for a SQL Server install
@@ -24,5 +24,5 @@ The following components can be installed:
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install SQL Pre Install Tasks](#install-sql-pre-install-tasks) | [Top](Setup-Windows-Pre-Requisite-Components) | Setup DCOM Security Next |
+| Previous [Install SQL Pre Install Tasks](Home#install-sql-pre-install-tasks) | [Top](Setup-Windows-Pre-Requisite-Components) | Setup DCOM Security Next |
 --- | --- | ---
