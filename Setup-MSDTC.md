@@ -9,7 +9,8 @@ Useful information about MSDTC can be found at the following links:
 --- | ---
 | Introduction to MSDTC | https://en.wikipedia.org/wiki/Microsoft_Distributed_Transaction_Coordinator |
 | MSDTC Recommendations on SQL Failover Cluster | https://docs.microsoft.com/en-gb/archive/blogs/alwaysonpro/msdtc-recommendations-on-sql-failover-cluster |
-| Troubleshooting MSDTC | https://www.mssqltips.com/sqlservertip/4367/troubleshooting-distributed-transaction-performance-problems-in-sql-server/ |
+| Troubleshooting MSDTC | https://docs.microsoft.com/en-gb/archive/blogs/distributedservices/troubleshooting-msdtc-communication-checklist |
+|  | https://www.mssqltips.com/sqlservertip/4367/troubleshooting-distributed-transaction-performance-problems-in-sql-server/ |
 
 MSDTC is included as a standard part of Windows, but it needs to be configured in order for it to work as needed for SQL Server.  All of the following processes must be completed to configure MSDTC:
 
