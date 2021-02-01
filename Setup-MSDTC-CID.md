@@ -40,7 +40,7 @@ The MSDTC CID configuration is based on process documented at https://docs.micro
 
    Browse HKCR\CID.  Open each registry key in turn until you find one with a _Description_ value of MSDTC
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/SetupMSDTC\SetupMSDTCCID\CIDList.png|alt=CID List]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/SetupMSDTC/SetupMSDTCCID/CIDList.png|alt=CID List]]
 
 3) Obtain a new GUID value  
 
@@ -52,11 +52,11 @@ The MSDTC CID configuration is based on process documented at https://docs.micro
 
    Right-click on the key and select _Rename_
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/SetupMSDTC\SetupMSDTCCID\KeyRename.png|alt=Rename Key]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/SetupMSDTC/SetupMSDTCCID/KeyRename.png|alt=Rename Key]]
  
 5) Type the new Guid value
 
-   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/SetupMSDTC\SetupMSDTCCID\KeyType.png|alt=Key Type]]
+   [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/SetupMSDTC/SetupMSDTCCID/KeyType.png|alt=Key Type]]
 
    FineBuild has to copy the registry key to a new value and delete the old key
 
