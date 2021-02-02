@@ -10,7 +10,7 @@ For some editions of SQL Server or versions of Windows the install media for Win
 | Operating system | SQL Server Version | Express Edition | Other Editions |
 --- | --- | :---: | :---:
 | [Windows 2008 R2 or above](#download-for-windows-2008-r2-or-above) | Any | Included | Included |
-| [Windows 2008 or below](#download-for-windows-2008-or-below) | SQL 2008 R2 or above | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
+| [Windows 2008 or below](#download-for-windows-2008-or-below) | SQL 2008 R2 or above | **[Download](#download-for-windows-2008-r2-or-above)** | **[Download](#download-for-windows-2008-r2-or-above)** |
 | | SQL 2008 | **[Download](#download-for-windows-2008-or-below)** | Included |
 | | SQL 2005 | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
 
