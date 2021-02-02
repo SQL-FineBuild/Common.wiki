@@ -37,7 +37,7 @@ Replace the string _/MDWAccount:_ with the account name you are using for the Pr
 
    **This version of FineBuild assigns the proxy account to the Sysadmin role.**  At the time of writing, Microsoft has not documented the authorities needed to use a low-priviledge account for the MDW Job Proxy, so the Sysadmin authority must be used.  Progress is being made by the SQL Server Community to work out what low-priviledge authorities are needed, and it is hoped that a future version of FineBuild can use these
    ```
-   CREATE LOGIN [/MDWAccount:](/MDWAccount:) FROM WINDOWS WITH DEFAULT_DATABASE = [master](master), DEFAULT_LANGUAGE = [us_english](us_english)
+   CREATE LOGIN [/MDWAccount:] FROM WINDOWS WITH DEFAULT_DATABASE = [master], DEFAULT_LANGUAGE = [us_english]
    EXEC SP_ADDROLEMEMBER @ROLENAME='dc_proxy', @MEMBERNAME='/MDWAccount:'
    EXEC sp_addsrvrolemember '/MDWAccount:', 'sysadmin'
    ```
@@ -47,7 +47,7 @@ Replace the string _/MDWAccount:_ with the account name you are using for the Pr
 
    A Credential must be created for the MDW Job Proxy Account.  Run the following commands, replacing _/MDWAccount:_ and _/MDWPassword:_ with the values supplied for these parameters
    ```
-   CREATE CREDENTIAL [/MDWAccount:t](/MDWAccount:) WITH IDENTITY = N'/MDWAccount:', SECRET = N'/MDWPassword:'
+   CREATE CREDENTIAL [/MDWAccount:] WITH IDENTITY = N'/MDWAccount:', SECRET = N'/MDWPassword:'
    EXEC sp_add_proxy @proxy_name=N'/MDWAccount:', @credential_name=N'/MDWAccount:', @enabled=1, @description=N'MDW Proxy'
    EXEC sp_grant_proxy_to_subsystem @proxy_name=N'/MDWAccount:', @subsystem_id=3
    ```
