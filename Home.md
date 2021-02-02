@@ -17,7 +17,7 @@ Do you want to help improve SQL FineBuild, if to please [Join The FineBuild Team
 
 [![Visitor Count](https://clustrmaps.com/map_v2.png?cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)](https://clustrmaps.com/site/1abob)
 
-About a quarter of the documentation for SQL FineBuild still exists only on the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but it will be migrated to here as time allows.  Please be patient while the GitHub Wiki is uploaded, there are still about 50 pages to convert plus about 90 new pages to write before the GitHub Wiki is complete. 
+Over 80% of the documentation for SQL FineBuild has now been converted from the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but about 50 pages still need to be converted plus about another 90 new pages need to be written.  Please be patient while the GitHub Wiki is completed.
 
 ## SQL FineBuild Overview
 | Item | Comment |
@@ -98,7 +98,7 @@ When installing on Windows 2008 or above, SQL FineBuild must be run using the Ad
 
 [Top](Home)
 ## SQL Install
-The SQL Server install process is split internally into 3 sections.  All tasks in this process are performed by the _FineBuild2InstallSQL_ script.
+The SQL Server install process is split internally into 3 sections.  All tasks in this process are performed by the _FineBuild2InstallSQL_ script.  If any component needs a reboot, this will be performed automatically by SQL FineBuild.
 
 * [Install SQL Pre Install Tasks](#install-sql-pre-install-tasks)
 * [Install SQL Server](#install-sql-server) 
@@ -144,8 +144,9 @@ The following items are performed after the SQL Server install
 --- | ---
 | [Check SQL Install Data](Check-SQL-Install-Data) | Check data for the SQL Server services that have been installed |
 | [Setup Machine Learning](Setup-Machine-Learning) | Setup Machine Learning Configuration (R, Python, etc) |
-| [Setup SSIS Cluster](Setup-SSIS-Cluster) | Create SSIS cluster |
 | [Setup Cluster Bindings](Setup-Cluster-Bindings) | Cluster post-install configuration |
+| Setup PolyBase Cluster | Create PolyBase cluster |
+| [Setup SSIS Cluster](Setup-SSIS-Cluster) | Create SSIS cluster |
 
 ## SQL Fixes Install
 The following items are included in the SQL Fixes install.  All tasks in this process are performed by the _FineBuild3InstallFixes_ script.
@@ -193,6 +194,7 @@ Authors of some of the Community components have donation links.  **If you use a
 | [Install Taskpad View Report](Install-Taskpad-View-Report) | A report similar to the Taskpad View in SQL Server 2000 |
 | [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | Enables scripting of all Microsoft SQL Server Reporting Services catalogue items |
 | [Install Linked Report Generator](Install-Linked-Report-Generator) | Enables automatic generation of linked reports to any number of Reporting Services folders based on a single base report |
+| Install PowerBI Desktop | Install PowerBI Desktop for report development |
 | | **SQL Database Components** | 
 | [Install SQL Best Practice Analyzer](Install-SQL-Best-Practice-Analyzer) | Allows various aspects of the SQL Server configuration and database configuration to be checked against Microsoft best practice |
 | [Install Java DBC Driver](Install-Java-DBC-Driver) | Allows Java applications to access SQL Server |
