@@ -11,7 +11,7 @@ If a centalised MDW is used, the _Create MDW Database_ process should only be pe
 
 The configuration of the MDW database within FineBuild is broken down into a number of stages, in order to simplify restart processing if any of them fail.  
 
-FineBuild uses the following parameters to help setup the MDW Job Proxy:
+FineBuild uses the following parameters to help create the MDW Database:
 
 | Parameter | Default Value | Description |
 --- | --- | --- 
