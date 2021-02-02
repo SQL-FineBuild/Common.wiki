@@ -9,11 +9,18 @@ If a centalised MDW is used, the _Create MDW Database_ process should only be pe
 
 ## FineBuild Create MDW Database
 
-The configuration of the MDW database within FineBuild is broken down into a number of stages, in order to simplify restart processing if any of them fail.
+The configuration of the MDW database within FineBuild is broken down into a number of stages, in order to simplify restart processing if any of them fail.  
 
-This section describes how to create the MDW database.
+FineBuild uses the following parameters to help setup the MDW Job Proxy:
 
-The MDW database is created with an initial size of 100MB.  This may need to be adjusted depending on the volume of data collected and the duration for which it is kept.
+| Parameter | Default Value | Description |
+--- | --- | --- 
+| /GroupDBA: | (none) | DBA Group with sysadmin authority |
+| /GroupDBANonSA: | (none) | DBA Group _without_ sysadmin authority |
+| /ManagementDW: | ManagementDW | Name of Management Data Warehouse Database |
+| /SQLSvcAccount: | (none) | SQL Server Service Account |
+
+The MDW database is created with an initial size of 100MB.  This may need to be adjusted depending on the volume of data collected and the duration for which it is kept.  All of the following processes are executed.
 
 1) Create the MDW database
 
@@ -23,7 +30,7 @@ The MDW database is created with an initial size of 100MB.  This may need to be 
    ```
 2) Setup the MDW Schema
 
-   The setup of the MDW schema is performed by Process Id 5EDB*, which runs a standard script provided with SQL Server.  Prior to running the script, a database option _Snapshot Isolation_ must be set.
+   The setup of the MDW schema is performed by Process Id **5EDB**, which runs a standard script provided with SQL Server.  Prior to running the script, a database option _Snapshot Isolation_ should be set.
 
    Using SQL Server Management Studio, run the following statement in a query window:
    ```
@@ -39,27 +46,27 @@ The MDW database is created with an initial size of 100MB.  This may need to be 
 
    The following authorities need to be set up in the MDW database for the DBA sysadmin group:
    ```
-   CREATE USER [ROOT\GBGGDBAS01](ROOT_GBGGDBAS01)(ROOT_GBGGDBAS01) FOR LOGIN [ROOT\GBGGDBAS01](ROOT_GBGGDBAS01)(ROOT_GBGGDBAS01)
-   EXEC SP_ADDROLEMENBER @ROLE='mdw_admin', @MEMBERNAME='ROOT\GBGGDBAS01'
-   EXEC SP_ADDROLEMENBER @ROLE='mdw_Writer', @MEMBERNAME='ROOT\GBGGDBAS01'
-   EXEC SP_ADDROLEMENBER @ROLE='mdw_reader', @MEMBERNAME='ROOT\GBGGDBAS01'
+   CREATE USER [/GroupDBA:] FOR LOGIN [/GroupDBA:]
+   EXEC SP_ADDROLEMENBER @ROLE='mdw_admin', @MEMBERNAME='/GroupDBA:'
+   EXEC SP_ADDROLEMENBER @ROLE='mdw_Writer', @MEMBERNAME='/GroupDBA:'
+   EXEC SP_ADDROLEMENBER @ROLE='mdw_reader', @MEMBERNAME='/GroupDBA:'
    ```
    The following authorities need to be set up in the MDW database for the DBA Non-Admin group:
    ```
-   CREATE USER [ROOT\GBGGDBAN01](ROOT_GBGGDBAN01)(ROOT_GBGGDBAN01) FOR LOGIN [ROOT\GBGGDBAN01](ROOT_GBGGDBAN01)(ROOT_GBGGDBAN01)
-   EXEC SP_ADDROLEMENBER @ROLE='mdw_reader', @MEMBERNAME='ROOT\GBGGDBAN01'
+   CREATE USER [/GroupDBANonSA:] FOR LOGIN [/GroupDBANonSA:]
+   EXEC SP_ADDROLEMENBER @ROLE='mdw_reader', @MEMBERNAME='/GroupDBANonSA:'
    ```
    The following authorities need to be set up for the account that runs the MDW Data Collector jobs.  In the current version of FineBuild this is always the SQL Server service account:
    ```
-   CREATE USER[ROOT\Servgb_SQLDB_0001](ROOT_Servgb_SQLDB_0001)(ROOT_Servgb_SQLDB_0001) FOR LOGIN [ROOT\Servgb_SQLDB_0001](ROOT_Servgb_SQLDB_0001)(ROOT_Servgb_SQLDB_0001)
-   EXEC SP_ADDROLEMENBER @ROLE='mdw_writer', @MEMBERNAME='ROOT\Servgb_SQLDB_0001'
-   EXEC SP_ADDROLEMENBER @ROLE='mdw_reader', @MEMBERNAME='ROOT\Servgb_SQLDB_0001'
-   GRANT ADMINISTER BULK OPERATIONS TO 'ROOT\Servgb_SQLDB_0001'
+   CREATE USER[/SQLSvcAccount:] FOR LOGIN [/SQLSvcAccount:]
+   EXEC SP_ADDROLEMENBER @ROLE='mdw_writer', @MEMBERNAME='/SQLSvcAccount:'
+   EXEC SP_ADDROLEMENBER @ROLE='mdw_reader', @MEMBERNAME='/SQLSvcAccount:'
+   GRANT ADMINISTER BULK OPERATIONS TO '/SQLSvcAccount:'
    ```
    The following authorities need to be set up to allow low-priviledge accounts to view the MDW reports:
    ```
-   GRANT VIEW DEFINITION TO [mdw_admin](mdw_admin)
-   GRANT VIEW DEFINITION TO [mdw_reader](mdw_reader)
+   GRANT VIEW DEFINITION TO [mdw_admin]
+   GRANT VIEW DEFINITION TO [mdw_reader]
    ```
 
 4) Setup MSDB Authorities
@@ -68,25 +75,25 @@ The MDW database is created with an initial size of 100MB.  This may need to be 
 
    The MSDB authorities setup is performed by Process Id **5EDD**.  The following role needs to be set up in the MSDB database to provide a framework for granting permission to view the MDW reports:
    ```
-   CREATE ROLE [dc_report_reader](dc_report_reader) AUTHORIZATION [dbo](dbo)
-   GRANT SELECT ON [dbo](dbo).[syscollector_collection_sets](syscollector_collection_sets) TO [dc_report_reader](dc_report_reader)
-   GRANT SELECT ON [dbo](dbo).[syscollector_execution_log](syscollector_execution_log) TO [dc_report_reader](dc_report_reader)
-   GRANT SELECT ON [dbo](dbo).[syscollector_config_store](syscollector_config_store) TO [dc_report_reader](dc_report_reader)
+   CREATE ROLE [dc_report_reader] AUTHORIZATION [dbo]
+   GRANT SELECT ON [dbo].[syscollector_collection_sets] TO [dc_report_reader]
+   GRANT SELECT ON [dbo].[syscollector_execution_log] TO [dc_report_reader]
+   GRANT SELECT ON [dbo].[syscollector_config_store] TO [dc_report_reader]
    ```
    The following authorities need to be set up in the MSDB database for the DBA Sysadmin group:
    ```
-   CREATE USER [ROOT\GBGGDBAS01](ROOT_GBGGDBAS01)(ROOT_GBGGDBAS01) FOR LOGIN [ROOT\GBGGDBAS01](ROOT_GBGGDBAS01)(ROOT_GBGGDBAS01)
-   EXEC SP_ADDROLEMEMBER @ROLENAME='dc_report_reader', @MEMBERNAME=' ROOT\GBGGDBAS01'
+   CREATE USER [/GroupDBA:] FOR LOGIN [/GroupDBA:]
+   EXEC SP_ADDROLEMEMBER @ROLENAME='dc_report_reader', @MEMBERNAME='/GroupDBA:'
    ```
    The following authorities need to be set up in the MSDB database for the DBA Non-Sysadmin group:
    ```
-   CREATE USER [ROOT\GBGGDBAS01](ROOT_GBGGDBAS01) FOR LOGIN [ROOT\GBGGDBAN01](ROOT_GBGGDBAN01)
-   EXEC SP_ADDROLEMEMBER @ROLENAME='dc_report_reader', @MEMBERNAME=' ROOT\GBGGDBAN01'
+   CREATE USER [/GroupDBANonSA:] FOR LOGIN [/GroupDBANonSA:]
+   EXEC SP_ADDROLEMEMBER @ROLENAME='dc_report_reader', @MEMBERNAME='/GroupDBANonSA:'
    ```
    The following authorities need to be set up in the MSDB database for the MDW Job Proxy role:
    ```
-   GRANT EXECUTE ON [dbo](dbo).[sp_syscollector_sql_text_lookup](sp_syscollector_sql_text_lookup) TO [dc_proxy](dc_proxy)
-   GRANT EXECUTE ON [dbo](dbo).[sp_syscollector_text_query_plan_lookpup](sp_syscollector_text_query_plan_lookpup) TO [dc_proxy](dc_proxy)
+   GRANT EXECUTE ON [dbo].[sp_syscollector_sql_text_lookup] TO [dc_proxy]
+   GRANT EXECUTE ON [dbo].[sp_syscollector_text_query_plan_lookpup] TO [dc_proxy]
    ```
 
 [Top](Create-MDW-Database)
