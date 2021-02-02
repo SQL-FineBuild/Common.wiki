@@ -10,9 +10,9 @@ For some editions of SQL Server or versions of Windows the install media for Win
 | Operating system | SQL Server Version | Express Edition | Other Editions |
 --- | --- | :---: | :---:
 | [Windows 2008 R2 or above](#download-for-windows-2008-r2-or-above) | Any | Included | Included |
-| [Windows 2008 or below](#download-for-windows-2008-or-below) | SQL 2008 R2 or above | **Download** | **Download** |
-| | SQL 2008 | **Download** | Included |
-| | SQL 2005 | **Download** | **Download** |
+| [Windows 2008 or below](#download-for-windows-2008-or-below) | SQL 2008 R2 or above | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
+| | SQL 2008 | **[Download](#download-for-windows-2008-or-below)** | Included |
+| | SQL 2005 | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
 
 ### Download for Windows 2008 R2 or above
 This covers Windows 2008 R2, Windows 2012 and Windows 2012 R2, Windows 7, Windows 8 and Windows 8.1.
@@ -35,6 +35,7 @@ The _Additional Components\Redist\Windows Installer_ folder must contain both th
 3) If you are installing SQL Server Express Edition, then you must also [Install .Net 3.5](Install-.Net-3.5).
 
 ## FineBuild Windows Installer 4.5 Install
+
 Automated silent installation of Windows Installer 4.5 is performed by Process Id **2AH**.  It will always be performed if the version of Windows Installer already installed is lower than 4.5.
 
 If Windows Installer 4.5 is installed, then a reboot will be done to allow this component to be used.
@@ -47,7 +48,9 @@ If Windows Installer 4.5 is installed, then a reboot will be done to allow this 
 
 The following steps show what you would have to do to install Windows Installer 4.5 manually.  FineBuild does all of this work for you automatically.
 
-1) Navigate to the install media and double-click on the following file:
+1) Navigate to the install media
+
+   Double-click on the following file:
 
    | SQL Version | File Location |
    --- | ---
@@ -58,7 +61,9 @@ The following steps show what you would have to do to install Windows Installer 
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallInstaller4.5/Explorer.png|alt=Explorer]]
 
-2) If Windows Installer 4.5 needs to be installed, then the following window is displayed.  Click _OK_ to continue.
+2) If Windows Installer 4.5 needs to be installed, then the following window is displayed
+
+   Click _OK_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallInstaller4.5/Notice.png|alt=Notice]]
 
@@ -66,11 +71,13 @@ The following steps show what you would have to do to install Windows Installer 
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallInstaller4.5/Progress.png|alt=Progress]]
 
-4) The following is displayed when the hotfix install is complete.  **Do not reboot** the server at this stage, but click _Close_ to exit.
+4) The following is displayed when the hotfix install is complete
+
+   **Do not reboot** the server at this stage, but click _Close_ to exit
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallInstaller4.5/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install IIS](Install-IIS) | [Top](Install-Windows-Installer-4.5) | [Install Powershell V1](Install-Powershell-V1) Next |
 --- | --- | ---
