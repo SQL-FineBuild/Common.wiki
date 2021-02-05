@@ -39,11 +39,12 @@ FineBuild needs to know the name of the Service Pack file.  File names for the S
 
 | SQL Server Version | SP Level | Folder | Download |
 --- | --- | --- | ---
-| SQL2019 | CTP3 | | |
-| SQL2017 | RTM | | |
+| SQL2019 | RTM | Service Packs\RTM | There are no Service packsa issued for SQL Server 2019 |
+| SQL2017 | RTM | Service Packs\RTM | There are no Service packsa issued for SQL Server 2017 |
 | SQL2016 | SP2 | Service Packs\SP2 | [KB4052908](https://www.microsoft.com/en-us/download/details.aspx?id=56836) |
 | SQL2016 | SP1 | Service Packs\SP1 | [KB3182545](https://www.microsoft.com/en-us/download/details.aspx?id=54276) |
 | SQL2016 | RTM | | |
+| SQL2014 | SP3 | Service Packs\SP3 | [KB4022619](https://www.microsoft.com/en-us/download/details.aspx?id=57474) |
 | SQL2014 | SP2 | Service Packs\SP2 | [KB3171021](https://www.microsoft.com/en-us/download/details.aspx?id=53168) |
 | SQL2014 | SP1 | Service Packs\SP1 | [KB3058865](https://www.microsoft.com/en-us/download/details.aspx?id=46694) |
 | SQL2014 | RTM | | |
@@ -71,8 +72,8 @@ You can use a more recent Service Pack than is known to SQL FineBuild.  You must
 | | Parameter | File Name |
 --- | --- | ---
 | Model | _SPLevel_Architecture_ | |
-| 32-bit example | SP5X86 | SQLServer2005SP5-KB4273012-x86-ENU.exe |
-| 64-bit example | SP5X64 | SQLServer2005SP5-KB4273012-x64-ENU.exe |
+| 32-bit example | /SP5X86: | SQLServer2005SP5-KB4273012-x86-ENU.exe |
+| 64-bit example | /SP5X64: | SQLServer2005SP5-KB4273012-x64-ENU.exe |
 
 The FineBuild SQL Service Pack install includes the following items:
 
@@ -84,6 +85,7 @@ The FineBuild SQL Service Pack install includes the following items:
 [Top](Install-SQL-Service-Pack)
 
 ----
+
 ## Manual SQL Service Pack Install
 The following steps show what you would have to do to install the SQL Service Pack manually.  FineBuild does all of this work for you automatically.
 
@@ -93,9 +95,9 @@ Each SP is intended to be cumulative, which means (for example) there should be 
 
 ### Stop SQL-Related Services
 
-1) Stop all services required by the SQL Server Service Pack install.
+1) Stop all services required by the SQL Server Service Pack install
 
-   Right-click on _My Computer_ and select _Manage_.  Navigate to _Services_ and stop all services with _Start/Stop/Pause_ authority given in Setup Service Permissions in the _FineBuild Reference Manual_.
+   Right-click on _My Computer_ and select _Manage_.  Navigate to _Services_ and stop all services with _Start/Stop/Pause_ authority given in Setup Service Permissions in the _FineBuild Reference Manual_
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/StopServices.png|alt=Stop Services]]
 
@@ -103,51 +105,61 @@ Each SP is intended to be cumulative, which means (for example) there should be 
 
 1) Navigate to the SQL-...\Service Packs folder
 
-   Select the requires Service Pack folder and double-click the required SP install file.
+   Select the requires Service Pack folder and double-click the required SP install file
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPExplorer.png|alt=Windows Explorer]]
 
-2) The Service Pack files are extracted and initial processing takes place.
+2) The Service Pack files are extracted and initial processing takes place
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPExtract.png|alt=Extract]]
 
-3) The Welcome window is displayed.  Click _Next_ to continue.
+3) The Welcome window is displayed
+
+   Click _Next_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPWelcome.png|alt=Welcome]]
 
-4) Accept the License Terms.  Click _Next_ to continue.
+4) Accept the License Terms
+
+   Click _Next_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPLicense.png|alt=License]]
 
-5) The Feature Selection window is displayed.  
+5) The Feature Selection window is displayed
 
    Normally all features should be selected, but if you want to only update a specific instance then ensure only that instance is selected.  Click _Next_ to continue.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPFeatures.png|alt=Features]]
 
-6) The Check Files In Use window is displayed.  
+6) The Check Files In Use window is displayed
 
    Normally no files will be in use, but if they are then stop the relevant instances before continuing, to avoid the need to reboot the server after the Service Pack has been applied.  Click _Next_ to continue.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPCheckFiles.png|alt=Check Files]]
 
-7) The Ready to Update window is displayed.  Click _Update_ to continue.
+7) The Ready to Update window is displayed
+
+   Click _Update_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPReady.png|alt=Ready]]
 
-8) Various messages are displayed while the Service pack update is in progress.
+8) Various messages are displayed while the Service pack update is in progress
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPProgress.png|alt=Progress]]
 
-9) A summary window is displayed when the update is complete.  Click _Next_ to continue.
+9) A summary window is displayed when the update is complete
+
+   Click _Next_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPSummary.png|alt=Summary]]
 
-10) The Complete window is displayed.  Click _Close_ to end.
+10) The Complete window is displayed
+
+    Click _Close_ to end
 
     [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLFixes/InstallServicePack/SPComplete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL Fixes Install](Home#sql-fixes-install) | [Top](Install-SQL-Service-Pack) | [Install SQL Cumulative Update](Install-SQL-Cumulative-Update) Next |
 --- | --- | ---
