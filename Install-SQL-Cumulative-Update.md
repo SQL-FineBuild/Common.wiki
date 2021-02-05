@@ -1,4 +1,4 @@
-| Previous [Install SQL Service Pack](Install-SQL-Service-Pack) | [#Manual Install](#Manual-Install) | [Install SNAC update](Install-SNAC-update) Next |
+| Previous [Install SQL Service Pack](Install-SQL-Service-Pack) | [Manual Install](#manual-sql-cumulative-update-install) | [Install SNAC update](Install-SNAC-update) Next |
 --- | --- | ---
 
 FineBuild can install the latest SQL Cumulative Update as part of the SQL install process.  If you do not want to include SQL Cumulative Update in your FineBuild install, then do not download it.
@@ -100,9 +100,11 @@ The FineBuild SQL Cumulative Update includes the following items:
 * Setup Shortcut to Cumulative Update Log files
 * Post Fix Tasks required after the fix is installed
 
+[Top](Install-SQL-Cumulative-Update)
+
 ----
 
-## Manual SQL Cumulative Update
+## Manual SQL Cumulative Update Install
 
 The following steps show what you would have to do to install the SQL Cumulative Update manually.  FineBuild does all of this work for you automatically.
 
@@ -170,5 +172,5 @@ Each CU is intended to be cumulative, which means (for example) there should be 
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install SQL Service Pack](Install-SQL-Service-Pack) | [Top](Install SQL Cumulative Update) | [Install SNAC update](Install-SNAC-update) Next |
+| Previous [Install SQL Service Pack](Install-SQL-Service-Pack) | [Top](Install-SQL-Cumulative-Update) | [Install SNAC update](Install-SNAC-update) Next |
 --- | --- | ---
