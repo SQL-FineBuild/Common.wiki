@@ -24,6 +24,9 @@ The FBConfigReport script provides a status report of the SQL FineBuild processi
 ## The _FBConfigVar.vbs_ File
 The FBConfigVar script is used to set Windows variables used by the SQLFineBuild script.
 
+## The _FBManageAccount.vbs_ File
+The FBManageAccount script is a class used to manage various parts of account management.
+
 ## The _FBManageBoot.vbs_ File
 The FBManageBoot script is a class used to manage all aspects of rebooting the server.
 
@@ -48,6 +51,9 @@ The FBManageRSWMI script is a class used to manage Report Services and Power BI 
 ## The _FBManageService.vbs_ File
 The FBManageService script is a class used to manage Windows Services used by SQL FineBuild.
 
+## The _FBMonitor.vbs_ File
+The FBMonitor script is a class used to detect if an install process has stalled.
+
 ## The _FBUtils.vbs_ File
 The FBUtils script is a class used to provide Helper functions to SQL FineBuild.
 
@@ -60,7 +66,7 @@ The FineBuild1Preparation script builds the disk shares and folder names and app
 ## The _FineBuild2InstallSQL.vbs_ File
 The FineBuild2InstallSQL script performs the installation of SQL Server. 
 
-Additional options for the SQL Server  Setup program can be provided.  See _Run Time Parameters_ in the FineBuild Reference Manual for a list of what FineBuild will accept, and see Books Online (BOL) for details of what these options mean.
+Additional options for the SQL Server Setup program can be provided.  See [FineBuild Run Time Parameters](FineBuild-Run-Time-Parameters) for a list of what FineBuild will accept.
 
 ## The _FineBuild3InstallFixes.vbs_ File
 The FineBuild3InstallFixes script performs the installation of SQL Server Service Packs, Cumulative Updates and Books Online updates. A backup of critical System databases is also made.
@@ -71,7 +77,7 @@ The FineBuild4InstallXtas script performs the installation of various optional c
 ## The _FineBuild5ConfigureSQL.vbs_ File
 The FineBuild5ConfigureSQL script performs SQL Server configuration that must be performed using the install process.
 
-This script moves files (including some system database files) to new locations and will fail if these files are not in their expected original location.  See _SQL Server Configuration_ in the FineBuild Reference Manual for details of the work performed.
+This script moves files (including some system database files) to new locations and will fail if these files are not in their expected original location.  See [SQL Server Configuration](Home#sql-server-configuration) for details of the work performed.
 
 ## The _FineBuild6ConfigureUsers.vbs_ File
 The FineBuild6ConfigureUsers script performs user customisation of the SQL Server client tools to improve their performance, and other customisation intended to improve DBA productivity.
@@ -80,6 +86,7 @@ The FineBuild6ConfigureUsers script performs user customisation of the SQL Serve
 This Cab file contains the scripts needed to install Policy Based Management (PBM) objects on to SQL Server, and to configure PBM for immediate use.  These are installed into SQL Server at _Policy Based Management_ in the FineBuild Reference Manual.
 
 The file contains:
+
 * 60 Condition facets, identified by starting with the letter C.
 * 13 Restriction facets, identified by starting with the letter R.
 * 16 Target facets, identified by starting with the letter T.
@@ -95,18 +102,24 @@ This Cab file contains the following files.  These are installed into SQL Server
 | Alert Event Maintenance Process Fail.sql | Raise an Alert is a maintenance process fails |
 | CmdHere.bat | Opens a Command window based on the current folder |
 | Install.vbs | Install routine for the Generic Maintenance routines |
+| Job DBA_NCCIMaintenance.sql | Job to run NCCI Maintenance |
 | MaintenanceSolution.sql | Install file for Ola Hallengren's DB Maintenance processes |
+| MaintenanceSolution2005.sql | Install file for Ola Hallengren's DB Maintenance processes for SQL 2005 |
 | Message 700000.sql | Message used if a maintenance process fails |
 | Proc sp_send_dbmail(SQL2000).sql | Provides the call interface to _sp_send_dbmail_ for SQL Server 2000 systems.  It is a wrapper for xp_sendmail and will only be installed on SQL 2000. |
 | Proc spBackupLogAlert.sql | Perform a Log Backup when triggered by a log full condition |
 | Proc spDeleteOldBackups.sql | Delete obsolete backups |
+| Proc spNCCIMaintenance.sql | Run maintenance against Non-Clustered Columnstore Indexes (NCCI) |
 | Proc spProcessAllDB.sql | Run a maintenance process against all databases.  Specific databases can be excluded via a parameter |
 | Proc spSetDBMaintenance.sql | Build database backup jobs and alerts |
 | Proc spSetDBOptions.sql | Set standard DB Options |
+| Proc spSetTally.sql | Populate the Tally table |
 | Proc spUpdateUsage.sql | Update Space Used statistics |
 | SetupASBackup.vbs | Create SSAS Backup jobs |
 | SQL sp_configure.sql | Sets sp_configure options required for Generic Maintenance |
 | Table DBAKeyValues.sql | Table to hold Key and Value pairs for the DBA |
+| Table NCCIMaintenance.sql | Table to log results of spNCCIMaintenance processing |
+| Table Tally.sql | Table to hold sequential numbers.  The default number is 1m rows |
 
 ## The _KB917406.sqlwb.exe.manifest_ File
 This file contains an updated .Net manifest for the SQL 2005 DTS Designer component, as described in KB917406.
@@ -128,7 +141,15 @@ This is the reg command from the Windows 2003 install CD.  It is included here i
 ## The _ReplaceText.vbs_ File
 The ReplaceText script is used by other scripts to perform a find and replace function on a specified file.
 
-## The _Set-AODBSecondary_ File
+## The _RSKeepAlive.cab_ File
+This Cab file contains the following files that are used to install the Report Service KeepAlive process.
+
+| File Name | Description |
+--- | ---
+| Install.vbs | Installs the RSKeepAlive process |
+| RSKeepAlive.vbs | Performs the RSKeepAlive process |
+
+## The _Set-AODBSecondary.bat_ File
 The Set-AODBSecondary script is used initialise databases in an Availability Group on the Secondary servers for SQL 2016 and below.
 
 ## The _Set-AOFailover.sql_ File
@@ -138,12 +159,34 @@ The Set-AOAlerts script is used to install the following processes:
 --- | ---
 | Alert Event - AG Failover | Trigger Job DBA: AG State Change when an AG failover occurrs |
 | Alert Event - AG State Change | Trigger Job DBA: AG State Change when an AG state change occurrs |
+| Function FB_GetAGServers | Gets list of servers for an Availability Group |
 | Job DBA: AG State Change | Run FB_AGPostFailover in response to an Event Trigger |
 | [Proc FB_AGFailover](Proc-FB_AGFailover) | Process planned failover of an Availability Group |
 | [Proc FB_AGPostFailover](Proc-FB_AGPostFailover) | Configure DB Synchronisation and Job Schedules following an Availability Group failover |
+| Table FB_AGPostFailoverDBOwner | Creates table to hold non-standard Database Owner names that must be applied after a Failover |
+| Table FB_AGPostFailoverDBUser | Creates table to hold user mappings that must be applied after a Failover |
 
-## The _Set-ASAccounts_ File
+## The _Set-AOSystemData.sql_ File
+The Set-AOSystemData script is used to install the following processes:
+
+| Process Name | Description |
+--- | ---
+| Job DBA: Copy System Data | Job to copy system data from Primary to Secondary nodes |
+| Proc FB_AGSystemData | Copy system data for master and msdb from Primary to Secondary nodes |
+| Table FB_AGSystemDataJobExceptions | Table to hold list of jobs that should run on Secondary nodes |
+| Role FB_AGSystemData | Adds the FB_AGSystemData role to master and msdb databases |
+
+## The _Set-ASAccount.sqls_ File
 This file sets up the system administrator accounts for SQL 2005 Analysis Services.
+
+## The _Set-ClusterGroup.sql_ File
+The Set-ClusterGroup script is used to install the following processes:
+
+| Process Name | Description |
+--- | ---
+| Job DBA: Move Cluster Core | Runs the FB_ClusterCore process |
+| Proc FB_ClusterCore | Move the Core Cluster Resources to a Secondary node |
+
 
 ## The _Set-DBADB.sql_ File
 The Set-DBADB script creates the DBA_Data database.  It is intended to be run from SQLCMD and be passed parameters to specify the database name and the file locations for the instance being configured.
@@ -190,7 +233,7 @@ The SET-SSISDB script creates the SSIS Catalog database
 The Set-SSISDBOptions script configures database options and additional indexes for the SSIS Catalog Database SSISDB
 
 ## The _Set-StartJobProxy.sql_ File
-The Set-StartJobProxy script is not currently used by SQL FineBuild.
+The Set-StartJobProxy script installs the StartJob Proxy process.
 
 ## The _Set-SystemDBOptions.sql_ File
 This Set-SystemDBOptions script configures database options and additional indexes for the System Databases.
@@ -274,7 +317,7 @@ The User2Configuration script is a sample script that can be modified as require
 
 It should be used to deploy any additional SQL Server configuration the site wishes to include in its standard build process.  See _Site-Specific Components_ in the Reference Manual for more details.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Folder Contents](FineBuild-Folder-Contents) | [Top](Build-Scripts-Folder-Contents) | [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) Next |
 --- | --- | ---
