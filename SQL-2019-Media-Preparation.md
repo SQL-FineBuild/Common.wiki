@@ -130,7 +130,6 @@ FineBuild can optionally include various Microsoft and Community components in t
    | SQL Nexus | See [Install SQL Nexus](Install-SQL-Nexus) | N |
    | SQL Performance Dashboard | See [Install SQL Performance Dashboard](Install-SQL-Performance-Dashboard) | N |
    | SQL Server Best Practice Analyzer | See [Install SQL Best Practice Analyzer](Install-SQL-Best-Practice-Analyzer) | N |
-   | SSDT-BI | See [Install SSDT-BI](Install-SSDT-BI) | Y |
    | SSIS Dimension Merge SCD | See [Install SSIS Dimension Merge SCD](Install-SSIS-Dimension-Merge-SCD) | N |
    | SSMS | See Install SSMS | N |
    | Sumatra PDF viewer | See [Install PDF Reader](Install-PDF-Reader) | Y |
