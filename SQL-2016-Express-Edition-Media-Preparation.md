@@ -21,14 +21,11 @@ FineBuild works with all variations of Express Edition, but the recommended vari
 
 | Express Variation | Download |
 --- | ---
-| SQL Express with Advanced Services 32-bit | SQLEXPRADV_x86.EXE |
 | SQL Express with Advanced Services 64-bit | SQLEXPRADV_x64.EXE |
-| SQL Express with Tools 32-bit | SQLEXPRWT_x86.EXE |
 | SQL Express with Tools 64-bit | SQLEXPRWT_x64.EXE |
-| Basic SQL Express 32-bit | SQLEXPR_x86.EXE |
 | Basic SQL Express 64-bit | SQLEXPR_x64.EXE |
 
-The install media for SQL Server 2016 supplied by Microsoft is normally downloaded from the internet or supplied on a single ISO or .EXE file.  When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names):
+The install media for SQL Server 2016 supplied by Microsoft is normally downloaded from the internet or supplied on a single .EXE file.  When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names):
 
 | Folder | Description |
 --- | ---
@@ -56,17 +53,15 @@ The following items must be completed before FineBuild can be used.
 #### SQL Server Install Media
 This section prepares the SQL install media for use by FineBuild.
 
-Many of the Wiki pages referred to below do not yet show details for SQL2016.  In these cases the details for SQL2014 will apply.
-
 1) Create a folder on a Network Drive
 
    This can be called _SQL Install_ or any other name you prefer
 
-2) Create a folder to hold files needed for a large-scale rollout of SQL Server
+2) Create a sub-folder of _SQL Install_ to hold files needed for a large-scale rollout of SQL Server
 
    This can have any name you prefer.  See [Site SQL Files Folder](Site-SQL-Files-Folder) for details
 
-3) Create a sub-folder called _SQL2016_
+3) Create a sub-folder of _SQL Install_ called _SQL2016_
 
 4) Copy the FineBuild folder into the _SQL2016_ folder
 
@@ -133,7 +128,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    [KB3177312](https://support.microsoft.com/en-gb/help/3177312/sql-server-2016-build-versions) provides a list of all Cumulative Updates for SQL Server 2016.  For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update).
 
-   **IMPORTANT** If you are not installing RTM CU1 or higher you must include [KB3164398](https://support.microsoft.com/en-us/kb/3164398) with your SQL 2016 install media, as this fixes a critical problem with the original RTM install media.  If you install SQL 2016 RTM CU1 or higher you do not need to include KB3164398 as this is part of CU1.
+   **IMPORTANT** If you are installing RTM without any CUs, you must include [KB3164398](https://support.microsoft.com/en-us/kb/3164398) with your SQL 2016 install media as this fixes a critical problem with the original RTM install media.  If you install SQL 2016 RTM CU1 or higher you do not need to include KB3164398 as this is part of CU1.
 
 #### Microsoft and Community Components
 FineBuild can optionally include various Microsoft and Community components in the SQL install process.
