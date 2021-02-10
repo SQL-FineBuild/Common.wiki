@@ -48,11 +48,11 @@ This section prepares the SQL install media for use by FineBuild.
 
    This can be called _SQL Install_ or any other name you prefer
 
-2) Create a folder to hold files needed for a large-scale rollout of SQL Server
+2) Create a sub-folder of _SQL Install_ to hold files needed for a large-scale rollout of SQL Server
 
    This can have any name you prefer.  See [Site SQL Files Folder](Site-SQL-Files-Folder) for details
 
-3) Create a sub-folder called _SQL2014_
+3) Create a sub-folder of _SQL Install_ called _SQL2014_
 
 4) Copy the _FineBuild_ folder into the _SQL2014_ folder
 
