@@ -48,11 +48,11 @@ This section prepares the SQL install media for use by FineBuild.
 
    This can be called _SQL Install_ or any other name you prefer
 
-2) Create a folder to hold files needed for a large-scale rollout of SQL Server
+2) Create a sub-folder of _SQL Install_ to hold files needed for a large-scale rollout of SQL Server
 
    This can have any name you prefer.  See [Site SQL Files Folder](Site-SQL-Files-Folder) for details
 
-3) Create a sub-folder called _SQL2016_
+3) Create a sub-folder of _SQL Install_ called _SQL2016_
 
 4) Copy the _FineBuild_ folder into the _SQL2016_ folder
 
@@ -88,7 +88,6 @@ The following items are required in order to allow the SQL Server install to run
 
    Yust install the latest Service Pack for the operating system before you run SQL FineBuild
 
-    
 6) If you are planning to install SQL 2016 on Windows 2012 R2 or Windows 8.1:
 
    You must also [Install KB2919355](Install-KB2919355) (also known as _Update 1_) either before or as part of running SQL FineBuild
