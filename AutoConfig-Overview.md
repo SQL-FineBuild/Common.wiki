@@ -52,7 +52,7 @@ The sub-folders that are searched are described below.  SQL FineBuild will alway
 | (Cluster Name) | For a [SQL Server Cluster Install](SQL-Server-Cluster-Install), the name of the Windows Cluster hosting the Windows Server nodes |
 | (Availability Group) | For a [SQL Server Always On Install](SQL-Server-Always-On-Install), the name of the AG hosting the SQL Server nodes |
 | (Distributed Availability Group) | Where a Distributed Availability Group is specified for a [SQL Server Always On Install](SQL-Server-Always-On-Install), the name of the group |
-| \SQLTools | For any build with _/SetupSQLTools:YES_ this sub-folder will be searched |
+| \SQLTools | For any build with _/SetupSQLTools:YES_ the _\SQLTools_ sub-folder will be searched |
 | (SiteRole) | A sub-folder with the value of the _/SiteRole:_ parameter will be searched |
 
 SQL FineBuild will process all components in a given folder before searching the next folder in the sequence.  No further sub-folders will be searched.
