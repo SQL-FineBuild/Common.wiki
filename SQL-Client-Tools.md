@@ -1,6 +1,8 @@
 | Previous [Development, Test and Production Environments](Development,-Test-and-Production-Environments) | [SQL Administration Server](SQL-Administration-Server) Next |
 --- | ---
 
+## SQL Client Tools Overview
+
 SQL Server provides a number of client tools that can be used to manage and administer SQL Server instances.  A large number of community and commercial third-party tools are also available.  Most Database Administrators (DBAs) find they need to use some tools beyond those supplied by Microsoft if they are to do their job in the most cost-effective manner.
 
 The Best Practice for managing SQL Server is that all administration activty is performed from a dedicated [SQL Administration Server](SQL-Administration-Server).  The Administration Server should host all required client tools, but should not host any user databases.
@@ -11,7 +13,17 @@ By default, SQL FineBuild will not install client tools when performing a [Main 
 
 Client tools are installed by default for a [Workstation Build](Workstation-Build).  This is because a workstation build is more likely to be used by application developers who need the client components, while a server build is more likely to be used in a managed environment that has a dedicated administration server.
 
-If the value of /SetupSQLTools: is set to NO, the install of the following components will be blocked, as these are classed as client components.  If the installs are not blocked globally, then the install of each tool is controlled by the parameter given for the tool.
+## SQL Client Tools Install
+
+* If the value of _/SetupSQLTools:_ is set to NO
+
+  The install of the following components will be blocked, as these are classed as client components
+
+* If the value of _/SetupSQLTools:_ is set to YES
+
+  The install of each tool is controlled by the parameter given for the tool
+
+  In addition to the list of tools shown below, SQL FineBuild will also install any components found in the [AutoConfig Processing](AutoConfig-Processing) _\SQLTools_ sub-folder
 
 | Item | Parameter |
 --- | ---
@@ -52,7 +64,7 @@ The installation of the following components is not affected by the setting of I
 | [Install Process Explorer](Install-Process-Explorer) | /SetupProcExp: |
 | [Install Process Monitor](Install-Process-Monitor) | /SetupProcMon: |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Development, Test and Production Environments](Development,-Test-and-Production-Environments) | [Top](SQL-Client-Tools) | [SQL Administration Server](SQL-Administration-Server) Next |
 --- | --- | ---
