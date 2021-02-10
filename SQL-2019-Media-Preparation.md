@@ -24,8 +24,8 @@ The install media for SQL Server 2019 supplied by Microsoft is normally download
 | SQL Install | Top-level folder containing all SQL Server install media |
 | [Site SQL Files Folder](Site-SQL-Files-Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
 | Additional Components | Additional Microsoft and community components used in this build |
-| FineBuild | Install scripts.  These are described in [FineBuild Components Inventory](FineBuild-Components-Inventory) |
 | SQL2019 | Folder to contain all SQL Server 2019 install media |
+| FineBuild | Install scripts.  These are described in [FineBuild Components Inventory](FineBuild-Components-Inventory) |
 | Service Packs | Service Pack and Hotfix install media |
 | SQL2019_Eval | SQL Server install media from Microsoft |
 
