@@ -1,13 +1,21 @@
 | Previous [FineBuild Standard Builds](FineBuild-Standard-Builds) | [Additional Named Instance Server Build](Additional-Named-Instance-Server-Build) Next |
 --- | ---
 
-This is the normal build for SQL Server database server machines. The components are installed on multiple disks as described in the [/Vol... Parameters](FineBuild-Run-Time-Parameters#/Vol...-Parameters). All services needing access to the network are run using specified [SQL Service Accounts](SQL-Service-Accounts).
+This is the normal build for SQL Server database server machines. 
 
-To install an additional named instance to a server, please see [FineBuild Additional Named Instance Server Build](FineBuild-Additional-Named-Instance-Server-Build).
-
-Details for installing SQL Server in a Windows Cluster are given in [SQL Server Cluster Install](SQL-Server-Cluster-Install).
+* The components are installed on multiple disks as described in the [/Vol... Parameters](FineBuild-Run-Time-Parameters#/Vol...-Parameters)
+* All services needing access to the network are run using specified [SQL Service Accounts](SQL-Service-Accounts)
+* To install an additional named instance to a server, please see [FineBuild Additional Named Instance Server Build](FineBuild-Additional-Named-Instance-Server-Build)
+* To install SQL Server in a Windows Cluster are given in [SQL Server Cluster Install](SQL-Server-Cluster-Install)
 
 This Build can also be used to upgrade a SQL instance. Upgrades from SQL Server 2000 onwards are supported, depending on the capabilities of the version being upgraded to.
+
+This section includes:
+
+* [Build Contents](#build-contents)
+* [The SQLFineServer File](#The-sqlfineserver-file)
+* [Residual Interactive Tasks](#residual-interactive-tasks)
+* [Install Processing](#install-processing)
 
 ## Build Contents
 
@@ -52,7 +60,7 @@ The drive letters used as examples in the rest of this document relate to those 
 
 ### Syntax and Options
 
-See [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) for details of the colours used in the code example and other syntax details.
+See [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) for more details of the parameters that have been used.
 
 ```diff
 REM Copyright © 2008 - 2014 Edward Vassie.  Distributed under Ms-Pl License
@@ -91,7 +99,7 @@ The ConfigCmdShell keyword controls the configuration of the proxy account to be
 
 The /RSEXECACCOUNT: and /RSEXECPASSWORD: keywords specify the Report Services unattended execution account. If this is not required then remove these keywords.
 
-### Residual Interactive Tasks
+## Residual Interactive Tasks
 
 The following tasks must be completed manually after the completion of the FineBuild process.
 
@@ -107,13 +115,13 @@ The following tasks must be completed manually after the completion of the FineB
 
    c) Review if any [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) are required.
 
-   d) If SQL Mail is being used, the _Configure Outlook Mail Profile_ processing in the FineBuild Reference Manual is required.
+   d) **SQL2008R2 and below only** If SQL Mail is being used, the _Configure Outlook Mail Profile_ processing in the FineBuild Reference Manual is required.
 
-### Install Processing
+## Install Processing
 
 Details of the install processing for each version of SQL Server can be found in [FineBuild Main Instance Server Build](FineBuild-Main-Instance-Server-Build)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018. [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021. [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Standard Builds](FineBuild-Standard-Builds) | [Top](#Main-Instance-Server-Build) | [Additional Named Instance Server Build](Additional-Named-Instance-Server-Build) Next |
 --- | --- | ---
