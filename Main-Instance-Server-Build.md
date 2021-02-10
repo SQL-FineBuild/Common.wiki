@@ -5,7 +5,7 @@ This is the normal build for SQL Server database server machines.
 
 * The components are installed on multiple disks as described in the [/Vol... Parameters](FineBuild-Run-Time-Parameters#/Vol...-Parameters)
 * All services needing access to the network are run using specified [SQL Service Accounts](SQL-Service-Accounts)
-* To install an additional named instance to a server, please see [FineBuild Additional Named Instance Server Build](FineBuild-Additional-Named-Instance-Server-Build)
+* To install an additional named instance to a server, please see [Additional Named Instance Server Build](Additional-Named-Instance-Server-Build)
 * To install SQL Server in a Windows Cluster are given in [SQL Server Cluster Install](SQL-Server-Cluster-Install)
 
 This Build can also be used to upgrade a SQL instance. Upgrades from SQL Server 2000 onwards are supported, depending on the capabilities of the version being upgraded to.
