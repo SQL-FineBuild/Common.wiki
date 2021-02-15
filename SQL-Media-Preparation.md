@@ -1,4 +1,4 @@
-| Previous [Install Preparation](Home#InstallPreparation) | [SQL FineBuild Execution](SQL-FineBuild-Execution) Next |
+| Previous [Install Preparation](Home#install-preparation) | [SQL FineBuild Execution](SQL-FineBuild-Execution) Next |
 --- | ---
 
 Before FineBuild can be used, the following items should be downloaded and placed in specified folders.  
@@ -46,5 +46,5 @@ Click on the relevant link below for details of setting up the install media for
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install Preparation](Home#InstallPreparation) | [Top](SQL-Media-Preparation) | [SQL FineBuild Execution](SQL-FineBuild-Execution) Next |
+| Previous [Install Preparation](Home#install-preparation) | [Top](SQL-Media-Preparation) | [SQL FineBuild Execution](SQL-FineBuild-Execution) Next |
 --- | --- | ---
