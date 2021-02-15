@@ -6,7 +6,7 @@ Before FineBuild can be used, the install media must be prepared.  This section 
 ## Overview
 The install media preparation includes downloading the items below.  Ensure you comply with your site standards regarding downloading, virus checking and licensing of this software. 
 
-SQL Server 2016 can only be installed on Windows 8 or Windows 2012 and above.
+SQL Server 2016 can be installed on Windows 8 or Windows 2012 and above.
 
 | Item | Description |
 --- | ---
@@ -25,7 +25,7 @@ FineBuild works with all variations of Express Edition, but the recommended vari
 | SQL Express with Tools 64-bit | SQLEXPRWT_x64.EXE |
 | Basic SQL Express 64-bit | SQLEXPR_x64.EXE |
 
-The install media for SQL Server 2016 supplied by Microsoft is normally downloaded from the internet or supplied on a single .EXE file.  When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names):
+The install media for SQL Server 2016 Express Edition supplied by Microsoft is normally downloaded from the internet or supplied on a single .EXE file.  When the preparation is complete, the install media will contain [SQL Media Folder Names](SQL-Media-Folder-Names) shown below, but you can also use [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names):
 
 | Folder | Description |
 --- | ---
@@ -163,9 +163,6 @@ FineBuild can optionally include various Microsoft and Community components in t
 
    | Item | Description |
    --- | ---
-   | | **Business Intelligence Tools** |
-   | BI Developer Extensions | Toolkit for assisting BI Developers<br/>Wiki: https://bideveloperextensions.github.io/<br/>Download from _Visual Studio Marketplace_ |
-   | Tabular Editor | The best design tool for SSAS Tabular Models<br/>Wiki: https://docs.tabulareditor.com/<br/>Download: https://github.com/otykier/TabularEditor/releases/latest |
    | | **Miscellaneous Tools** |
    | Notepad++ | Very good plain text editor<br/>Wiki: https://notepad-plus-plus.org/<br/>Download: https://notepad-plus-plus.org/downloads/ |
 
