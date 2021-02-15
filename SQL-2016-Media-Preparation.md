@@ -166,7 +166,7 @@ FineBuild can optionally include various Microsoft and Community components in t
    | BI Developer Extensions | Toolkit for assisting BI Developers<br/>Wiki: https://bideveloperextensions.github.io/<br/>Download from _Visual Studio Marketplace_ |
    | PowerBI Desktop | Design tool for non-paginated PowerBI reporta<br/>Download must match version of PowerBI Server |
    | PowerBI Report Builder | Design tool for paginated PowerBI reports <br>Download: https://www.microsoft.com/en-us/download/details.aspx?id=58158 |
-   | Tabular Editor | The best design tool for SSAS Tabular Models<br/>Wiki: https://bideveloperextensions.github.io/<br/>Download: https://github.com/otykier/TabularEditor/releases/latest |
+   | Tabular Editor | The best design tool for SSAS Tabular Models<br/>Wiki: https://docs.tabulareditor.com/<br/>Download: https://github.com/otykier/TabularEditor/releases/latest |
    | | **Miscellaneous Tools** |
    | Notepad++ | Very good plain text editor<br/>Wiki: https://notepad-plus-plus.org/<br/>Download: https://notepad-plus-plus.org/downloads/ |
 
