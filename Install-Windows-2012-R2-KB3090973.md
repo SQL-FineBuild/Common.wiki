@@ -1,4 +1,4 @@
-| Previous Check MSDTC Cluster Service | [Manual Install](#manual-windows-2012-r2-kb3090973-install) | [Install JRE](Install-JRE) Next |
+| Previous Install Windows 2012 R2 KB2919355 | [Manual Install](#manual-windows-2012-r2-kb3090973-install) | [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) Next |
 --- | --- | ---
 
 FineBuild can install Windows 2012 R2 KB3090973 MSDTC Fix as part of the SQL Server install process.
@@ -33,8 +33,9 @@ This covers Windows 2012 R2 and Windows 10
 
 Download the KB3090973 fix from the location below and put it in to the _Additional Components_ folder.
 
-| KB3090973 download | [https://support.microsoft.com/kb/3090973](https://support.microsoft.com/kb/3090973) |
+| Item | Location |
 --- | ---
+| KB3090973 download | [https://support.microsoft.com/kb/3090973](https://support.microsoft.com/kb/3090973) |
 
 ---
 
@@ -62,6 +63,8 @@ Automated silent installation of Windows 2012 R2 KB3090973 is performed by Proce
 | SQL2005 | /SetupKB3090973: | N/A | N/A | N/A |
 
 If the Setup Windows 2012 R2 KB3090973 MSDTC Fix processing is done, a reboot is required before this component can be used.
+
+[Top](Install-Windows-2012-R2-KB3090973)
 
 ----
 
@@ -102,7 +105,7 @@ The following steps show what you would have to do to Setup Windows 2012 R2 KB30
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/SetupMSDTC/InstallKB3090973/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2016 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2016 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous Check MSDTC Cluster Service | [Top](Install-Windows-2012-R2-KB3090973) | [Install JRE](Install-JRE) Next |
+| Previous Install Windows 2012 R2 KB2919355 | [Top](Install-Windows-2012-R2-KB3090973) | [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) Next |
 --- | --- | ---
