@@ -24,7 +24,7 @@ Automated installation of SQL Cumulative Update is performed by Process Id **3BA
 | SQL2008 | /SetupSPCU: | Yes | Yes | Yes |
 | SQL2005 | /SetupSPCU: | Yes | Yes | Yes |
 
-In order to maintain compatibility with older versions of SQL FineBuild, the parameter _InstSPCU_ can also be used.
+In order to maintain compatibility with older versions of SQL FineBuild, the parameter _/InstSPCU:_ can also be used.
 
 FineBuild also uses the following parameters to help configure SQL Cumulative Update:
 
