@@ -146,14 +146,13 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 #### Microsoft and Community Components
 FineBuild can optionally include various Microsoft and Community components in the SQL install process.
 
-1) Download the following Microsoft and Community components into the _Additional Components_ folder
+1) The following Microsoft and Community components can be downloaded into the _Additional Components_ folder
 
    If you do not want a given component then do not download it.  It is suggested that where any of the Community components are used, **a donation is made to the author of the component**
 
    | Component | Download Location | NLS |
    --- | --- | ---
    | BOL Local Install | See [Install SQL Books Online Update](Install-SQL-Books-Online-Update) | Y |
-   | BIDS Helper | See [Install BIDS Helper](Install-BIDS-Helper) | N |
    | Java DBC Driver | See [Install Java DBC Driver](Install-Java-DBC-Driver) | Y |
    | MDX Studio | See [Install MDX Studio](Install-MDX-Studio) | N |
    | OLE Provider for DB2 | See [Install OLE Provider for DB2](Install-OLE-Provider-for-DB2) | N |
@@ -179,11 +178,19 @@ FineBuild can optionally include various Microsoft and Community components in t
 
 #### Site-Specific Routines
 
-1) SQL FineBuild can automatically install site-specific components and process site-specific scripts
+1) SQL FineBuild will use [AutoConfig Processing](AutoConfig-Processing) to install site-specific components and process site-specific scripts
 
-   See [AutoConfig Processing](AutoConfig-Processing) for more details
+   The following components are recommended to be included in [AutoConfig Processing](AutoConfig-Processing) _\SQLTools_ sub-folder:
 
-2) The SQL 2012 Standard Edition install media is now ready for use.
+   | Item | Description |
+   --- | ---
+   | | **Business Intelligence Tools** |
+   | BI Developer Extensions | Toolkit for assisting BI Developers<br/>Wiki: https://bideveloperextensions.github.io/<br/>Download from _Visual Studio Marketplace_ |
+   | Tabular Editor | The best design tool for SSAS Tabular Models<br/>Wiki: https://docs.tabulareditor.com/<br/>Download: https://github.com/otykier/TabularEditor/releases/latest |
+   | | **Miscellaneous Tools** |
+   | Notepad++ | Very good plain text editor<br/>Wiki: https://notepad-plus-plus.org/<br/>Download: https://notepad-plus-plus.org/downloads/ |
+
+2) The SQL 2012 Standard Edition install media is now ready for use
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
