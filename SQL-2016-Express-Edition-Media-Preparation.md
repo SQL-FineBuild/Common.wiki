@@ -133,13 +133,12 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 #### Microsoft and Community Components
 FineBuild can optionally include various Microsoft and Community components in the SQL install process.
 
-1) Download the following Microsoft and Community components into the _Additional Components_ folder
+1) The following Microsoft and Community components can be downloaded into the _Additional Components_ folder
 
    If you do not want a given component then do not download it.  It is suggested that where any of the Community components are used, **a donation is made to the author of the component**
 
    | Component | Download Location | NLS |
    --- | --- | ---
-   | Baseline Configuration Analyzer  | See [Install Baseline Configuration Analyzer](Install-Baseline-Configuration-Analyzer) | N |
    | BOL Local Install | See [Install SQL Books Online Update](Install-SQL-Books-Online-Update) | Y |
    | Java DBC Driver | See [Install Java DBC Driver](Install-Java-DBC-Driver) | Y |
    | Plan Explorer | See [Install Plan Explorer](Install-Plan-Explorer) | N |
@@ -148,14 +147,9 @@ FineBuild can optionally include various Microsoft and Community components in t
    | RML Utilities  | See [Install RML Utilities](Install-RML-Utilities) | N |
    | RS Linked Report Generator  | See [Install Linked Report Generator](Install-Linked-Report-Generator) | N |
    | RS Scripter  | See [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | N |
-   | SQL Internals Viewer | See [Install SQL Internals Viewer](Install-SQL-Internals-Viewer) | N |
    | SQL Nexus | See [Install SQL Nexus](Install-SQL-Nexus) | N |
    | SQL Performance Dashboard | See [Install SQL Performance Dashboard](Install-SQL-Performance-Dashboard) | N |
-   | SQL Server Best Practice Analyzer | See [Install SQL Best Practice Analyzer](Install-SQL-Best-Practice-Analyzer) | N |
-   | SSDT-BI | See [Install SSDT-BI](Install-SSDT-BI) | Y |
    | Sumatra PDF viewer | See [Install PDF Reader](Install-PDF-Reader) | Y |
-   | Taskpad View custom report | See [Install Taskpad View Report](Install-Taskpad-View-Report) | N |
-   | Windows Access Based Enumeration | See [Install Access Based Enumeration](Install-Access-Based-Enumeration) | N |
    | Windows Process Explorer | See [Install Process Explorer](Install-Process-Explorer) | N |
    | Windows Process Monitor | See [Install Process Monitor](Install-Process-Monitor) | N |
    | XML Notepad 2007 | See [Install XML Notepad](Install-XML-Notepad) | N |
@@ -163,9 +157,17 @@ FineBuild can optionally include various Microsoft and Community components in t
 
 #### Site-Specific Routines
 
-1) SQL FineBuild can automatically install site-specific components and process site-specific scripts
+1) SQL FineBuild will use [AutoConfig Processing](AutoConfig-Processing) to install site-specific components and process site-specific scripts
 
-   See [AutoConfig Processing](AutoConfig-Processing) for more details
+   The following components are recommended to be included in [AutoConfig Processing](AutoConfig-Processing) _\SQLTools_ sub-folder:
+
+   | Item | Description |
+   --- | ---
+   | | **Business Intelligence Tools** |
+   | BI Developer Extensions | Toolkit for assisting BI Developers<br/>Wiki: https://bideveloperextensions.github.io/<br/>Download from _Visual Studio Marketplace_ |
+   | Tabular Editor | The best design tool for SSAS Tabular Models<br/>Wiki: https://bideveloperextensions.github.io/<br/>Download: https://github.com/otykier/TabularEditor/releases/latest |
+   | | **Miscellaneous Tools** |
+   | Notepad++ | Very good plain text editor<br/>Wiki: https://notepad-plus-plus.org/<br/>Download: https://notepad-plus-plus.org/downloads/ |
 
 2) The SQL 2016 Express Edition install media is now ready for use
 
