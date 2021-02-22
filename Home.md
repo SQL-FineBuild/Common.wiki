@@ -17,7 +17,7 @@ Do you want to help improve SQL FineBuild, if to please [Join The FineBuild Team
 
 [![Visitor Count](https://clustrmaps.com/map_v2.png?cl=d6edc7&w=a&t=m&d=dQhVaNXSFwWlCqgIChhhGXABtpj34XG7JqtjDeQ-oZU&co=3683ba)](https://clustrmaps.com/site/1abob)
 
-Over 80% of the documentation for SQL FineBuild has now been converted from the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but about 50 pages still need to be converted plus about another 90 new pages need to be written.  Please be patient while the GitHub Wiki is completed.
+Over 85% of the documentation for SQL FineBuild has now been converted from the Wayback Machine copy of the legacy [SQL FineBuild CodePlex site](https://web.archive.org/web/20171224182223/http://sqlserverfinebuild.codeplex.com/documentation), but about 40 pages still need to be converted plus about another 90 new pages need to be written.  Please be patient while the GitHub Wiki is completed.
 
 ## SQL FineBuild Overview
 | Item | Comment |
@@ -84,7 +84,7 @@ When installing on Windows 2008 or above, SQL FineBuild must be run using the Ad
 | [Setup Group Membership](Setup-Group-Membership) | Set membership of Windows Groups |
 | [Setup Group Rights](Setup-Group-Rights) | Set Windows Rights and Privileges for Groups |
 | [Setup User Rights](Setup-User-Rights) | Set Windows Rights and Privileges for Users |
-| [Setup SPNs](Setup-SPNs) | Setup Service Principal Names (SPNs) for Kerberos authentication |
+| [Setup Kerberos](Setup-Kerberos) | Setup SPNs, Delegation, and other items for Kerberos authentication |
 | [Setup No Windows Global Access](Setup-No-Windows-Global-Access) | Disable Windows Global Access to Server |
 | | **Volume Preparation** |
 | [Setup Volume Labels](Setup-Volume-Labels) | Volume Labels set for all local volumes used by SQL FineBuild |
@@ -194,7 +194,6 @@ Authors of some of the Community components have donation links.  **If you use a
 | [Install Taskpad View Report](Install-Taskpad-View-Report) | A report similar to the Taskpad View in SQL Server 2000 |
 | [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | Enables scripting of all Microsoft SQL Server Reporting Services catalogue items |
 | [Install Linked Report Generator](Install-Linked-Report-Generator) | Enables automatic generation of linked reports to any number of Reporting Services folders based on a single base report |
-| Install PowerBI Desktop | Install PowerBI Desktop for report development |
 | | **SQL Database Components** | 
 | [Install SQL Best Practice Analyzer](Install-SQL-Best-Practice-Analyzer) | Allows various aspects of the SQL Server configuration and database configuration to be checked against Microsoft best practice |
 | [Install Java DBC Driver](Install-Java-DBC-Driver) | Allows Java applications to access SQL Server |
@@ -220,7 +219,6 @@ Authors of some of the Community components have donation links.  **If you use a
 | [Install Troubleshooting Guide](Install-Troubleshooting-Guide) | Provides Microsoft best practice information on troubleshooting problems with SQL Server |
 | [Install XML Notepad](Install-XML-Notepad) | Easy way to edit XML files |
 | [Install Plan Explorer](Install-Plan-Explorer) | Simplifies the process of understanding SQL Execution Plans |
-| [Install Plan Explorer SSMS Addin](Install-Plan-Explorer-SSMS-Addin) | Adds Plan Explorer functionality into SSMS |
 | [Install ZoomIt](Install-ZoomIt) | Zoom into a portion of your Windows display |
 
 [Top](Home)
