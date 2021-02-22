@@ -1,4 +1,4 @@
-| Previous [Setup User Rights](Setup-User-Rights) | [Manual Install](#manual-setup-spn-processing) | [Setup No Windows Global Access](Setup-No-Windows-Global-Access) Next |
+| Previous [Setup Kerberos](Setup-Kerberos) | [Manual Install](#manual-setup-spn-processing) | Setup Constrained Delegation Next |
 --- | --- | ---
 
 FineBuild can setup Service Principal Names (SPNs) needed for Kerberos authentication.
@@ -152,7 +152,7 @@ SETSPN –S HTTPS/PDGB01SQLS0021.prod.local:8391 PROD\SERVGB_SQL01
 SETSPN –S HTTPS/PDGB01SQLS0021 PROD\SERVGB_SQL01
 SETSPN –S HTTPS/PDGB01SQLS0021:8391 PROD\SERVGB_SQL01
 ```
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2017 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2017 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Setup Group Rights](Setup-Group-Rights) | [Top](Setup-SPNs) | [Setup No Windows Global Access](Setup-No-Windows-Global-Access) Next |
+| Previous [Setup Kerberos](Setup-Kerberos) | [Top](Setup-SPNs) | Setup Constrained Delegation Next |
 --- | --- | ---
