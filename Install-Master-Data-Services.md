@@ -62,7 +62,7 @@ The manual install process is only required for installing MDS for SQL 2008 R2. 
 
 2) The Welcome window is displayed
 
-   Click _Next_ to continue.
+   Click _Next_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/SQLServerExtras/MasterDataServices/MDS Welcome.png|alt=Welcome]]
 
