@@ -20,10 +20,10 @@ To setup the Distributed Replay Controller, the following parameters must be inc
 
 | Parameter | Value | Description |
 --- | --- | ---
-| SetupDRUCtlr | _Yes_ or _No_ | Include DRU Controller when SQL Server installed. Default value is _No_ |
-| CtlrSVCAccount | DRU Controller Service Account | Must be in Domain\Account format. Default value is the SQL Server Service Account |
-| CtlrSvcPassword | DRU Controller Service Password | Password for service account. Default value is the SQL Server Service Password |
-| CtlrSvcStartupMode | _Manual_ or _Automatic_ | Startup mode for DRU Controller Service. Default is _Manual_ |
+| /SetupDRUCtlr: | _Yes_ or _No_ | Include DRU Controller when SQL Server installed. Default value is _No_ |
+| /CtlrSVCAccount: | DRU Controller Service Account | Must be in Domain\Account format. Default value is the SQL Server Service Account |
+| /CtlrSvcPassword: | DRU Controller Service Password | Password for service account. Default value is the SQL Server Service Password |
+| /CtlrSvcStartupMode: | _Manual_ or _Automatic_ | Startup mode for DRU Controller Service. Default is _Manual_ |
 
 The FineBuild DRU Controller setup includes the following items:
 
@@ -36,10 +36,10 @@ Automated DRU Client Setup relates to Process Id **2AR** and is controlled by th
 
 | Parameter | Value | Description |
 --- | --- | ---
-| SetupDRUClt | _Yes_ or _No_ | Include DRU Client when SQL Server installed. Default value is _Yes_. |
-| CltSVCAccount | DRU Client Service Account | Must be in Domain\Account format. Default value is the SQL Server Service Account |
-| CltSvcPassword | DRU Client Service Password | Password for service account. Default value is the SQL Server Service Password |
-| CltSvcStartupMode | _Manual_ or _Automatic_ | Startup mode for DRU Client Service. Default is _Manual_ |
+| /SetupDRUClt: | _Yes_ or _No_ | Include DRU Client when SQL Server installed. Default value is _Yes_. |
+| /CltSVCAccount: | DRU Client Service Account | Must be in Domain\Account format. Default value is the SQL Server Service Account |
+| /CltSvcPassword: | DRU Client Service Password | Password for service account. Default value is the SQL Server Service Password |
+| /CltSvcStartupMode: | _Manual_ or _Automatic_ | Startup mode for DRU Client Service. Default is _Manual_ |
 
 The FineBuild DRU Client setup includes the following items:
 
@@ -67,7 +67,7 @@ To setup the DRU Controller, the following options must be selected during the S
 
 1) Include DRU Controller with SQL Server install
 
-   Ensure the _DREPLAY_CTLR_ option is selected.
+   Ensure the _DREPLAY_CTLR_ option is selected
 
 2) Provide the remaining DRU Controller parameters
 
@@ -93,7 +93,7 @@ To setup the DRU Client, the following options must be selected during the SQL S
 
 1) Include DRU Client with SQL Server install
 
-   Ensure the _DREPLAY_CLT_ option is selected.
+   Ensure the _DREPLAY_CLT_ option is selected
 
 2) Provide the remaining DRU Client parameters
 
@@ -107,8 +107,7 @@ To setup the DRU Client, the following options must be selected during the SQL S
 
 The following folders will be created for the DRU Client.
 
-_VolDBA_:\SQLFiles\DRU\Work
-_VolDBA_:\SQLFiles\DRU\Result
+_/VolDBA_:\SQLFiles\DRU\Work<br/>_/VolDBA_:\SQLFiles\DRU\Result
 
 FineBuild will set the default value for the _/VolDBA:_ parameter to the _/VolProg:_ value, but _/VolDBA:_ can be specified if you want to use a different drive.
 
@@ -116,7 +115,7 @@ FineBuild will set the default value for the _/VolDBA:_ parameter to the _/VolPr
 
 Run the following command on the server hosting the DRU Controller to allow the DRU client to use COM facilities
 ```
-NET LOCALGROUP "Distributed COM Users" "_CltSVCAccount_" /ADD
+NET LOCALGROUP "Distributed COM Users" "/CltSVCAccount:" /ADD
 ```
 
 #### Setup Filewall Exception for DRU Client
@@ -131,10 +130,10 @@ NETSH ADVFIREWALL FIREWALL ADD RULE NAME="SQL DRU Client" PROGRAM="C:\Program Fi
 After SQL Server is installed, run the following commands to give the DRU Client the rights needed in SQL Server. The DRU Client needs _Sysadmin_ rights so that it can process a replay file.
 ```
 CREATE LOGIN [_CltSVCAccount_] FROM WINDOWS
-EXEC sp_addsrvrolemember '_CltSVCAccount_', 'sysadmin'
+EXEC sp_addsrvrolemember '/CltSVCAccount:', 'sysadmin'
 ```
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2018. [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021. [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install .Net 4.x](Install-.Net-4.x) | [Top](Setup-Distributed-Replay) | [Setup RSAT](Setup-RSAT) Next |
 --- | --- | ---
