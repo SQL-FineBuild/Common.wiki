@@ -24,13 +24,15 @@ For some editions of SQL Server or versions of Windows the install media for .Ne
 
 This covers Windows 2019 Pre-release versions.
 
-1) Obtain a copy of the Windows 2019 install media.
+1) Obtain a copy of the Windows 2019 install media
 
 2) Create a sub-folder of _Additional Components\Redist_ called SXS
 
 3) Mount the DVD containing the Windows 2019 install media
 
-4) Copy all files containing the name _netfx3_ of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+4) Copy all files containing the name _netfx3_ of the \Sources\SXS folder from the DVD
+
+   Place these in the _Additional Components\Redist\SXS_ folder
 
 The SXS folder contents for Windows 2019 is different to that for earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
 
@@ -41,15 +43,21 @@ If you are planning to install on both Windows 2019 and Windows 2016, then you s
 
 This covers Windows 10 and Windows 2016.
 
-1) Obtain a copy of the Windows 10 install media. This can via the [Windows 10 Download Tool](https://www.microsoft.com/en-gb/software-download/windows10).
+1) Obtain a copy of the Windows 10 install media
+
+   This can via the [Windows 10 Download Tool](https://www.microsoft.com/en-gb/software-download/windows10)
 
 2) Create a sub-folder of _Additional Components\Redist_ called SXS
 
 3) Mount the DVD containing the Windows 2016 or Windows 10 install media
 
-4) For Windows 2016 or Windows 10 x64 servers, copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+4) For Windows 2016 or Windows 10 x64 servers:
 
-5) For Windows 10 x86 servers, copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS\x86_ folder
+   Copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+
+5) For Windows 10 x86 servers
+
+   Copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS\x86_ folder
 
 The SXS folder contents for Windows 2016 is different to that for earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
 
@@ -60,7 +68,9 @@ If you are planning to install on both Windows 2019 and Windows 2016, then you s
 
 This covers Windows 8.1 and Windows 2012 R2
 
-1) Obtain a copy of the Windows 2012 R2 install media. This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012) ISO media.
+1) Obtain a copy of the Windows 2012 R2 install media
+
+   This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012) ISO media
 
    If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
 
@@ -68,7 +78,9 @@ This covers Windows 8.1 and Windows 2012 R2
 
 3) Mount the DVD containing the Windows 2012 R2 or Windows 8.1 install media
 
-4) Copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+4) Copy the contents of the \Sources\SXS folder from the DVD
+
+   Place these in the _Additional Components\Redist\SXS_ folder
 
 Copy the SXS folder for 32-bit Windows 8.1 first, followed by the SXS folder for 64-bit Windows 8.1 or Windows 2012 R2\. Allow the 64-bit media to overwrite any 32-bit files. If you do not need to install on 32-bit Windows 8.1 then there is no need to copy the 32-bit SXS file.
 
@@ -79,7 +91,9 @@ Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and 
 
 This covers Windows 8 and Windows 2012
 
-1) Obtain a copy of the Windows 2012 install media. This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012-r2) ISO media.
+1) Obtain a copy of the Windows 2012 install media
+
+   This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012-r2) ISO media
 
    If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
 
@@ -87,7 +101,9 @@ This covers Windows 8 and Windows 2012
 
 3) Mount the DVD containing the Windows 2012 or Windows 8 install media
 
-4) Copy the contents of the \Sources\SXS folder from the DVD to the _Additional Components\Redist\SXS_ folder
+4) Copy the contents of the \Sources\SXS folder from the DVD
+
+   Place these in the _Additional Components\Redist\SXS_ folder
 
 Copy the SXS folder for 32-bit Windows 8 first, followed by the SXS folder for 64-bit Windows 8 or Windows 2012\. Allow the 64-bit media to overwrite any 32-bit files. If you do not need to install on 32-bit Windows 8 then there is no need to copy the 32-bit SXS file.
 
@@ -103,7 +119,7 @@ If you are installing on Windows 2008 R2 or Windows 7, FineBuild will always ins
 
 This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
 
-1) Obtain a copy of any [SQL Server 2008](https://www.microsoft.com/en-us/download/details.aspx?id=1279) or [SQL Server 2008 R2](https://www.microsoft.com/en-us/download/details.aspx?id=26113) media.
+1) Obtain a copy of any [SQL Server 2008](https://www.microsoft.com/en-us/download/details.aspx?id=1279) or [SQL Server 2008 R2](https://www.microsoft.com/en-us/download/details.aspx?id=26113) media
 
 2) Copy the following folder containing the .Net 3.5 media
 
@@ -146,7 +162,9 @@ This covers Windows 8, Windows 8.1, Windows 2012 and Windows 2012 R2
 ---
 ### Manual Install for Windows 2008 R2 or Windows 7
 
-1) If you are running on Windows 2008 R2 Server Core, then run the following commands:
+1) If you are running on Windows 2008 R2 Server Core
+
+   Run the following commands:
 ```
    OCSetup "NetFx2-ServerCore"
    OCSetup "NetFx3-ServerCore"
@@ -154,7 +172,9 @@ This covers Windows 8, Windows 8.1, Windows 2012 and Windows 2012 R2
    OCSetup "NetFx2-ServerCore-WOW64"
    OCSetup "NetFx3-ServerCore-WOW64"
 ```
-2) If you are running on Windows 2008 R2 desktop or on Windows 7, then run the following command:
+2) If you are running on Windows 2008 R2 desktop or on Windows 7
+
+   Run the following command:
 ```
    OCSetup "NetFx3"
 ```
@@ -175,7 +195,9 @@ This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Explorer.png|alt=Explorer]]
 
-2) If the .Net framework needs to be installed or upgraded the following window is displayed. Click _OK_ to continue.
+2) If the .Net framework needs to be installed or upgraded the following window is displayed
+
+   Click _OK_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Notice.png|alt=Notice]]
 
@@ -183,19 +205,25 @@ This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Loading.png|alt=Loading]]
 
-4) Accept the End User License Agreement, and then click _Install_ to continue.
+4) Accept the End User License Agreement
+
+   Click _Install_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/License.png|alt=License]]
 
-5) The Download and Install Progress window is displayed. All components are included in the install media, so nothing is downloaded.
+5) The Download and Install Progress window is displayed
+
+    All components are included in the install media, so nothing is downloaded
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Progress.png|alt=Progress]]
 
-6) The Setup Complete window is displayed when the .Net upgrade is complete. Click _Exit_ to continue.
+6) The Setup Complete window is displayed when the .Net upgrade is complete
+
+   Click _Exit_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/Install.Net3.5/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2019. [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021. [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install .Net 2.0](Install-.Net-2.0) | [Top](Install-.Net-3.5) | [Install IIS](Install-IIS) Next |
 --- | --- | ---
