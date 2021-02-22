@@ -1,4 +1,4 @@
-| Previous [Install .Net 4.x](Install-.Net-4.x) | [Manual Install](#manual-distributed-replay-utility-setup) | [Setup RSAT](Setup-RSAT) Next |
+| Previous [Install .Net 4.x](Install-.Net-4.x) | [Manual Install](#manual-distributed-replay-utility-setup) | Setup RSAT Next |
 --- | --- | ---
 
 FineBuild can setup Distributed Replay Utility (DRU) so that it is ready for use.
@@ -135,5 +135,5 @@ EXEC sp_addsrvrolemember '/CltSVCAccount:', 'sysadmin'
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021. [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install .Net 4.x](Install-.Net-4.x) | [Top](Setup-Distributed-Replay) | [Setup RSAT](Setup-RSAT) Next |
+| Previous [Install .Net 4.x](Install-.Net-4.x) | [Top](Setup-Distributed-Replay) | Setup RSAT Next |
 --- | --- | ---
