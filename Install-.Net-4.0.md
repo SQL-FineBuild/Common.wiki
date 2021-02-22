@@ -25,7 +25,9 @@ If you are installing on Windows 2012 or above, then .Net 4.0 is built in to thi
 ### Download for Windows 2008 R2 or below
 This covers Windows XP, Windows 2003, Windows Vista, Windows 2008, Windows 7 and Windows 2008 R2
 
-1) Obtain a copy of any SQL Server 2012 server edition media.  This can be the free Evaluation Edition media.
+1) Obtain a copy of any SQL Server 2012 server edition media
+
+   This can be the free Evaluation Edition media
 
 2) For both 32-bit and 64-bit installations, copy the following folders:
 
@@ -60,7 +62,9 @@ In order to maintain compatibility with older versions of SQL FineBuild, the par
 
 The following steps show what you would have to do to install .Net 4.0 manually.  FineBuild does all of this work for you automatically.
 
-1) Navigate to the _Additional Components\Redist\DotNetFrameworks_ folder and double-click on the following file:
+1) Navigate to the _Additional Components\Redist\DotNetFrameworks_ folder
+
+   Double-click on the following file:
 
    | Windows Type | File Name |
    --- | ---
@@ -69,23 +73,31 @@ The following steps show what you would have to do to install .Net 4.0 manually.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4/Explorer.png|alt=Explorer]]
 
-2) If you get a User Account Control message, click _Yes_ to continue.
+2) If you get a User Account Control message:
+
+   Click _Yes_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4/UAC.png|alt=UACC]]
 
-3) Accept the End User License Agreement, and then click _Install_ to continue.
+3) Accept the End User License Agreement
+
+   Click _Install_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4/License.png|alt=License]]
 
-5) The Installation Progress window is displayed.  Please wait until the .Net 4.0 install is complete.
+5) The Installation Progress window is displayed
+
+   Please wait until the .Net 4.0 install is complete
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4/Progress.png|alt=Progress]]
 
-6) The Installation is Complete window is displayed when the .Net upgrade is complete.  Click _Finish_ to continue.
+6) The Installation is Complete window is displayed when the .Net upgrade is complete
+
+   Click _Finish_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Windows 2008 KB956250](Install-Windows-2008-KB956250) | [Top](Install-.Net-4.0) | [Install Windows 2012 KB4019990](Install-Windows-2012-KB4019990) Next |
 --- | --- | ---
