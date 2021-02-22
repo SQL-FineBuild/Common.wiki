@@ -60,7 +60,9 @@ FineBuild will always install Powershell V2 if the install media is available an
 
 The following steps show what you would have to do to install Powershell V2 manually.  FineBuild does all of this work for you automatically.
 
-1) Navigate to the _Additional Components_ folder and double-click on the following file:
+1) Navigate to the _Additional Components_ folder
+
+   Double-click on the following file:
 
    | Windows Version | File |
    --- | ---
@@ -72,23 +74,29 @@ The following steps show what you would have to do to install Powershell V2 manu
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV2/Explorer.png|alt=Explorer]]
 
-2) The _Welcome_ window is displayed.  Click _Next_ to continue.
+2) The _Welcome_ window is displayed
+
+   Click _Next_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV2/Welcome.png|alt=Welcome]]
 
-3) The _License_ window is displayed.  Accept the License Agreement and click _Next_ to continue.
+3) The _License_ window is displayed
+
+   Accept the License Agreement and click _Next_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV2/License.png|alt=License]]
 
-4) Wait while Powershell V2 is installed.
+4) Wait while Powershell V2 is installed
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV2/Progress.png|alt=Progress]]
 
-5) Powershell V2 has been installed.  Click _Finish_ to end.
+5) Powershell V2 has been installed
+
+   Click _Finish_ to end
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV2/Finished.png|alt=Finished]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Powershell V1](Install-Powershell-V1) | [Top](Install-Powershell-V2) | [Install Windows 2003 KB925336](Install-Windows-2003-KB925336) Next |
 --- | --- | ---
