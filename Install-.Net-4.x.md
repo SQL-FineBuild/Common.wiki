@@ -1,7 +1,7 @@
 | Previous [Install Windows 2012 KB4019990](Install-Windows-2012-KB4019990) | [Manual Install](#manual-net-4x-install) | Setup [Setup Distributed Replay](Setup-Distributed-Replay) Next |
 --- | --- | ---
 
-FineBuild can install and configure .Net 4.x (.Net 4.5, through to .Net  4.7.2) as part of the SQL Server install process.
+FineBuild can install and configure .Net 4.x (.Net 4.5, through to .Net 4.8) as part of the SQL Server install process.
 
 You must [Install .Net 3.5](Install-.Net-3.5) for all editions of SQL Server up to SQL2017, but SQL Server 2012 and above also requires that .Net 4.x is installed.  It is recommended that .Net 4.x is installed for all SQL Server installs on Windows 2008 or above, to minimise risks if .Net 4.x is installed at a later date.
 
@@ -16,7 +16,7 @@ If you are installing .Net 4.6.2 or above on Windows 2012 R2 then you must also 
 
 ---
 ### Download for Windows 2008 or above
-This covers Windows 2016, Windows 2012 R2, Windows 2012, Windows 2008 R2, Windows 2008, Windows 10, Windows 8.1, Windows 8, Windows 7 and Windows Vista
+This covers Windows 2019, Windows 2016, Windows 2012 R2, Windows 2012, Windows 2008 R2, Windows 2008, Windows 10, Windows 8.1, Windows 8, Windows 7 and Windows Vista
 
 If you are installing on windows 2012 or above, then .Net 4.5 is built in to this version of Windows, but the updates to .Net 4.5 are not included with Windows and must be downloaded from the location shown below.
 
@@ -26,6 +26,7 @@ Download the .Net 4.x standalone install media from the location below and put i
 
 | .Net Version | Download Location |
 --- | ---
+| .Net 4.8 download | https://go.microsoft.com/fwlink/?linkid=2088631 |
 | .Net 4.7.2 download | [https://go.microsoft.com/fwlink/?linkid=863265](https://go.microsoft.com/fwlink/?linkid=863265) |
 | .Net 4.7.1 download | [https://www.microsoft.com/en-us/download/details.aspx?id=56116](https://www.microsoft.com/en-us/download/details.aspx?id=56116) |
 | .Net 4.7 download | [https://www.microsoft.com/en-us/download/details.aspx?id=55167](https://www.microsoft.com/en-us/download/details.aspx?id=55167) |
@@ -65,7 +66,7 @@ FineBuild also uses the following parameters to help install MDX Studio:
 
 | Parameter | Default Value | Description |
 --- | --- | ---
-| Net4xexe | NDP**-KB**-x86-x64-AllOS-ENU.exe | Name of file containing .Net 4.x install media |
+| /Net4xexe: | NDP**-x86-x64-AllOS-ENU.exe | Name of file containing .Net 4.x install media |
 
 The wildcards will be resolved by FineBuild to take the highest version of .Net 4.x that is found in the _Additional Components_ folder.
 
@@ -75,10 +76,13 @@ The wildcards will be resolved by FineBuild to take the highest version of .Net 
 ## Manual .Net 4.x Install
 The following steps show what you would have to do to install .Net 4.x manually.  FineBuild does all of this work for you automatically.
 
-1) Navigate to the _Additional Components_ folder and double-click on the following file (versions up to .Net 4.6.2 are shown):
+1) Navigate to the _Additional Components_ folder
+
+   Double-click on the following file:
 
    | .Net Version | File Name |
    --- | ---
+   | .Net 4.8 Installer | NDP48-x86-x64-AllOS.exe |
    | .Net 4.7.2 Installer | NDP472-KB4054530-x86-x64-AllOS.exe |
    | .Net 4.7.1 Installer | NDP471-KB4033342-x86-x64-AllOS.exe |
    | .Net 4.7 Installer | NDP47-KB3186497-x86-x64-AllOS.exe |
@@ -91,35 +95,45 @@ The following steps show what you would have to do to install .Net 4.x manually.
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/Explorer.png|alt=Explorer]]
 
-2) If you get a File Security Warning message, click _Run_ to continue.
+2) If you get a File Security Warning message:
+
+   Click _Run_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/FileSecurity.png|alt=File Security]]
 
-3) If you get a User Account Control message, click _Yes_ to continue.
+3) If you get a User Account Control message:
+
+   Click _Yes_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/UACC.png|alt=UACC]]
 
-4) Wait while the .Net 4.x files are extracted.
+4) Wait while the .Net 4.x files are extracted
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/Extract.png|alt=Extract]]
 
-5) Wait while the .Net Logo is displayed.
+5) Wait while the .Net Logo is displayed
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/NetLogo.png|alt=Logo]]
 
-6) Accept the End User License Agreement, and then click _Install_ to continue.
+6) Accept the End User License Agreement
+
+   Click _Install_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/License.png|alt=License]]
 
-7) The Installation Progress window is displayed.  Please wait until the .Net 4.x install is complete.
+7) The Installation Progress window is displayed
+
+   Please wait until the .Net 4.x install is complete
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/Progress.png|alt=Progress]]
 
-8) The Installation is Complete window is displayed when the .Net 4.x upgrade is complete.  Click _Finish_ to continue.
+8) The Installation is Complete window is displayed when the .Net 4.x upgrade is complete
+
+   Click _Finish_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallNet4x/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Windows 2012 KB4019990](Install-Windows-2012-KB4019990) | [Top](Install-.Net-4.x) | [Setup Distributed Replay](Setup-Distributed-Replay) Next |
 --- | --- | ---
