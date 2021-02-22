@@ -1,4 +1,4 @@
-| Previous [Setup Group Rights](Setup-Group-Rights) | [Manual Install](#manual-setup-user-rights-processing) | [Setup SPNs](Setup-SPNs) Next |
+| Previous [Setup Group Rights](Setup-Group-Rights) | [Manual Install](#manual-setup-user-rights-processing) | [Setup Kerberos](Setup-Kerberos) Next |
 --- | --- | ---
 
 FineBuild can set up the Windows User Rights needed for SQL Server.
@@ -49,7 +49,7 @@ NTRIGHTS UserName +r UserRight
    | | | NETWORK SERVICE |
    | | | SQL Service Accounts |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Setup Group Rights](Setup-Group-Rights) | [Top](Setup-User-Rights) | [Setup SPNs](Setup-SPNs) Next |
+| Previous [Setup Group Rights](Setup-Group-Rights) | [Top](Setup-User-Rights) | [Setup Kerberos](Setup-Kerberos) Next |
 --- | --- | ---
