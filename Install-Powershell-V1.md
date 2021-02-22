@@ -35,7 +35,7 @@ This covers Windows XP, Windows 2003 and Windows Vista
 
 If you are installing a server edition of SQL 2008 then the install media for Powershell V1 is included with the SQL install media.  For all other version of SQL Server being installed on one of these operating systems a download is required.
 
-1) Obtain a copy of the SQL Server 2008 Evaluation Edition media.
+1) Obtain a copy of the SQL Server 2008 Evaluation Edition media
 
 2) Copy the following folder containing the Powershell V1 media
 
@@ -55,7 +55,9 @@ Powershell V1 will always be installed if the install media is available and no 
 ## Manual Powershell V1 Install
 The following steps show what you would have to do to install Powershell V1 manually.  FineBuild does all of this work for you automatically.
 
-1) Navigate to the _Additional Components_ folder and double-click on the following file:
+1) Navigate to the _Additional Components_ folder
+
+   Double-click on the following file:
 
    | Windows Version | File Location |
    --- | ---
@@ -67,11 +69,15 @@ The following steps show what you would have to do to install Powershell V1 manu
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV1/Explorer.png|alt=Explorer]]
 
-2) The Software Update Installation Wizard window is displayed.  Click _Next_ to continue.
+2) The Software Update Installation Wizard window is displayed
+
+   Click _Next_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV1/Welcome.png|alt=Welcome]]
 
-3) Accept the License Agreement.  Click _Next_ to continue.
+3) Accept the License Agreement
+
+   Click _Next_ to continue
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV1/License.png|alt=License]]
 
@@ -79,11 +85,13 @@ The following steps show what you would have to do to install Powershell V1 manu
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV1/Progress.png|alt=Progress]]
 
-5) The PowerShell installation is complete.  Click _Finish_ to end.
+5) The PowerShell installation is complete
+
+   Click _Finish_ to end
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/SQLInstall/PreRequisites/InstallPowershellV1/Complete.png|alt=Complete]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | [Top](Install-Powershell-V1) | [Install Powershell V2](Install-Powershell-V2) Next |
 --- | --- | ---
