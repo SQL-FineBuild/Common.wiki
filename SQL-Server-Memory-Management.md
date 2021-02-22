@@ -18,7 +18,7 @@ The processes used by SQL FineBuild to optimise SQL Server memory use are descri
 | [Windows Memory Rights](Windows-Memory-Rights) | Describes Windows Rights relevant to SQL Server memory management |
 | [SQL Server Memory Startup Switches](SQL-Server-Memory-Startup-Switches) | Describes SQL Server Startup Switches relevant to memory management |
 | SQL Server Maximum Memory | Describes calculating the optimal setting for SQL Server memory |
-| | 32-Bit SQL Server Only  |
+| | **32-Bit SQL Server Only**  |
 | [SQL Server AWE Property](SQL-Server-AWE-Property) | Describes how the AWE property is used by SQL Server |
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
