@@ -1,4 +1,4 @@
-| Previous [Setup SPNs](Setup-SPNs) | [Manual Install](#manual-setup-no-windows-global-access-processing) | [Setup Volume Labels](Setup-Volume-Labels) Next |
+| Previous [Setup Kerberos](Setup-Kerberos) | [Manual Install](#manual-setup-no-windows-global-access-processing) | [Setup Volume Labels](Setup-Volume-Labels) Next |
 --- | --- | ---
 
 FineBuild can disable unrestricted access by Windows accounts to the Server.
@@ -73,7 +73,7 @@ Use the following command to disable the Windows _Guest_ account:
 ```
 NET USER guest /ACTIVE:NO
 ```
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2015 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2015 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Setup SPNs](Setup-SPNs) | [Top](Setup-No-Windows-Global-Access) | [Setup Volume Labels](Setup-Volume-Labels) Next |
+| Previous [Setup Kerberos](Setup-Kerberos) | [Top](Setup-No-Windows-Global-Access) | [Setup Volume Labels](Setup-Volume-Labels) Next |
 --- | --- | ---
