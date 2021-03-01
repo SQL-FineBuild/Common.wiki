@@ -13,6 +13,12 @@ Details of the parameters used in the Role Files are given in [FineBuild Paramet
 
 | Item | Comment |
 --- | ---
+| | **Deployment Planning** |
+| Large Scale Deployment Overview | Overview of items needed for Large Scale deployment ||
+| [SQL Server Version and Edition](SQL-Server-Version-and-Edition) | Exploiting the best features of SQL Server |
+| [Scale Up and Scale Out](Scale-Up-and-Scale-Out) | Choosing Correct Architecture for Line of Business and Business Continuity |
+| [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) | Optimising SSAS and PowerBI CPU and Memory Use |
+| [Site SQL Files Folder](Site-SQL-Files-Folder) | |
 | | **Role Files** |
 | [Site Level Default Values](Site-Level-Default-Values) | Parameter values that should be applied to all SQL FineBuild installs |
 | [Workhorse Server Role](Workhorse-Server-Role) | Standard server role for deployment on high-end hardware |
