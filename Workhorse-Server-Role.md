@@ -24,13 +24,18 @@ REM Copyright FineBuild Team © 2014 - 2016.  Distributed under Ms-Pl License
 REM
 CALL "SQLProd.bat" %*       /Type:Full             ^
  /IAcceptLicenseTerms       /Edition:Enterprise    ^
+ /SiteRole:Workhorse                               ^
  /VolDataAs:L /VolLogAs:M   /VolBackupAS:J         ^
  /VolData:GF  /VolDataFS:F  /VolDataFT:F /VolLog:H ^
  /VolTemp:T   /VolTempLog:U /VolBackup:J           ^
  /SetupCmdShell:Yes /SetupRSExec:Yes    /SetupSQLTools:No /SetupJavaDBC:Yes ^
  /SetupBPE:Yes /VolBPE:T /BPEFile:400GB
 ```
-The role file contains all the parameters that define the role.  All servers built using this role will use Enterprise Edition of SQL Server.  If SQL2014 or above is installed, the BPE file will be created, otherwise these parameters will be ignored.
+The role file contains all the parameters that define the role
+
+* All servers built using this role will use Enterprise Edition of SQL Server
+* All servers built using this role will run the [AutoConfig Processing](AutoConfig-Processing) scripts in the _\Workhorse_ sub-folder
+* If SQL2014 or above is installed, the BPE file will be created, otherwise these parameters will be ignored
 
 ## Create Server File
 
@@ -72,7 +77,7 @@ The role file contains all the parameters that define the role.  All servers bui
 
 4) At run time add the _/AdminPassword:_ parameter to specify your password.  This will allow SQL FineBuild to log on automatically when it needs to perform a reboot.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Site Level Default Values](Site-Level-Default-Values) | [Top](Workhorse-Server-Role) | [Lightweight Server Role](Lightweight-Server-Role) Next |
 --- | --- | ---
