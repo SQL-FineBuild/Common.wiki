@@ -266,6 +266,8 @@ The following items perform the best-practice configuration of SQL Server.  The 
 | Configure Reporting Service Keep Alive | Keep RS alive for immediate use |
 | Configure Database Properties | Set standard properties for all databases |
 | Configure SQL Agent Job Corrections | Fix SQL Agent jobs set up by Microsoft to cope with a Cluster Install |
+| Configure Always-On Processes | Configure SQL FineBuild processes that support Always-On |
+| | **Miscellaneous Configuration** |
 | Configure SQL Server Menu Items | Set up Menu items for SQL Server components |
 | Configure Old Accounts | Remove Redundant SQL Server Accounts |
 | [AutoConfig Processing](AutoConfig-Processing) | Process AutoConfig scripts |
