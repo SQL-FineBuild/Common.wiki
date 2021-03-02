@@ -36,7 +36,11 @@ The cost of minimising RPO and RTO has declined greatly since 2015.  Prior to th
 
 The RTO can be similarly reduced, but the automation needed for a 5-second RTO is often found to get triggered by false positives.  Many organisations re-phrase the RTO to cover the time between making a management decision to invoke BCO and the time is is delivered.
 
-All options apart from [Single Server](*single-server) allow the data centres involved to act as Peers, and Best Practice recommends regular failover to an alternate data centre to confirm that BCO capabilities are working correctly.  However, care needs to be taken as operating the database tier at a different data centre to the application tier will cause unavoidable data transmission delays.  Some applications (eg SiteCore) can be very sensitive to performance delays and may not work as desired if the database tier and application tier are operating at different data centres.
+All options apart from [Single Server](*single-server) use SQL Server Always-On to allow the data centres involved to act as Peers, and Best Practice recommends regular failover to an alternate data centre to confirm that BCO capabilities are working correctly.  However, care needs to be taken as operating the database tier at a different data centre to the application tier will cause unavoidable data transmission delays.  Some applications (eg [SiteCore](https://www.sitecore.com/)) can be very sensitive to performance delays and may not work as desired if the database tier and application tier are operating at different data centres.
+
+
+Always-On processing can replicate all user databases but does not include the system databases of master, msdb and model.  SQL FineBuild provides a partial solution that uses the [dbatools](https://dbatools.io/) PowerShell objects that can be installed using [Install SQL PowerShell](Install-SQL-PowerShell) but this covers only the most common object types.  Each organisation should review _Configure Always-On Processes_ and develop any additional processes they may require.
+
 
 Each organisation will need to decide which option is best for them, and it is likely that different service tiers will use a different option.  If necessary an organisation should develop a solution specific to their requirements.
 
@@ -125,8 +129,6 @@ The key design points that allow this configuration to work are:
 
 Where an organisation needs only 8 to 12 cores to run a given tier of its database stack and wants the capabilities that Always-On offers, this option is possibly the best technical solution available.  It provides excellent reliability and availability including for BCO, but only one of the four cluster nodes can be processing workload at any one time.  A small organisation may fit all of its service tiers on to a single SQL instance.  For an 8 to 12 core server the overhead of using only 25% of available resources is something that can be tolerated, but higher core counts are best served using [Non-Clustered SQL with dAG](#non-clustered-sql-with-dag).
 
-Always-On processing can replicate all user databases but does not include the system databases of master, msdb and model.  SQL FineBuild provides a partial solution that uses the [dbatools](https://dbatools.io/) PowerShell objects that can be installed using [Install SQL PowerShell](Install-SQL-PowerShell) but thi scovers only the most common object types.  Each organisation should review _Configure Always-On Processes_ and develop any additional processes they may require.
-
 It is recommended to provision all cluster nodes as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
 * Live migration can be used to move a given Windows image to alternative hardware
@@ -185,8 +187,6 @@ The key design points that allow this configuration to work are:
 * Design patterns for optimising SSAS and PowerBI workload are given in [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) 
 
 Where an organisation needs 12 to 24 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  As well as providing excellent reliability and availability including for BCO, it allows two out of the four cluster nodes to be processing workload at any one time.  Because servers using this number of cores cost proportionally more than an 8-core server, the increase in utilisation gives a more cost-effective solution than [Clustered SQL with dAG](#clustered-sql-with-dag).  However, higher core counts are best served using [Windows Stretch Cluster](#windows-stretch-cluster).
-
-Always-On processing can replicate all user databases but does not include the system databases of master, msdb and model.  SQL FineBuild provides a partial solution that uses the [dbatools](https://dbatools.io/) PowerShell objects that can be installed using [Install SQL PowerShell](Install-SQL-PowerShell) but thi scovers only the most common object types.  Each organisation should review _Configure Always-On Processes_ and develop any additional processes they may require.
 
 It is recommended to provision all cluster nodes as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
@@ -248,8 +248,6 @@ The key design points that allow this configuration to work are:
 
 Where an organisation needs 24 to 48 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  The cost of provisioning servers of this capability is proportionally higher than servers of a lower core count, which demands a solution that allows all servers to be processing workload.  Additionally, there are now enough SQL cores licensed to provide a solution that allows all servers to be processing workload.  However, higher core counts are best served using the asymmetrical setup given in [Large Scale-Out Scenarios](#large-scale-out-scenarios).
 
-Always-On processing can replicate all user databases but does not include the system databases of master, msdb and model.  SQL FineBuild provides a partial solution that uses the [dbatools](https://dbatools.io/) PowerShell objects that can be installed using [Install SQL PowerShell](Install-SQL-PowerShell) but thi scovers only the most common object types.  Each organisation should review _Configure Always-On Processes_ and develop any additional processes they may require.
-
 It is recommended to provision all cluster nodes as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
 * Live migration can be used to move a given Windows image to alternative hardware
@@ -310,8 +308,6 @@ The key design points that allow this configuration to work are:
 Where an organisation needs 24 to 48 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  The key factor governing server core count is the number of cores needed to satisfy the write workload, and this gives an opportunity for an asymmetrical design for scaleout.  Where two datacentres are used to host the stretch cluster, then two SQL Server instances at each data centre must be sized to support the write workload, in order to provide resilience if one data center becomes unavailable.  However when three or more datacentres are used to host the stretch cluster, then only one SQL Server instance at each data centre needs to be sized to support the write workload, as a second write-capable server will be available at another data centre if one of the data centres becomes unavailable.  Aditional SQL Server instances at each data center need to be sized only large enoug hto support their portion of the read workload.
 
 It may be that the write workload becomes sufficiently large that the cost of multiple write-capable servers that are used only for read workload when they are not the primary write server becomes an issue.  In this situation database sharding should be used to allow the write workload to be distributed across multiple write-capable servers, which in turn decreases the size needed for each write-capable server.
-
-Always-On processing can replicate all user databases but does not include the system databases of master, msdb and model.  SQL FineBuild provides a partial solution that uses the [dbatools](https://dbatools.io/) PowerShell objects that can be installed using [Install SQL PowerShell](Install-SQL-PowerShell) but thi scovers only the most common object types.  Each organisation should review _Configure Always-On Processes_ and develop any additional processes they may require.
 
 It is recommended to provision all cluster nodes as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
