@@ -4,11 +4,12 @@
 This section contains the following:
 
 * [Service Account Overview](#service-account-overview)
-* [Legacy Service Accounts](#legacy-service-accounts)
 * [Managed Service Accounts](#managed-service-accounts)
-* [Prepare for gMSA Accounts](#prepare-for-gmsa-accounts)
-* [Plan gMSA Group Requirements](#plan-gmsa-group-requirements)
-* [Creating gMSA Accounts](#creating-gmsa-accounts)
+  * [Prepare for gMSA Accounts](#prepare-for-gmsa-accounts)
+  * [Plan gMSA Group Requirements](#plan-gmsa-group-requirements)
+  * [Creating gMSA Accounts](#creating-gmsa-accounts)
+  * [Post-Create Actions](#post-create-actions)
+* [Legacy Service Accounts](#legacy-service-accounts)
 
 ## Service Account Overview
 
@@ -37,23 +38,9 @@ SQL FineBuild can use either local or domain accounts for services.  For Windows
 
 _Note A:_ For SQL Server 2012 or above installed on Windows 2008 R2 or above, a Local Virtual Account will be used.
 
-## Legacy Service Accounts
+[Top](SQL-Service-Accounts)
 
-This covers the optimal type of account to use for SQL Server 2008 R2 and below, or any version of SQL Server running on Windows 2008 R2 or below.
-
-The optimum type of legacy Service Account is shown below:
-
-| Use | Location | Account Type |
---- | --- | ---
-| No remote queries | Workgroup | Local account or local Network Service |
-| Remote queries | Workgroup | Local Network Service |
-| No remote queries | Domain | Domain account or local Network Service |
-| Remote queries | Domain | Domain Account |
-| SQL Server Cluster | Domain | Domain Account |
-
-If Local Accounts or Domain Accounts are used, each SQL service should use a separate service account.  This is to avoid the risk of all services being compromised if the security of a single service account is breached.  Although it is not best practice, SQL FineBuild does support all services being installed using a single account if required.
-
-If you need to get an account created, follow your site standards to do this.  Typically, the process takes about 2 days to complete.  For accounts that have passwords, the supplied password should immediately be changed and recorded in the [DBA Password Store](DBA-Password-Store).  The password must comply with site standards for service accounts, but it is recommended that a strong password of at least 30 characters is used.
+---
 
 ## Managed Service Accounts
 This covers the optimal type of account to use for SQL Server 2012 and above when installed on Windows 2012 and above.
@@ -124,7 +111,8 @@ Example command:
 ```
 New-ADServiceAccount -Name ServGB_SQLDB_1$ -DNSHostName ServGB_SQLDB_1$.ROOT.local -PrincipalsAllowedToRetrieveManagedPassword ServGB_SQL -TrustedForDelegation $true -Description 'SQL DB'
 ```
-The advice seen on some pages that _Install-ADServiceAccount_ must be run on the server that will use the gMSA is obsolete as it applies only to Windows 2008 R2 simple managed service accounts and is not relevant for a gMSA.
+
+### Post-Create Actions
 
 After you have created the gMSA accounts there are post-requisites that must be completed.  SQL FineBuild will do these tasks automatically or you can perform them manually:
 
@@ -134,7 +122,32 @@ After you have created the gMSA accounts there are post-requisites that must be 
 
 * Reboot the servers in the group, because the group membership information is only read by the server at boot time
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+The advice seen on some pages that _Install-ADServiceAccount_ must be run on the server that will use the gMSA is obsolete as it applies only to Windows 2008 R2 simple managed service accounts and is not relevant for a gMSA.
+
+[Top](SQL-Service-Accounts)
+
+---
+
+## Legacy Service Accounts
+
+This covers the optimal type of account to use for SQL Server 2008 R2 and below, or any version of SQL Server running on Windows 2008 R2 or below.
+
+The optimum type of legacy Service Account is shown below:
+
+| Use | Location | Account Type |
+--- | --- | ---
+| No remote queries | Workgroup | Local account or local Network Service |
+| Remote queries | Workgroup | Local Network Service |
+| No remote queries | Domain | Domain account or local Network Service |
+| Remote queries | Domain | Domain Account |
+| SQL Server Cluster | Domain | Domain Account |
+
+If Local Accounts or Domain Accounts are used, each SQL service should use a separate service account.  This is to avoid the risk of all services being compromised if the security of a single service account is breached.  Although it is not best practice, SQL FineBuild does support all services being installed using a single account if required.
+
+If you need to get an account created, follow your site standards to do this.  Typically, the process takes about 2 days to complete.  For accounts that have passwords, the supplied password should immediately be changed and recorded in the [DBA Password Store](DBA-Password-Store).  The password must comply with site standards for service accounts, but it is recommended that a strong password of at least 30 characters is used.
+
+
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Software Install Account](Software-Install-Account) | [Top](SQL-Service-Accounts) | [SQL Server Proxy Accounts](SQL-Server-Proxy-Accounts) Next |
 --- | --- | ---
