@@ -5,7 +5,7 @@ Choosing when and how to Scale Up and to Scale Out are important decisions in op
 
 | Scenario | Description |
 --- | ---
-| [Single Server](*single-server) | Lowest possible cost for a small (4-core) SQL License |
+| [Single Server](#single-server) | Lowest possible cost for a small (4-core) SQL License |
 | [Clustered SQL with dAG](#clustered-sql-with-dag) | Entry-level low RTO for a 8-core SQL License |
 | [Non-Clustered SQL with dAG](#non-clustered-sql-with-dag) | Initial scale-out for a 16-core SQL License |
 | [Windows Stretch Cluster](#windows-stretch-cluster) | Expandible scale-out for a 32-core SQL License |
@@ -14,7 +14,7 @@ Choosing when and how to Scale Up and to Scale Out are important decisions in op
 The architectural options shown are intended to provide the best possible service to the business for the minimum cost, and how SQL FineBuild can deliver the SQL Server elements needed.
 
 * All scenarios are designed to minimise data loss and therfore have a low RPO
-* All options apart from [Single Server](*single-server) are designed to allow the shortest possible RTO
+* All options apart from [Single Server](#single-server) are designed to allow the shortest possible RTO
 * The best option to choose depends greatly on the number of cores the organisation needs to license
 * The options shown assume the workload has already been divided into Service Tiers, and that the option applies to a specific tier
 
@@ -69,7 +69,7 @@ The key design points that allow this configuration to work are:
 * The number of cores needed to be licensed must cover all write and all of of the combined workload for SQL read and SSAS, SSIS, PowerBI, etc
 * Design patterns for optimising SSAS and PowerBI workload are given in [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) 
 
-Where an organisation needs only 4 cores to run a given tier of its database stack and wants the capabilities that Always-On offers, this option is possibly the best technical solution available.  However the reliability and availability is limited, and Hyper-V replication is required to provide BCO capability.  Although it is possible to cluster Standard Edition to improve reliability, this is not possible with lower editions of SQL Server.  Where 8 or more cores are required to support the workload, this is  best served using [Clustered SQL with dAG](#clusterd-sql-with-dag).
+Where an organisation needs only 4 cores to run a given tier of its database stack and wants the capabilities that Always-On offers, this option is possibly the best technical solution available.  However the reliability and availability is limited, and Hyper-V replication is required to provide BCO capability.  Although it is possible to cluster Standard Edition to improve reliability, this is not possible with lower editions of SQL Server.  Where 8 or more cores are required to support the workload, this is  best served using [Clustered SQL with dAG](#clustered-sql-with-dag).
 
 It is recommended to provision all cluster nodes as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
@@ -123,7 +123,7 @@ The key design points that allow this configuration to work are:
 * The number of cores needed to be licensed must cover all write and all of of the combined workload for SQL read and SSAS, SSIS, PowerBI, etc
 * Design patterns for optimising SSAS and PowerBI workload are given in [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) 
 
-Where an organisation needs only 8 to 12 cores to run a given tier of its database stack and wants the capabilities that Always-On offers, this option is possibly the best technical solution available.  It provides excellent reliability and availability including for BCO, but only one of the four cluster nodes can be processing workload at any one time.  A small organisation may fit all of its service tiers on to a single SQL instance.  For an 8 to 12 core server the overhead of using only 25% of available resources is something that can be tolerated, but higher core counts are best served using [Non-Clustered SQL with dAG](#non-clusterd-sql-with-dag).
+Where an organisation needs only 8 to 12 cores to run a given tier of its database stack and wants the capabilities that Always-On offers, this option is possibly the best technical solution available.  It provides excellent reliability and availability including for BCO, but only one of the four cluster nodes can be processing workload at any one time.  A small organisation may fit all of its service tiers on to a single SQL instance.  For an 8 to 12 core server the overhead of using only 25% of available resources is something that can be tolerated, but higher core counts are best served using [Non-Clustered SQL with dAG](#non-clustered-sql-with-dag).
 
 Always-On processing can replicate all user databases but does not include the system databases of master, msdb and model.  SQL FineBuild provides a partial solution that uses the [dbatools](https://dbatools.io/) PowerShell objects that can be installed using [Install SQL PowerShell](Install-SQL-PowerShell) but thi scovers only the most common object types.  Each organisation should review _Configure Always-On Processes_ and develop any additional processes they may require.
 
@@ -184,7 +184,7 @@ The key design points that allow this configuration to work are:
 * The number of cores needed to be licensed for each node must cover all write and 50% of the combined workload for SQL read and SSAS, SSIS, PowerBI, etc
 * Design patterns for optimising SSAS and PowerBI workload are given in [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) 
 
-Where an organisation needs 12 to 24 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  As well as providing excellent reliability and availability including for BCO, it allows two out of the four cluster nodes to be processing workload at any one time.  Because servers using this number of cores cost proportionally more than an 8-core server, the increase in utilisation gives a more cost-effective solution than [Clustered SQL with dAG](#clusterd-sql-with-dag).  However, higher core counts are best served using [Windows Stretch Cluster](#windows-stretch-cluster).
+Where an organisation needs 12 to 24 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  As well as providing excellent reliability and availability including for BCO, it allows two out of the four cluster nodes to be processing workload at any one time.  Because servers using this number of cores cost proportionally more than an 8-core server, the increase in utilisation gives a more cost-effective solution than [Clustered SQL with dAG](#clustered-sql-with-dag).  However, higher core counts are best served using [Windows Stretch Cluster](#windows-stretch-cluster).
 
 Always-On processing can replicate all user databases but does not include the system databases of master, msdb and model.  SQL FineBuild provides a partial solution that uses the [dbatools](https://dbatools.io/) PowerShell objects that can be installed using [Install SQL PowerShell](Install-SQL-PowerShell) but thi scovers only the most common object types.  Each organisation should review _Configure Always-On Processes_ and develop any additional processes they may require.
 
