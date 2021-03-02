@@ -1,7 +1,24 @@
 | Previous [SQL Server Version and Edition](SQL-Server-Version-and-Edition) | [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) Next |
 --- | ---
 
-Choosing when and how to Scale Up and to Scale Out are important decisions in optimising the financial and computing resources devoted to the SQL Server estate.  This section gives advice on how to do this, taking into account the terms defined below:
+Choosing when and how to Scale Up and to Scale Out are important decisions in optimising the financial and computing resources devoted to the SQL Server estate.  This section gives advice on how to do this, using the following scenarios:
+
+| Scenario | Description |
+--- | ---
+| [Single Server](*single-server) | Lowest possible cost for a small (4-core) SQL License |
+| [Clustered SQL with dAG](#clustered-sql-with-dag) | Entry-level low RTO for a 8-core SQL License |
+| [Non-Clustered SQL with dAG](#non-clustered-sql-with-dag) | Initial scale-out for a 16-core SQL License |
+| [Windows Stretch Cluster](#windows-stretch-cluster) | Expandible scale-out for a 32-core SQL License |
+| [Large Scale-Out Scenarios](#large-scale-out-scenarios) | Expanded scale-out for an over 64-core SQL License | 
+
+The architectural options shown are intended to provide the best possible service to the business for the minimum cost, and how SQL FineBuild can deliver the SQL Server elements needed.
+
+* All scenarios are designed to minimise data loss and therfore have a low RPO
+* All options apart from [Single Server](*single-server) are designed to allow the shortest possible RTO
+* The best option to choose depends greatly on the number of cores the organisation needs to license
+* The options shown assume the workload has already been divided into Service Tiers, and that the option applies to a specific tier
+
+The following terms are used within this section:
 
 | Item | Description |
 --- | ---
@@ -13,27 +30,19 @@ Choosing when and how to Scale Up and to Scale Out are important decisions in op
 | Recovery Point Objective (RPO) | A measurement of time between a disruption event and the most recently available LoB data available at an alternative data centre.  This time difference is the amount of data loss that a business is willing to tolerate |
 | Recovery Time Objective (RTO) | The measurement of time between a disruption event and being able to continue LoB operations at an alternative data centre |
 | Service Level Agreement (SLA) | The 'contract' between the Technical Team and the Business Users on what level of service should be provided in various circumstances | 
-| Service Tiers | The relative importance to the Business of a given database and application.  Best Practice recommends that applications are grouped into Tiers (eg Gold, Silver, Bronze) with each tier having specific performance, RPO and RTO SLA objectives |
-
-The architectural options shown below are intended to provide the best possible service to the business for the minimum cost, and how SQL FineBuild can deliver the SQL Server elements needed.  Each organisation will need to decide which option is best for them, and if necessary use an option that is not detailed below.
+| Service Tiers | The relative importance to the Business of a given database and application.  Best Practice recommends that applications are grouped into Tiers (eg Gold, Silver, Bronze) with each tier having specific SLA objectives for performance, RPO and RTO |
 
 The cost of minimising RPO and RTO has declined greatly since 2015.  Prior to that the cost of a 5-second RPO could easily be 10 times that for a 5-minute RPO, and a 0.5 second RPO easily cost over 100 times that for a 5-minute RPO.  The capabilities of SQL Server Availability Groups from SQL 2016 onwards has changed this cost basis.  The latest SQL Server version can provide a RPO of under 0.5 seconds at a cost only perhaps twice that of a 5-minute RPO.  
 
 The RTO can be similarly reduced, but the automation needed for a 5-second RTO is often found to get triggered by false positives.  Many organisations re-phrase the RTO to cover the time between making a management decision to invoke BCO and the time is is delivered.
 
-The following scenarios are considered:
+All options apart from [Single Server](*single-server) allow the data centres involved to act as Peers, and Best Practice recommends regular failover to an alternate data centre to confirm that BCO capabilities are working correctly.  However, care needs to be taken as operating the database tier at a different data centre to the application tier will cause unavoidable data transmission delays.  Some applications (eg SiteCore) can be very sensitive to performance delays and may not work as desired if the database tier and application tier are operating at different data centres.
 
-* All scenarios are designed to minimise data loss and therfore have a low RPO
-* All options apart from [Single Server](*single-server) are designed to allow the shortest possible RTO
-* The best option to choose depends greatly on the number of cores the organisation needs to license
+Each organisation will need to decide which option is best for them, and it is likely that different service tiers will use a different option.  If necessary an organisation should develop a solution specific to their requirements.
 
-| Scenario | Description |
---- | ---
-| [Single Server](*single-server) | Lowest possible cost for a small (4-core) SQL License |
-| [Clustered SQL with dAG](#clusterd-sql-with-dag) | Entry-level low RTO for a 8-core SQL License |
-| [Non-Clustered SQL with dAG](#non-clusterd-sql-with-dag) | Initial scale-out for a 16-core SQL License |
-| [Windows Stretch Cluster](#windows-stretch-cluster) | Expandible scale-out for a 32-core SQL License |
-| [Large Scale-Out Scenarios](#large-scale-out-scenarios) | Expanded scale-out for an over 64-core SQL License | 
+[Top](Scale-Up-and-Scale-Out)
+
+---
 
 ## Single Server
 
@@ -96,6 +105,7 @@ This option provides the entry-level build for a low RTO.  It makes use of separ
 * Hyper-V replication can optionally provide an additional layer of protection
 * Best suited to a 8-core to 12-core SQL License
 * Deployed as a totally symmetrical configuration across two data centres, with each Windows Cluster running Active/Passive and the two clusters joined by the Active/Passive dAG
+* The option design facilitates keeping to license restrictions by allowing only a single SQL instance to host a workload at any one time
 * Advantage: High level of resilience and availability, data centres can act as Peers
 * Disadvantage: 75% of SQL Server capacity not useable
 
@@ -113,7 +123,7 @@ The key design points that allow this configuration to work are:
 * The number of cores needed to be licensed must cover all write and all of of the combined workload for SQL read and SSAS, SSIS, PowerBI, etc
 * Design patterns for optimising SSAS and PowerBI workload are given in [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) 
 
-Where an organisation needs only 8 to 12 cores to run a given tier of its database stack and wants the capabilities that Always-On offers, this option is possibly the best technical solution available.  It provides excellent reliability and availability including for BCO, but only one of the four cluster nodes can be processing workload at any one time.  For an 8 to 12 core server the overhead of using only 25% of available resources is something that can be tolerated, but higher core counts are best served using [Non-Clustered SQL with dAG](#non-clusterd-sql-with-dag).
+Where an organisation needs only 8 to 12 cores to run a given tier of its database stack and wants the capabilities that Always-On offers, this option is possibly the best technical solution available.  It provides excellent reliability and availability including for BCO, but only one of the four cluster nodes can be processing workload at any one time.  A small organisation may fit all of its service tiers on to a single SQL instance.  For an 8 to 12 core server the overhead of using only 25% of available resources is something that can be tolerated, but higher core counts are best served using [Non-Clustered SQL with dAG](#non-clusterd-sql-with-dag).
 
 Always-On processing can replicate all user databases but does not include the system databases of master, msdb and model.  SQL FineBuild provides a partial solution that uses the [dbatools](https://dbatools.io/) PowerShell objects that can be installed using [Install SQL PowerShell](Install-SQL-PowerShell) but thi scovers only the most common object types.  Each organisation should review _Configure Always-On Processes_ and develop any additional processes they may require.
 
@@ -156,6 +166,7 @@ This option provides the first-level of scale out as server cores increase.  It 
 * Hyper-V replication can optionally provide an additional layer of protection
 * Best suited to a 12-core to 24-core SQL License deployed
 * Deployed as a totally symmetrical configuration across two data centres, with each Windows cluster running Active/Active and the two clusters joined by the Active/Passive dAG
+* The option design facilitates keeping to license restrictions by allowing only two SQL instances to host a workload at any one time
 * Advantage: High level of resilience and availability, data centres can act as Peers
 * Disadvantage: 50% of SQL Server capacity not useable
 
@@ -217,6 +228,7 @@ This option makes use of a single Windows Clusters with nodes defined at all dat
 * Hyper-V replication can optionally provide an additional layer of protection
 * Best suited to a 24-core to 48-core SQL License
 * Deployed as a totally symmetrical configuration deployed across multiple data centres, with all Windows cluster nodes running Active/Active and available to run workload
+* The option design facilitates keeping to license restrictions by allowing all SQL instances to host a workload at all times
 * Advantage: Highest level of resilience and availability, data centres can act as Peers
 * Advantage: Uses 100% of SQL Server capacity
 
@@ -243,7 +255,6 @@ It is recommended to provision all cluster nodes as Hyper-V guests (other hyperv
 * Live migration can be used to move a given Windows image to alternative hardware
 * Hyper-V replication can maintain a backup copy of the server image where the host runs Windows 2019 Standard Edition
 * Hyper-V replication can maintain a backup copy of the server image plus all data stored on SSAS shared disks where the host runs Windows 2019 Datacentre Edition and shared disks are defined as _VHD Sets_
-
 
 ### Windows Stretch Cluster FineBuild Parameters
 
@@ -278,6 +289,7 @@ This option makes use of a single Windows Clusters with nodes defined at all dat
 * Hyper-V replication can optionally provide an additional layer of protection
 * Best suited to an over 48-core SQL License
 * Deployed as an asymmetrical configuration deployed across multiple data centres, with all Windows cluster nodes running Active/Active and available to run workload
+* The option design facilitates keeping to license restrictions by allowing all SQL instances to host a workload at all times
 * Advantage: Highest level of resilience and availability, data centres can act as Peers
 * Advantage: Uses 100% of SQL Server capacity
 
