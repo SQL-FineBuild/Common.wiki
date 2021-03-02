@@ -1,6 +1,22 @@
 | Previous [xp_cmdshell Proxy Account](xp_cmdshell-Proxy-Account) | [Change Proxy Account Password](Change-Proxy-Account-Password) Next |
 --- | ---
 
+This section contains the following items:
+
+* [SQL Agent Proxy Overview](#sql-agent-proxy-overview)
+* [SQL Agent Proxy Planning](#sql-agent-proxy-planning)
+  * [Recommended Approach](#recommended-approach)
+  * [Alternative Approaches](#alternative-approaches)
+* [SQL Agent Proxy Creation](#sql-agent-proxy-creation)
+  * [Create the SQL Agent Job Proxy Credential](#create-the-sql-agent-job-proxy-credential)
+  * [Associate Proxy with SQL Agent Subsystem](#associate-proxy-with-sql-agent-subsystem)
+  * [Add Additional SQL Agent Subsystems to Proxy](#add-additional-sql-agent-subsystems-to-proxy)
+  * [Authorise Job Owner account to use Proxy](#authorise-job-owner-account-to-use-proxy)
+* [SQL Agent Proxy Use](#sql-agent-proxy-use)
+  * [Associate Proxy with Job Steps](#associate-proxy-with-job-steps)
+
+## SQL Agent Proxy Overview
+
 The SQL Agent Proxy accounts allow users _without_ sysadmin authority to own and run SQL Agent jobs.  
 
 The SQL Agent contains a number of subsystems, each one dedicated to a particular type of work.  A proxy account is required in order for an account without sysadmin authority to use these subsystems.
@@ -11,24 +27,19 @@ In practice, it is rare to create SQL Agent proxies before the server is handed 
 * A _SQL Agent Subsystem_ is the process that performs a particular type of work, such as running SSIS packages, etc
 * A _Proxy_ is the authority used to access the Subsystem
 
-## Recommended Approach
+[Top](SQL-Agent-Job-Proxy-Accounts)
+
+---
+
+## SQL Agent Proxy Planning
+
+### Recommended Approach
 
 The recommended approach is to configure one or more Proxies for each application that needs to run SQL Agent jobs.  Each Proxy would be a separate Windows account, and each account would be given the rights (file access, etc) needed for its tasks.
 
 The account used for the Proxy should not have any _Administrator_ rights within Windows, and should not have _sysadmin_ rights within SQL Server.  This will allow application jobs to be run with a low privilege account, and will encapsulate all the authorities needed for the job within a single account.
 
-There are four steps needed to prepare a SQL Agent Job Proxy for use:
-* [Create the SQL Agent Job Proxy Credential](#create-the-sql-agent-job-proxy-credential)  
-* [Associate Proxy with SQL Agent Subsystem](#associate-proxy-with-sql-agent-subsystem)
-* [Add Additional SQL Agent Subsystems to Proxy](#add-additional-sql-agent-subsystems-to-proxy)
-* [Authorise Job Owner account to use Proxy](#authorise-job-owner-account-to-use-proxy)
-
-The Proxy can then be used in jobs as described below:
-* [Associate Proxy with Job Steps](#associate-proxy-with-job-steps)
-
-[Top](SQL-Agent-Job-Proxy-Accounts)
-
-## Alternative Approaches
+### Alternative Approaches
 
 * Using _xp_cmdshell_ Proxy for all SQL Agent Proxies
 
@@ -44,13 +55,15 @@ The Proxy can then be used in jobs as described below:
 
   It would also fragment the authorities required by a given job, again leading to problems keeping track of the authorities needed
 
-*  The recommended approach is the most secure method of dealing with SQL Agent proxies
+* The recommended approach is the most secure method of dealing with SQL Agent proxies
 
 [Top](SQL-Agent-Job-Proxy-Accounts)
 
 ----
 
-## Create the SQL Agent Job Proxy Credential
+## SQL Agent Proxy Creation
+
+### Create the SQL Agent Job Proxy Credential
 
 The first step is to create a Credential for the SQL Agent Job Proxy.
 
@@ -84,7 +97,7 @@ A credential links the Proxy account to a Windows account.  The Windows account 
 
 [Top](SQL-Agent-Job-Proxy-Accounts)
 
-## Create the SQL Agent Job Proxy
+### Create the SQL Agent Job Proxy
 
 The next stage is to create the SQL Agent account for the Proxy and link it to the Credential.  The processing in this section can be performed using the _spCreateAgentProxy_ stored procedure.
 
@@ -124,7 +137,7 @@ The next stage is to create the SQL Agent account for the Proxy and link it to t
 
 [Top](SQL-Agent-Job-Proxy-Accounts)
 
-## Associate Proxy with SQL Agent Subsystem
+### Associate Proxy with SQL Agent Subsystem
 
 The next stage is to associate the Proxy with an SQL Agent subsystem.  It is this association that creates the required proxies.  
 
@@ -168,7 +181,7 @@ The next stage is to associate the Proxy with an SQL Agent subsystem.  It is thi
 
 [Top](SQL-Agent-Job-Proxy-Accounts)
 
-## Add Additional SQL Agent Subsystems to Proxy
+### Add Additional SQL Agent Subsystems to Proxy
 
 It may be that the Proxy needs to be added to multiple Subsystems, either at the time of creating the Proxy or at a later date
 
@@ -186,28 +199,30 @@ The quickest way to add additional SQL Agent subsystems to an existing proxy is 
 
 [Top](SQL-Agent-Job-Proxy-Accounts)
 
-## Authorise Job Owner account to use Proxy
+### Authorise Job Owner account to use Proxy
 
 The Job Owner account and the Proxy are two separate entities within SQL Server.  The Job Owner account must be authorised to use the Proxy.
 
-Run the following SQL statement within SSMS:
+1) Run the following SQL statement within SSMS:
 
-```
-EXEC msdb.dbo.sp_grant_login_to_proxy @proxy_name=N'APPHelpDesk_SQLJobs', @login_name=N'ROOT\APPHelpDesk_SQLJobs'
-```
-Setup of the SQL Agent Job Proxy account is complete.  SQL Server Management Studio can now be closed
-
+   ```
+   EXEC msdb.dbo.sp_grant_login_to_proxy @proxy_name=N'APPHelpDesk_SQLJobs', @login_name=N'ROOT\APPHelpDesk_SQLJobs'
+   ```
+The setup of the SQL Agent Job Proxy account is now complete.  SQL Server Management Studio can now be closed
 
 [Top](SQL-Agent-Job-Proxy-Accounts)
 
-----
+---
 
-## Associate Proxy with Job Steps
+## SQL Agent Proxy Use
+
+The Proxy can then be used in jobs as described below:
+
+### Associate Proxy with Job Steps
 
 The proxy now needs to be associated with the required job steps.  This will ensure that steps in the jobs owned by that account run with a predictable and consistent security profile
 
 The only exception to the Proxy authority is if a job step runs the _xp_cmdshell_ routine.  In this case the command run by _xp_cmdshell_ will use the _CmdExec_ proxy authorities
-
 
 1) Either create a new SQL Agent job or edit an existing one
 
@@ -231,9 +246,7 @@ The only exception to the Proxy authority is if a job step runs the _xp_cmdshell
 
 SQL Server Management Studio can now be closed
 
-[Top](SQL-Agent-Job-Proxy-Accounts)
-
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [xp_cmdshell Proxy Account](xp_cmdshell-Proxy-Account) | [Top](SQL-Agent-Job-Proxy-Accounts) | [Change Proxy Account Password](Change-Proxy-Account-Password) Next |
 --- | --- | ---
