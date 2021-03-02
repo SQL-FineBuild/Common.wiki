@@ -8,7 +8,7 @@ Choosing when and how to Scale Up and to Scale Out are important decisions in op
 | [Single Server](#single-server) | Lowest possible cost for a small (4-core) SQL License |
 | [Clustered SQL with dAG](#clustered-sql-with-dag) | Entry-level low RTO for a 8-core SQL License |
 | [Non-Clustered SQL with dAG](#non-clustered-sql-with-dag) | Initial scale-out for a 16-core SQL License |
-| [Windows Stretch Cluster](#windows-stretch-cluster) | Expandible scale-out for a 32-core SQL License |
+| [Windows Stretch Cluster](#windows-stretch-cluster) | Expandable scale-out for a 32-core SQL License |
 | [Large Scale-Out Scenarios](#large-scale-out-scenarios) | Expanded scale-out for an over 64-core SQL License | 
 
 The architectural options shown are intended to provide the best possible service to the business for the minimum cost, and how SQL FineBuild can deliver the SQL Server elements needed.
