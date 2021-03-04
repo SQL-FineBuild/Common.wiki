@@ -18,7 +18,7 @@ There are a number of ways in which SSAS and PowerBI can be used within an organ
 | | | **PowerBI Desktop Use**
 | [PowerBI with Live Connect to SSAS](#powerbi-with-live-connect-to-ssas) | **Yes** |  Provides fast query performance and startup with minimal resource use but has some design restrictions |
 | [PowerBI with Imported Data](#powerbi-with-imported-data) | No | Provides fast query performance but can be slow to start and maximises dedicated resource use |
-| [PowerBI with Direct Connect to SQL DB](#powerbi-with-direct-connect-to-sql-db) | No |  Probably the slowest and most restrictive way to use PowerBI |
+| [PowerBI with Direct Connect to SQL DB](#powerbi-with-direct-connect-to-sql-db) | No |  Provides fast query performance at the expense of limited design capabilities |
 
 SQL FineBuild provides the following parameters to cap the amount of memory that can be used:
 
@@ -71,7 +71,12 @@ This option provides an abstraction layer to tailor data presentation to the nee
 
 Characteristics of this option:
 
-* TBC
+* Allows the creation of report-specific data relationships
+* Allows hard-coding of critical key values for data retrieval
+* Allows end-user report building on top of a specific perspectives
+* Allows row-level security to be baked in to a perspective via views at the data mart level
+* Advantage: Provides layer of abstraction between Data Mart and PowerBI Visualisation
+* Disadvantage: Requires staff familiar with Perspectives to take best advantage of this feature
 
 [Top](SSAS-and-PowerBI-Optimisation)
 
@@ -130,12 +135,16 @@ Characteristics of this option:
 
 ## PowerBI with Live Connect to SSAS
 
-This option rovides fast query performance and startup with minimal resource use but has some design restrictions.
+This option provides fast query performance and startup with minimal resource use but has some design restrictions.
 
 Characteristics of this option:
 
 * Causes PowerBI to pass all data queries through to the underlying data store
-* TBC
+* Allows underlying SSAS Model to be refreshed with no need to process a data refresh
+* When coupled with columnstore indexing in the data mart, gives performance comparable to imported data
+* Advantage: Requires minimal memory and data storage to support a Visualisation
+* Disadvantage: Calculated columns have to be pushed down into the data mart layer
+* Disadvantage: Multi-column joins have to be resolved as compound columns in the data mart layer 
 
 [Top](SSAS-and-PowerBI-Optimisation)
 
@@ -147,7 +156,11 @@ This option provides fast query performance but can be slow to start and maximis
 
 Characteristics of this option:
 
-* TBC
+* Causes PowerBI to import all data into the internal SSAS instance
+* Start-up time can be slow while data import processes
+* Performance after start-up is comparable to Live Connect on top of columnstore data mart
+* Advantage: Allows calculated columns and multi-column joins at the visualisation layer
+* Disadvantage: Requires more memory and disk storage than any other use of PowerBI
 
 [Top](SSAS-and-PowerBI-Optimisation)
 
@@ -155,10 +168,11 @@ Characteristics of this option:
 
 ## PowerBI with Direct Connect to SQL DB
 
-This option probably the slowest and most restrictive way to use PowerBI.
+This option provides fast query performance at the expense of limited design capabilities.
 
 Characteristics of this option:
 
+* Causes PowerBI to pass all data queries through to the underlying data store
 * TBC
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
