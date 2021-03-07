@@ -14,7 +14,7 @@ Choosing when and how to Scale Up and to Scale Out are important decisions in op
 The architectural options shown are intended to provide the best possible service to the business for the minimum cost, and show how SQL FineBuild can deliver the SQL Server elements needed.
 
 * All scenarios are designed to minimise data loss and therfore have a low RPO
-* All options apart from [Single Server](#single-server) are designed to allow the shortest possible RTO
+* All options apart from [Single Server](#single-server) are designed to allow the shortest possible RTO by using Always On capability
 * The best option to choose depends greatly on the number of cores the organisation needs to license
 * The options shown assume the workload has already been divided into Service Tiers, and that the option applies to a specific tier
 
@@ -36,12 +36,6 @@ The cost of minimising RPO and RTO has declined greatly since 2015.  Prior to th
 
 The RTO can be similarly reduced, but the automation needed for even a 5-second RTO is often found to get triggered by false positives.  Many organisations re-phrase the RTO to cover the time between making a management decision to invoke BCO and the time is is delivered.
 
-The following applies to all options except for [Single Server](*single-server):
-
-> All options apart from [Single Server](*single-server) use SQL Server Always-On to allow the data centres involved to act as Peers, and Best Practice recommends regular failover to an alternate data centre to confirm that BCO capabilities are working correctly.  However, care needs to be taken as operating the database tier at a different data centre to the application tier will cause unavoidable data transmission delays.  Some applications (eg [Sitecore](https://www.sitecore.com/)) can be very sensitive to performance delays and may not work as desired if the database tier and application tier are operating at different data centres.
-
-> Always-On processing can replicate all user databases but does not include the system databases of master, msdb and model.  SQL FineBuild provides a partial solution that uses the [dbatools](https://dbatools.io/) PowerShell objects that can be installed using [Install SQL PowerShell](Install-SQL-PowerShell) but this covers only the most common object types.  Each organisation should review _Configure Always-On Processes_ and develop any additional routines they may require.
-
 Each organisation will need to decide which option is best for them, and it is likely that different service tiers will use a different option.  If necessary an organisation should develop a solution specific to their requirements.
 
 [Top](Scale-Up-and-Scale-Out)
@@ -60,7 +54,7 @@ This option provides BCO capability at the lowest cost, but it also has the most
 * Disadvantage: Limited resilience and availability, difficult to use data centres as Peers
 * Advantage: Uses 100% of SQL Server capacity
 
-### Single Server FineBuild Configuration Details
+### Single Server Configuration Details
 
 The following diagram shows details of this configuration:
 
@@ -113,9 +107,9 @@ This option provides the entry-level build for a low RTO.  It makes use of separ
 * Advantage: High level of resilience and availability, data centres can act as Peers
 * Disadvantage: 75% of SQL Server capacity not useable
 
-### Clustered SQL with dAG FineBuild Configuration Details
+### Clustered SQL with dAG Configuration Details
 
-The following diagram shows details of this configuration:
+The following diagram shows details of this configuration.  It is important to also review [SQL FineBuild Always On Overview](SQL-FineBuild-Always-On-Overview):
 
 [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/LargeScaleDeployment/ScaleUpandScaleOut/ClusteredSQLdAG.png|alt=Clustered SQL with dAG Architecture]]
 
@@ -172,9 +166,9 @@ This option provides the first-level of scale out as server cores increase.  It 
 * Advantage: High level of resilience and availability, data centres can act as Peers
 * Disadvantage: 50% of SQL Server capacity not useable
 
-### Non-Clustered SQL with dAG FineBuild Configuration Details
+### Non-Clustered SQL with dAG Configuration Details
 
-The following diagram shows details of this configuration:
+The following diagram shows details of this configuration.  It is important to also review [SQL FineBuild Always On Overview](SQL-FineBuild-Always-On-Overview):
 
 [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/LargeScaleDeployment/ScaleUpandScaleOut/NonClusteredSQLdAG.png|alt=Non-Clustered SQL with dAG Architecture]]
 
@@ -232,9 +226,9 @@ This option makes use of a single Windows Clusters with nodes defined at all dat
 * Advantage: Highest level of resilience and availability, data centres can act as Peers
 * Advantage: Uses 100% of SQL Server capacity
 
-### Windows Stretch Cluster FineBuild Configuration Details
+### Windows Stretch Cluster Configuration Details
 
-The following diagram shows details of this configuration:
+The following diagram shows details of this configuration.  It is important to also review [SQL FineBuild Always On Overview](SQL-FineBuild-Always-On-Overview):
 
 [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/LargeScaleDeployment/ScaleUpandScaleOut/StretchCluster.png|alt=Stretch Cluster Architecture]]
 
@@ -291,9 +285,9 @@ This option makes use of a single Windows Clusters with nodes defined at all dat
 * Advantage: Highest level of resilience and availability, data centres can act as Peers
 * Advantage: Uses 100% of SQL Server capacity
 
-### Large Scale-Out Scenarios FineBuild Configuration Details
+### Large Scale-Out Scenarios Configuration Details
 
-The following diagram shows details of this configuration:
+The following diagram shows details of this configuration.  It is important to also review [SQL FineBuild Always On Overview](SQL-FineBuild-Always-On-Overview):
 
 [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/Overview/AdvancedFeatures/LargeScaleDeployment/ScaleUpandScaleOut/LargeScaleOut.png|alt=Large Scale-Out Architecture]]
 
@@ -305,7 +299,7 @@ The key design points that allow this configuration to work are:
 * The number of cores needed to be licensed for each node must cover all write and the relevant portion of the combined workload for SQL read and SSAS, SSIS, PowerBI, etc, plus some servers also need to have additional licences to cover the write workload
 * Design patterns for optimising SSAS and PowerBI workload are given in [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) 
 
-Where an organisation needs 24 to 48 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  The key factor governing server core count is the number of cores needed to satisfy the write workload, and this gives an opportunity for an asymmetrical design for scaleout.  Where two datacentres are used to host the stretch cluster, then two SQL Server instances at each data centre must be sized to support the write workload, in order to provide resilience if one data center becomes unavailable.  However when three or more datacentres are used to host the stretch cluster, then only one SQL Server instance at each data centre needs to be sized to support the write workload, as a second write-capable server will be available at another data centre if one of the data centres becomes unavailable.  Aditional SQL Server instances at each data center need to be sized only large enoug hto support their portion of the read workload.
+Where an organisation needs 24 to 48 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  The key factor governing server core count is the number of cores needed to satisfy the write workload, and this gives an opportunity for an asymmetrical design for scaleout.  Where two datacentres are used to host the stretch cluster, then two SQL Server instances at each data centre must be sized to support the write workload, in order to provide resilience if one data center becomes unavailable.  However when three or more datacentres are used to host the stretch cluster, then only one SQL Server instance at each data centre needs to be sized to support the write workload, as a second write-capable server will be available at another data centre if one of the data centres becomes unavailable.  Aditional SQL Server instances at each data center need to be sized only large enough to support their portion of the read workload.
 
 It may be that the write workload becomes sufficiently large that the cost of multiple write-capable servers that are used only for read workload when they are not the primary write server becomes an issue.  In this situation database sharding should be used to allow the write workload to be distributed across multiple write-capable servers, which in turn decreases the size needed for each write-capable server.
 
