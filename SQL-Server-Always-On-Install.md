@@ -10,8 +10,7 @@ The SQL FineBuild Always On Install process consists of the following:
 | Item | Comment |
 --- | ---
 | | **Always On Planning** |
-| SQL FineBuild Always On Overview | Overview of the SQL FineBuild Always On Install process |
-| Business Continuity Planning | Exploiting Standard and Distributed Availability Groups for Business Continuity |
+| [SQL FineBuild Always On Overview](SQL-FineBuild-Always-On-Overview) | Overview of the SQL FineBuild Always On Install process |
 | Always On Naming Convention | Naming convention for SQL FineBuild Always On items |
 | Listener IP Address Allocation | Assignment of IP Addresses to SQL Availability Group Listener |
 | | **Always On Installation** |
