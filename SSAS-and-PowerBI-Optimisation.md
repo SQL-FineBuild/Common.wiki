@@ -6,7 +6,7 @@ SQL Server Analysis Services (SSAS) ands PowerBI Server are important components
 There are a number of ways in which SSAS and PowerBI can be used within an organisation.  The main methods of operation are shown below, along with their advantages and disadvantages.  The recommended approach is shown in the _Optimal_ column:
 
 | Item | Optimal | Description |
---- | --- | ---
+ :--- | :---: | :---
 | | | **SSAS Use** |
 | [SSAS Tabular Mode with Live Connect](#ssas-tabular-mode-with-live-connect) | **Yes** | Combination of Live Connect and Columnstore Indexing provides fast query performance with minimal resource use |
 | [SSAS Tabular Mode with Imported Data](#ssas-tabular-mode-with-imported-data) | No | Provides fast query performance but requires dedicated resource use |
@@ -75,7 +75,7 @@ Characteristics of this option:
 * Allows hard-coding of critical key values for data retrieval
 * Allows end-user report building on top of a specific perspectives
 * Allows row-level security to be baked in to a perspective via views at the data mart level
-* Advantage: Provides layer of abstraction between Data Mart and PowerBI Visualisation
+* Advantage: Provides layer of abstraction between Data Mart and PowerBI Visualisation allowing re-use of defined objects
 * Disadvantage: Requires staff familiar with Perspectives to take best advantage of this feature
 
 [Top](SSAS-and-PowerBI-Optimisation)
@@ -129,6 +129,32 @@ Characteristics of this option:
 * Advantage: Swapping Blue and Green databases typically takes less than 2 seconds, resulting in minimal user disruption
 * Disadvantage: Requires disk resource to hold both the Blue and Green copies of the database
 
+Usage Details
+
+A suggested workflow that takes advantage of Blue/Green deployment is given below:
+
+1) SSAS is operating normally, with all queries targeted to the [DataMart.Green] database
+
+2) Take Snapshot of source OLTP databases, to provide stable base for subsequent ETL
+
+   If a database does not contain a memory-optimised file group, then all file groups and files can be included in the snapshot
+
+   If a database does contain a memory-optimised file group it can be the subject of a snapshopt, but the memory-optimised file group cannot be included in the snapshot
+
+3) Perform ETL processes, writing output to [DataMart.Blue] database
+
+4) Drop Snapshot of OLTP databases
+
+5) At time of Deployment, run the following script:
+   ```
+   ALTER DATABASE [DataMart.Blue]  SET OFFLINE WITH ROLLBACK IMMEDIATE; 
+   ALTER DATABASE [DataMart.Green] SET OFFLINE WITH ROLLBACK IMMEDIATE; -- SSAS unable to access DataMart
+   ALTER DATABASE [DataMart.Green] MODIFY NAME = [DataMart.Red];
+   ALTER DATABASE [DataMart.Blue]  MODIFY NAME = [DataMart.Green]; 
+   ALTER DATABASE [DataMart.Green] SET ONLINE;                          -- SSAS now operating normally again
+   ALTER DATABASE [DataMart.Red]   MODIFY NAME = [DataMart.Blue];
+   ALTER DATABASE [DataMart.Blue]  SET ONLINE;
+   ```
 [Top](SSAS-and-PowerBI-Optimisation)
 
 ---
@@ -173,7 +199,10 @@ This option provides fast query performance at the expense of limited design cap
 Characteristics of this option:
 
 * Causes PowerBI to pass all data queries through to the underlying data store
-* TBC
+* When coupled with columnstore indexing in the data mart, gives performance comparable to imported data
+* Advantage: Requires minimal memory and data storage to support a Visualisation
+* Disadvantage: All relationships, etc contained within the perspective, no opportunity for re-use
+* Disadvantage: Only a sub-set of PowerBI features can be used
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
