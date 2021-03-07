@@ -8,6 +8,8 @@ FineBuild supports installing Always On for SQL Server 2012 and above, including
 * [SQL FineBuild Always On Configuration](#sql-finebuild-always-on-configuration)
 * [Always On Operation](#always-on-operation)
 
+A suggested architecture for making use of Always On is given at [Scale Up and Scale Out](Scale-Up-and-Scale-Out).
+
 [Top](SQL-FineBuild-Always-On-Overview)
 
 ---
