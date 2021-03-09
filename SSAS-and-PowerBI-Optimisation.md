@@ -147,13 +147,13 @@ A suggested workflow that takes advantage of Blue/Green deployment is given belo
 
 5) At time of Deployment, run the following script:
    ```
-   ALTER DATABASE [DataMart.Blue]  SET OFFLINE WITH ROLLBACK IMMEDIATE; 
-   ALTER DATABASE [DataMart.Green] SET OFFLINE WITH ROLLBACK IMMEDIATE; -- SSAS unable to access DataMart
+   ALTER DATABASE [DataMart.Blue]  SET SINGLE_USER WITH ROLLBACK IMMEDIATE; 
+   ALTER DATABASE [DataMart.Green] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; -- SSAS unable to access DataMart
    ALTER DATABASE [DataMart.Green] MODIFY NAME = [DataMart.Red];
    ALTER DATABASE [DataMart.Blue]  MODIFY NAME = [DataMart.Green]; 
-   ALTER DATABASE [DataMart.Green] SET ONLINE;                          -- SSAS now operating normally again
+   ALTER DATABASE [DataMart.Green] SET MULTI_USER;                          -- SSAS now operating normally again
    ALTER DATABASE [DataMart.Red]   MODIFY NAME = [DataMart.Blue];
-   ALTER DATABASE [DataMart.Blue]  SET ONLINE;
+   ALTER DATABASE [DataMart.Blue]  SET MULTI_USER;
    ```
 [Top](SSAS-and-PowerBI-Optimisation)
 
