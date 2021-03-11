@@ -1,11 +1,11 @@
-| Previous Install Windows 2012 R2 KB2919355 | [Manual Install](#manual-windows-2012-r2-kb3090973-install) | [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) Next |
+| Previous [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355) | [Manual Install](#manual-windows-2012-r2-kb3090973-install) | [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) Next |
 --- | --- | ---
 
 FineBuild can install Windows 2012 R2 KB3090973 MSDTC Fix as part of the SQL Server install process.
 
 The KB3090973 fix allows Windows 2012 R2 to connect SQL Server to MSDTC after an Availability Group or a Windows Cluster failover.
 
-The table below shows when you need to download this fix.
+The table below shows when you need to download this fix:
 
 | Operating system | SQL Server Version | Express Edition | Other Editions |
 --- | --- | --- | ---
@@ -15,9 +15,9 @@ The table below shows when you need to download this fix.
 
 If you need to do a download, then choose the correct process for your operating system.:
 
-[Windows 2016 or above](#download-for-windows-2016-or-above)
-[Windows 2012 R2](#download-for-windows-2012-r2)
-[Windows 2012 or below](#download-for-windows-2012-or-below)
+* [Windows 2016 or above](#download-for-windows-2016-or-above)
+* [Windows 2012 R2](#download-for-windows-2012-r2)
+* [Windows 2012 or below](#download-for-windows-2012-or-below)
 
 ### Download for Windows 2016 or above
 
@@ -43,9 +43,9 @@ Download the KB3090973 fix from the location below and put it in to the _Additio
 
 This covers Windows 2012 and Windows 8, plus all older operating systems
 
-The KB3090973 fix does not appear to be needed for Windows 2012.  No download or install is needed.
+The KB3090973 fix is not available for Windows 2012 or older operation systems.  No download or install is possible.
 
-The KB3090973 fix is not available for older operation systems.  No download or install is possible.
+---
 
 ## FineBuild Windows 2012 R2 KB3090973 Install
 
@@ -53,7 +53,7 @@ Automated silent installation of Windows 2012 R2 KB3090973 is performed by Proce
 
 | SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
  --- | --- | :---: | :---: | :---:
-| SQL2019 | /SetupKB3090973: | Yes | Yes | N/A |
+| SQL2019 | /SetupKB3090973: | N/A | N/A | N/A |
 | SQL2017 | /SetupKB3090973: | Yes | Yes | N/A |
 | SQL2016 | /SetupKB3090973: | Yes | Yes | N/A |
 | SQL2014 | /SetupKB3090973: | Yes | Yes | N/A |
@@ -107,5 +107,5 @@ The following steps show what you would have to do to Setup Windows 2012 R2 KB30
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2016 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous Install Windows 2012 R2 KB2919355 | [Top](Install-Windows-2012-R2-KB3090973) | [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) Next |
+| Previous [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355) | [Top](Install-Windows-2012-R2-KB3090973) | [Setup Slipstream Install Media](Setup-Slipstream-Install-Media) Next |
 --- | --- | ---
