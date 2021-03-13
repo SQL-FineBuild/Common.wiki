@@ -1,4 +1,4 @@
-| Previous [Configure Notification Services Instance](Configure-Notification-Services-Instance) | [Configure Standard Accounts](Configure-Standard-Accounts) Next |
+| Previous [Install SSIS Raw File Reader](Install-SSIS-Raw-File-Reader) | Install Report Service Next |
 --- | ---
 
 SQL FineBuild can configure a Report Services Instance.  This includes configuration needed to use Kerberos security and items needed to govern Report Server resource usage.
@@ -20,18 +20,18 @@ There are multiple tasks needed to configure a Report Services Instance:
 | Connect Report Services to the database | Needed for Cluster Install |
 | Setup RS Virtual Folders | Set virtual folders where not included with Microsoft Installer |
 | [Setup HTTP Reservation Security](Setup-HTTP-Reservation-Security) | Needed when RS uses a Domain Service Account |
-| [Backup Reporting Service Encryption Keys](Backup-Reporting-Service-Encryption-Keys) | Backup encryption keys used by Report Services |
-| [Setup Reporting Service Administration Accounts](Setup-Reporting-Service-Administration-Accounts) | Setup Administration Accounts for Report Services |
-| Setup Reporting Service Unattended Execution Account | Account used to run Scheduled Reports |
-| Setup RS Email Account | Account used to send Reports via Email |
+| [Backup Report Service Encryption Keys](Backup-Report-Service-Encryption-Keys) | Backup encryption keys used by Report Services |
+| [Setup Report Service Administration Accounts](Setup-Report-Service-Administration-Accounts) | Setup Administration Accounts for Report Services |
+| [Setup Report Service Unattended Execution Account](Setup-Report-Service-Unattended-Execution-Account) | Account used to run Scheduled Reports |
+| [Setup RS Email Account](Setup-RS-Email-Account) | Account used to send Reports via Email |
 | Setup RS File Share Account | Account used to store Report output on File Share |
 | Setup RS Resource Options | Set important RS Resource Use parameters |
 | Connect RS Instance to RS Farm | Needed for Cluster Install |
 | Connect RS Instance to Cluster | Needed for Cluster Install |
-| Setup Reporting Service IIS Alias | Configure IIS Alias for Reporting Services |
+| [Setup Report Service IIS Alias](Setup-Report-Service-IIS-Alias) | Configure IIS Alias for Report Services |
 | Setup RS Service Dependency | Set service startup dependency to ensure SQL DB starts first |
 | Setup RS IE Compatibility | Allow IE Compatibility Mode for Reports |
-| Configure Reporting Services Keep Alive | Configure job to keep Report Servicees running |
+| Configure Report Services Keep Alive | Configure job to keep Report Servicees running |
 
 [Top](Configure-Reporting-Services-Instance)
 
@@ -74,11 +74,13 @@ FineBuild also uses the following parameters to help configure Report Services I
 | /RSShareAccount: | | Name of RS File Share Account |
 | /RSSharePassword: | | Password for RS File Share Account |
 | /RSHeaderLength: | 65534 | Maximum length of RS Report URL |
-| /RSMaximumWorkingSet: | 20000000 | Maximum memory allowed to be used by RS (Default 20 GB) |
+| /RSMaximumWorkingSet: | 8000000 | Maximum memory allowed to be used by RS (Default 8 GB) |
 | /ClusterIPV4RS: | | IP v4 address for RS Cluster |
 | /ClusterIPV6RS: | | IP v6 address for RS Cluster |
 
-FineBuild will automatically perform all the tasks listed in [Report Services Configuration Tasks]
+FineBuild will automatically perform all the tasks listed in [Report Services Configuration Tasks](#report-services-configuration-tasks)
+
+[Top](Configure-Reporting-Services-Instance)
 
 ## Installing Report Services with Express Edition
 
@@ -92,9 +94,7 @@ Report Services can be installed for all SQL Server Editions apart from some ver
 | Express Edition Advanced | Yes |
 | Express Edition Advanced with Tools | Yes |
 
-[Top](Configure-Reporting-Services-Instance)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
-
-| Previous [Configure Notification Services Instance](Configure-Notification-Services-Instance) | [Top](Configure-Reporting-Services-Instance) | [Configure Standard Accounts](Configure-Standard-Accounts) Next |
+| Previous [Install SSIS Raw File Reader](Install-SSIS-Raw-File-Reader) | [Top](Configure-Reporting-Services-Instance) | Install Report Service Next |
 --- | --- | ---
