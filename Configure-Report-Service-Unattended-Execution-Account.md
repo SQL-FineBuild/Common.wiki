@@ -1,4 +1,4 @@
-| Previous [Configure Report Services Administration Accounts](Configure-Report-Services-Administration-Accounts) | [Manual Configuration](#manual-configure-report-services-unattended-execution-account) | [Setup RS Email Account](Setup-RS-Email-Account) Next |
+| Previous [Configure Report Services Administration Accounts](Configure-Report-Services-Administration-Accounts) | [Manual Configuration](#manual-configure-report-services-unattended-execution-account) | Setup RS Email Account Next |
 --- | --- | ---
 
 FineBuild can configure the Unattended Execution account used by Report Services.  The unattended execution account is used by scheduled reports to connect to SQL Server, and for some other purposes in Report Services.
@@ -64,5 +64,5 @@ The following steps show what you would have to do for manual Report Services Un
  
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Configure Report Services Administration Accounts](Configure-Report-Services-Administration-Accounts) | [Top](Configure-Report-Services-Unattended-Execution-Account) | [Setup RS Email Account](Setup-RS-Email-Account) Next |
+| Previous [Configure Report Services Administration Accounts](Configure-Report-Services-Administration-Accounts) | [Top](Configure-Report-Services-Unattended-Execution-Account) | Setup RS Email Account Next |
 --- | --- | ---
