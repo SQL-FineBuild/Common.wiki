@@ -23,7 +23,7 @@ There are multiple tasks needed to configure a Report Services Instance:
 | [Backup Report Service Encryption Keys](Backup-Report-Service-Encryption-Keys) | Backup encryption keys used by Report Services |
 | [Setup Report Service Administration Accounts](Setup-Report-Service-Administration-Accounts) | Setup Administration Accounts for Report Services |
 | [Setup Report Service Unattended Execution Account](Setup-Report-Service-Unattended-Execution-Account) | Account used to run Scheduled Reports |
-| [Setup RS Email Account](Setup-RS-Email-Account) | Account used to send Reports via Email |
+| Setup RS Email Account | Account used to send Reports via Email |
 | Setup RS File Share Account | Account used to store Report output on File Share |
 | Setup RS Resource Options | Set important RS Resource Use parameters |
 | Connect RS Instance to RS Farm | Needed for Cluster Install |
