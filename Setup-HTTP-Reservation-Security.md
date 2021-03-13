@@ -1,4 +1,4 @@
-| Previous Configure Report Services URLs | [Manual Configuration](#manual-setup-http-reservation-security) | Backup RS Service Master Key Next |
+| Previous Setup RS Virtual Folders | [Manual Configuration](#manual-setup-http-reservation-security) | [Backup Report Service Encryption Keys](Backup-Report-Service-Encryption-Keys) Next |
 --- | --- | ---
 
 SQL FineBuild can set the HTTP Reservation Security needed when Report Services runs using a Domain Account.  
@@ -59,9 +59,7 @@ For a Cluster Install, this process must be performed on all nodes that form the
 ```
 7. Report Services will now allow the delegation of security needed when the Service Account is a Domain Account.
 
-[Top](Setup-HTTP-Reservation-Security)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2019.  [License and Acknowledgements](License-and-Acknowledgements)
-
-| Previous Configure Report Services URLs | [Top](Setup-HTTP-Reservation-Security) | Backup RS Service Master Key Next |
+| Previous Setup RS Virtual Folders | [Top](Setup-HTTP-Reservation-Security) | [Backup Report Service Encryption Keys](Backup-Report-Service-Encryption-Keys) Next |
 --- | --- | ---
