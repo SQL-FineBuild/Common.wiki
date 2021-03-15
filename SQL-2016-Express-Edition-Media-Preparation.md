@@ -148,7 +148,6 @@ FineBuild can optionally include various Microsoft and Community components in t
    | BOL Local Install | See [Install SQL Books Online Update](Install-SQL-Books-Online-Update) | Y |
    | Java DBC Driver | See [Install Java DBC Driver](Install-Java-DBC-Driver) | Y |
    | Plan Explorer | See [Install Plan Explorer](Install-Plan-Explorer) | N |
-   | Plan Explorer SSMS Addin | See Install Plan Explorer SSMS Addin | N |
    | Report Viewer Component | See [Install Report Viewer](Install-Report-Viewer) | N |
    | RML Utilities  | See [Install RML Utilities](Install-RML-Utilities) | N |
    | RS Linked Report Generator  | See [Install Linked Report Generator](Install-Linked-Report-Generator) | N |
