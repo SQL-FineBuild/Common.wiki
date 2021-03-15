@@ -81,7 +81,7 @@ The following items are required in order to allow the SQL Server install to run
 
    See [Setup Utilities](Setup-Utilities) for details
 
-3) If you are planning to install SQL 2016 on Windows 2012 R2 or Windows 8.1
+3) If you are planning to install SQL 2014 on Windows 2012 R2 or Windows 8.1
 
    You must also install the following components:
 
