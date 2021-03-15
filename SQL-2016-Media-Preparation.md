@@ -70,17 +70,17 @@ The following items are required in order to allow the SQL Server install to run
    * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_
    * The same _Additional Components_ folder can be used for all versions of SQL FineBuild
 
-2) Download the following mandatory routines into the _Additional Components_ folder
+2) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+
+   See [Setup Utilities](Setup-Utilities) for details
+
+3) Download the following mandatory routines into the _Additional Components_ folder
 
    | Component | Download Location | NLS |
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
    | R Services | See [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Y |
-
-3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
-
-   See [Setup Utilities](Setup-Utilities) for details
 
 4) If you want to use PolyBase then you must also [Install JRE](Install-JRE).
 
