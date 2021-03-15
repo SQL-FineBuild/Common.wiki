@@ -134,7 +134,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
    | SQL 2012 SP2 | SP2 | [KB2958429](https://www.microsoft.com/en-us/download/details.aspx?id=43340) | Y |
    | SQL 2012 SP1 | SP1 | [KB2674319](https://www.microsoft.com/en-us/download/details.aspx?id=35575) | Y |
 
-   For more details see [Install SQL Service Pack](Install-SQL-Service-Pack).
+   For more details see [Install SQL Service Pack](Install-SQL-Service-Pack)
 
 3) Download the required Cumulative Update for the Service Pack
 
@@ -168,7 +168,6 @@ FineBuild can optionally include various Microsoft and Community components in t
    | MDX Studio | See [Install MDX Studio](Install-MDX-Studio) | N |
    | OLE Provider for DB2 | See [Install OLE Provider for DB2](Install-OLE-Provider-for-DB2) | N |
    | Plan Explorer | See [Install Plan Explorer](Install-Plan-Explorer) | N |
-   | Plan Explorer SSMS Addin | See [Install Plan Explorer SSMS Addin](Install-Plan-Explorer-SSMS-Addin) | N |
    | Report Viewer Component | See [Install Report Viewer](Install-Report-Viewer) | N |
    | RML Utilities  | See [Install RML Utilities](Install-RML-Utilities) | N |
    | RS Linked Report Generator  | See [Install Linked Report Generator](Install-Linked-Report-Generator) | N |
