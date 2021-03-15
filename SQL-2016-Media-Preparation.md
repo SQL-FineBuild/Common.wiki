@@ -146,7 +146,6 @@ FineBuild can optionally include various Microsoft and Community components in t
    | MDX Studio | See [Install MDX Studio](Install-MDX-Studio) | N |
    | OLE Provider for DB2 | See [Install OLE Provider for DB2](Install-OLE-Provider-for-DB2) | N |
    | Plan Explorer | See [Install Plan Explorer](Install-Plan-Explorer) | N |
-   | Plan Explorer SSMS Addin | See [Install Plan Explorer SSMS Addin](Install-Plan-Explorer-SSMS-Addin) | N |
    | RML Utilities  | See [Install RML Utilities](Install-RML-Utilities) | N |
    | RS Linked Report Generator  | See [Install Linked Report Generator](Install-Linked-Report-Generator) | N |
    | RS Scripter  | See [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | N |
