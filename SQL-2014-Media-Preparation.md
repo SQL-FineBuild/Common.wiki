@@ -70,7 +70,11 @@ The following items are required in order to allow the SQL Server install to run
    * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_
    * The same _Additional Components_ folder can be used for all versions of SQL FineBuild
 
-2) If you are installing on Windows Vista or Windows 2008:
+2) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+
+   See [Setup Utilities](Setup-Utilities) for details
+
+3) If you are installing on Windows Vista or Windows 2008:
 
    You must install the latest Service Pack for the operating system, and also install the following components:
 
@@ -82,7 +86,7 @@ The following items are required in order to allow the SQL Server install to run
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
    | Powershell V2 | See [Install Powershell V2](Install-Powershell-V2) | N |
 
-3) If you are installing on Windows 7 or Windows 2008 R2:
+4) If you are installing on Windows 7 or Windows 2008 R2:
 
    You must install the latest Service Pack for the operating system, and also install the following components:
 
@@ -91,7 +95,7 @@ The following items are required in order to allow the SQL Server install to run
    | .Net 4.0 | See [Install .Net 4.0](Install-.Net-4.0) | Y |
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
 
-4) If you are installing on Windows 8 or Windows 2012 and above:
+5) If you are installing on Windows 8 or Windows 2012 and above:
 
    You must also install the following components:
 
@@ -100,9 +104,13 @@ The following items are required in order to allow the SQL Server install to run
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
 
-5) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+6) If you are planning to install SQL 2016 on Windows 2012 R2 or Windows 8.1:
 
-   See [Setup Utilities](Setup-Utilities) for details
+   The following updates must also be installed either before or as part of running SQL FineBuild if you install SQL Server on Windows 2012 R2: 
+
+   * [Install Windows 2012 R2 KB2919442](Install-Windows-2012-R2-KB2919442): Update 1 Pre-requisite for Windows 2012 R2
+   * [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355): Update 1 for Windows 2012 R2
+   * [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973): Windows MSDTC fix for Windows 2012 R2
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
