@@ -81,7 +81,18 @@ The following items are required in order to allow the SQL Server install to run
 
    See [Setup Utilities](Setup-Utilities) for details
 
-3) If you are installing on Windows 8 or Windows 2012 and above
+3) If you are planning to install SQL 2016 on Windows 2012 R2 or Windows 8.1
+
+   You must also install the following components:
+
+   | Component | Download Location | NLS |
+   --- | --- | ---
+   | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
+   | KB2919442 | See [Install Windows 2012 R2 KB2919442](Install-Windows-2012-R2-KB2919442) | N |
+   | KB2919355 | See [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355) | N |
+   | KB3090973 | See  [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | N |
+
+4) If you are installing on Windows 8 or Windows 2012
 
    You must also install the following components:
 
@@ -89,7 +100,7 @@ The following items are required in order to allow the SQL Server install to run
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
 
-4) If you are installing on Windows 7 or Windows 2008 R2
+5) If you are installing on Windows 7 or Windows 2008 R2
 
    You must install the latest Service Pack for the operating system, and also install the following components:
 
@@ -98,7 +109,7 @@ The following items are required in order to allow the SQL Server install to run
    | .Net 4.0 | See [Install .Net 4.0](Install-.Net-4.0) | Y |
    | .Net 4.5 | See [Install .Net 4.5](Install-.Net-4.5) | Y |
 
-5) If you are installing on Windows Vista or Windows 2008
+6) If you are installing on Windows Vista or Windows 2008
 
    You must install the latest Service Pack for the operating system, and also install the following components:
 
