@@ -94,7 +94,7 @@ The following items are required in order to allow the SQL Server install to run
 
    | Component | Download Location | NLS |
    --- | --- | ---
-   | KB2919442 | [Install Windows 2012 R2 KB2919442](Install-Windows-2012-R2-KB2919442) | N |
+   | KB2919442 | See [Install Windows 2012 R2 KB2919442](Install-Windows-2012-R2-KB2919442) | N |
    | KB2919355 | See [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355) | N |
    | KB3090973 | See  [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | N |
 
