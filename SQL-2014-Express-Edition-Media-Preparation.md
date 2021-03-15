@@ -148,6 +148,8 @@ The Service Pack must be placed in a sub-folder of the _\Service Packs_ folder, 
    | SQL 2014 SP2 | SP2 | [KB3171021](https://www.microsoft.com/en-us/download/details.aspx?id=53168) | Y |
    | SQL 2014 SP1 | SP1 | [KB3058865](https://www.microsoft.com/en-us/download/details.aspx?id=46694) | Y |
 
+   For more details see [Install SQL Service Pack](Install-SQL-Service-Pack)
+
 3) Download the required Cumulative Update for the Service Pack
 
    The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\RTM_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates
@@ -168,7 +170,6 @@ FineBuild can optionally include various Microsoft and Community components in t
    | BOL Local Install | See [Install SQL Books Online Update](Install-SQL-Books-Online-Update) | Y |
    | Java DBC Driver | See [Install Java DBC Driver](Install-Java-DBC-Driver) | Y |
    | Plan Explorer | See [Install Plan Explorer](Install-Plan-Explorer) | N |
-   | Plan Explorer SSMS Addin | See Install Plan Explorer SSMS Addin | N |
    | RML Utilities  | See [Install RML Utilities](Install-RML-Utilities) | N |
    | RS Linked Report Generator  | See [Install Linked Report Generator](Install-Linked-Report-Generator) | N |
    | RS Scripter  | See [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | N |
