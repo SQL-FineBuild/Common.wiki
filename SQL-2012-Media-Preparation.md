@@ -70,17 +70,20 @@ The following items are required in order to allow the SQL Server install to run
    * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_
    * The same _Additional Components_ folder can be used for all versions of SQL FineBuild
 
-2) If you are installing on Windows Vista or Windows 2008, you must install the latest Service Pack for the operating system, and also install the following components:
+2) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+
+   See [Setup Utilities](Setup-Utilities) for details
+
+3) If you are planning to install SQL 2012 on Windows 2012 R2 or Windows 8.1
+
+   You must also install the following components:
 
    | Component | Download Location | NLS |
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
-   | Windows Installer 4.5 | See [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | N |
-   | Powershell V2 | See [Install Powershell V2](Install-Powershell-V2) | N |
-
-3) If you are planning to install SQL 2012 on Windows 7 or Windows 2008 R2:
-
-   You must install the latest Service Pack for the operating system before running SQL FineBuild
+   | KB2919442 | See [Install Windows 2012 R2 KB2919442](Install-Windows-2012-R2-KB2919442) | N |
+   | KB2919355 | See [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355) | N |
+   | KB3090973 | See  [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | N |
 
 4) If you are installing on Windows 8 or Windows 2012 and above:
 
@@ -90,9 +93,17 @@ The following items are required in order to allow the SQL Server install to run
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
 
-5) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+5) If you are planning to install SQL 2012 on Windows 7 or Windows 2008 R2:
 
-   See [Setup Utilities](Setup-Utilities) for details
+   You must install the latest Service Pack for the operating system before running SQL FineBuild
+
+6) If you are installing on Windows Vista or Windows 2008, you must install the latest Service Pack for the operating system, and also install the following components:
+
+   | Component | Download Location | NLS |
+   --- | --- | ---
+   | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
+   | Windows Installer 4.5 | See [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | N |
+   | Powershell V2 | See [Install Powershell V2](Install-Powershell-V2) | N |
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
