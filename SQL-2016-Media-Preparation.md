@@ -84,17 +84,19 @@ The following items are required in order to allow the SQL Server install to run
 
 4) If you want to use PolyBase then you must also [Install JRE](Install-JRE).
 
-5) If you are planning to install SQL 2016 on Windows 2012:
+5) If you are planning to install SQL 2016 on Windows 2012 R2 or Windows 8.1:
+
+   You must also install the following components:
+
+   | Component | Download Location | NLS |
+   --- | --- | ---
+   | KB2919442 | [Install Windows 2012 R2 KB2919442](Install-Windows-2012-R2-KB2919442) | N |
+   | KB2919355 | See [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355) | N |
+   | KB3090973 | See  [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | N |
+
+6) If you are planning to install SQL 2016 on Windows 2012:
 
    Yust install the latest Service Pack for the operating system before you run SQL FineBuild
-
-6) If you are planning to install SQL 2016 on Windows 2012 R2 or Windows 8.1:
-
-   The following updates must also be installed either before or as part of running SQL FineBuild if you install SQL Server on Windows 2012 R2: 
-
-   * [Install Windows 2012 R2 KB2919442](Install-Windows-2012-R2-KB2919442): Update 1 Pre-requisite for Windows 2012 R2
-   * [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355): Update 1 for Windows 2012 R2
-   * [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973): Windows MSDTC fix for Windows 2012 R2
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
