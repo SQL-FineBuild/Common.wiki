@@ -1,4 +1,4 @@
-| Previous [Install SQL Cache Manager](Install-SQL-Cache-Manager) | [#Manual Install](#Manual-Install) | [Install Master Data Services](Install-Master-Data-Services) Next |
+| Previous [Install SQL Cache Manager](Install-SQL-Cache-Manager) | [Manual Install](#manual-sql-internals-viewer-install) | [Install Master Data Services](Install-Master-Data-Services) Next |
 --- | --- | ---
 
 FineBuild can install and configure the SQL Internals Viewer as part of the SQL Server install process.
