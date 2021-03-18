@@ -12,7 +12,7 @@ FineBuild can install and configure the SSIS Dimension Merge SCD as part of the 
 | SSIS Dimension Merge SCD video | https://www.youtube.com/watch?v=pBBBNgxcqds |
 | Commercially supported and more recent version of SSIS Dimension Merge SCD | https://www.sentryone.com/products/task-factory/modules |
 
-After downloading from the codeplexarchive site, the following additional steps are needed to make the install media available:
+After downloading from the web archive site, the following additional steps are needed to make the install media available:
 
 1) Browse the DimensionMergeSCD.zip file
 
