@@ -5,14 +5,24 @@ Finebuild can install and configure Extended Events Manager as part of the SQL S
 
 **Extended Events Manager** was produced by Jonathan Kehayias et al.  SQL Server Extended Events are a powerful way of troubleshooting problems with SQL Server 2008 and above. Extended Events Manager was chosen to be included in FineBuild because it simplifies creating and viewing metadata for Extended Events Sessions in SQL Server.  
 
-Extended Events Manager is no longer supported and is suitable for SQL 2008 and SQL 2008R2 only.  SSMS v17 and above include Extended Evants facilities and should be used in preference to this component.
+Extended Events Manager is no longer supported and is suitable only for SQL 2008 and SQL 2008R2.  SSMS v17 and above include Extended Evants facilities and should be used in preference to this component.
 
 | Item | Location |
 --- | ---
-| Extended Events Manager home page | https://archive.codeplex.com/?p=extendedeventmanager |
-| Extended Events Manager download | https://codeplexarchive.blob.core.windows.net/archive/projects/ExtendedEventManager/ExtendedEventManager.zip |
+| Extended Events Manager home page | https://web.archive.org/web/20201216101729/https://archive.codeplex.com/?p=extendedeventmanager |
+| Extended Events Manager download | https://web.archive.org/web/20210318092542/https://codeplexarchive.blob.core.windows.net/archive/projects/ExtendedEventManager/ExtendedEventManager.zip |
 | Extended Events introduction | https://www.sqlteam.com/articles/introduction-to-sql-server-2008-extended-events |
 | Extended Events tutorial | https://www.sqlteam.com/article/advanced-sql-server-2008-extended-events-with-examples |
+
+After downloading from the web archive site, the following additional steps are needed to make the install media available:
+
+1) Browse the ExtendedEventsManager.zip file
+
+2) Navigate to the _ExtendedEventsManager.zip\releases\17_ folder
+
+3) Copy the _1bb1a2ec-36ae-431a-acb9-de3555e09e69_ file to the _\Additional Components_ folder
+
+4) Rename the _1bb1a2ec-36ae-431a-acb9-de3555e09e69_ file to _Extended Events SSMS Addin Setup.msi_
 
 Extended Events Manager can only be installed on SQL Server 2008 and SQL Server 2008 R2.
 
@@ -49,11 +59,11 @@ FineBuild also uses the following parameters to help install Extended Events Man
 
 Extended Events Manager will be installed with _CLIENT_ and _WORKSTATION_ builds, but not with a _FULL_ build.  If you want to install it with a _FULL_ build, the following parameter should be added at run time:
 ```
-_/SetupSQLTools:Yes_
+  /SetupSQLTools:Yes
 ```
 The FineBuild install for Extended Events Manager includes the following:
 
-* Perform a [Extended Events Manager install](#Extended Events Manager Install)
+* Perform a [Extended Events Manager install](#extended-events-manager-install)
 
 Following the install, it is suggested you perform the [First Use Tip](#first-use-tip)
 
