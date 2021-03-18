@@ -5,12 +5,14 @@ FineBuild can install and configure the SQL 2000 Taskpad View Report as part of 
 
 If you do not want to include Taskpad View Report in your FineBuild install, then do not download it
 
-**Taskpad View Report** is written by Jasper Smith and Simon Sabin.  It was chosen to be included in FineBuild because it provides functionality in SQL Server that is similar to the Taskpad View in SQL Server 2000, and provides an example of a Custom Report
+**Taskpad View Report** was written by Jasper Smith and Simon Sabin.  It was chosen to be included in FineBuild because it provides functionality in SQL Server that is similar to the Taskpad View in SQL Server 2000, and provides an example of a Custom Report
+
+Taskpad View Report is no longer supported and the download is no longer available.  The functionality previously provided by Taskpad View Report is now available in SSMS.
 
 | Item | Link |
 --- | ---
 | Taskpad View Report home page |  https://web.archive.org/web/20170604153807/http://sqlblogcasts.com/files/folders/custom_reports/entry1403.aspx |
-| Taskpad View Report download | https://web.archive.org/web/20170604153807/http://sqlblogcasts.com/files/folders/1403/download.aspx |
+| Taskpad View Report download | The download for Taskpad View Report is no longer available |
 
 ## FineBuild Taskpad View Report Install
 
@@ -18,15 +20,15 @@ Automated silent installation of Taskpad View Report is performed by Process Id 
 
 | SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
  --- | --- | :---: | :---: | :---:
-| SQL2019 | /SetupRptTaskpad: | Yes | Yes | Yes |
+| SQL2019 | /SetupRptTaskpad: | N/A | N/A | N/A |
 | | /SetupSQLTools: | No | Yes | Yes |
-| SQL2017 | /SetupRptTaskpad: | Yes | Yes | Yes |
+| SQL2017 | /SetupRptTaskpad: | N/A | N/A | N/A |
 | | /SetupSQLTools: | No | Yes | Yes |
-| SQL2016 | /SetupRptTaskpad: | Yes | Yes | Yes |
+| SQL2016 | /SetupRptTaskpad: | N/A | N/A | N/A |
 | | /SetupSQLTools: | No | Yes | Yes |
-| SQL2014 | /SetupRptTaskpad: | Yes | Yes | Yes |
+| SQL2014 | /SetupRptTaskpad: | N/A | N/A | N/A |
 | | /SetupSQLTools: | No | Yes | Yes |
-| SQL2012 | /SetupRptTaskpad: | Yes | Yes | Yes |
+| SQL2012 | /SetupRptTaskpad: | N/A | N/A | N/A |
 | | /SetupSQLTools: | No | Yes | Yes |
 | SQL2008R2 | /SetupRptTaskpad: | Yes | Yes | Yes |
 | | /SetupSQLTools: | No | Yes | Yes |
