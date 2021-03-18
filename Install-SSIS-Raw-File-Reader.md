@@ -1,4 +1,4 @@
-| Previous [Install SSIS Dimension Merge SCD](Install-SSIS-Dimension-Merge-SCD) | [Manual Install](#manual-ssis-raw-file-reader-install) | [Configure Reporting Services Instance)](Configure-Reporting-Services-Instance) Next |
+| Previous [Install SSIS Dimension Merge SCD](Install-SSIS-Dimension-Merge-SCD) | [Manual Install](#manual-ssis-raw-file-reader-install) | [Configure Reporting Services Instance](Configure-Reporting-Services-Instance) Next |
 --- | --- | ---
 
 FineBuild can install and configure the SSIS Raw File Reader as part of the SQL Server install process.  If you do not want to include SSIS Raw File Reader in your FineBuild install, then do not download it.
@@ -84,5 +84,5 @@ This will add a menu item for SSIS Raw File Reader to the Integration Services m
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install SSIS Dimension Merge SCD](Install-SSIS-Dimension-Merge-SCD) | [Top](Install-SSIS-Raw-File-Reader) | [Configure Reporting Services Instance)](Configure-Reporting-Services-Instance) Next |
+| Previous [Install SSIS Dimension Merge SCD](Install-SSIS-Dimension-Merge-SCD) | [Top](Install-SSIS-Raw-File-Reader) | [Configure Reporting Services Instance](Configure-Reporting-Services-Instance) Next |
 --- | --- | ---
