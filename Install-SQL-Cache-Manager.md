@@ -7,8 +7,20 @@ FineBuild can install and configure the SQL Cache Manager as part of the SQL Ser
 
 | Item | Location |
 --- | ---
-| SQL Cache Manager home page | https://archive.codeplex.com/?p=sqlservercache |
-| SQL Cache Manager download | https://codeplexarchive.blob.core.windows.net/archive/projects/sqlservercache/sqlservercache.zip |
+| SQL Cache Manager home page | https://web.archive.org/web/20200724130731/https://archive.codeplex.com/?p=sqlservercache |
+| SQL Cache Manager download | https://web.archive.org/web/20210315172806/https://codeplexarchive.blob.core.windows.net/archive/projects/sqlservercache/sqlservercache.zip |
+
+After downloading from the web archive site, the following additional steps are needed to make the install media available:
+
+1) Browse the SQLServerCache.zip file
+
+2) Navigate to the _\releases\1_ folder
+
+3) Copy the _31801e2b-e4ae-47b0-a01c-f0f7dcd3db61_ file to the _\Additional Components_ folder
+
+4) Rename the _31801e2b-e4ae-47b0-a01c-f0f7dcd3db61_ file to _SQLServerCacheManagerInstallation1_0_0_4.zip_
+
+SQL Cache Manager can only be installed on SQL Server 2005, SQL Server 2008 and SQL Server 2008 R2.
 
 ## FineBuild SQL Cache Manager Install
 
