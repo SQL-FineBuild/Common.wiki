@@ -1,4 +1,4 @@
-| Previous [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | [Site Level Default Values](Site-Level-Default-Values) Next |
+| Previous [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) | [Site Level Default Values](Site-Level-Default-Values) Next |
 --- | ---
 
 For [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) the SQL FineBuild scripts should be stored in a site SQL Files folder.   The use of such a folder will allow you to upgrade to a this folder means you can upgrade to a new SQL Server version or new SQL FineBuild version without having to change your install files.
@@ -29,5 +29,5 @@ The process for creating a SQL FineBuild SQL Files Folder is:
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) | [Top](Site-SQL-Files-Folder) | [Site Level Default Values](Site-Level-Default-Values) Next |
+| Previous [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) | [Top](Site-SQL-Files-Folder) | [Site Level Default Values](Site-Level-Default-Values) Next |
 --- | --- | ---
