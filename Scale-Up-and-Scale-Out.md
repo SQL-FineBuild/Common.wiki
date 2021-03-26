@@ -1,4 +1,4 @@
-| Previous [SQL Server Version and Edition](SQL-Server-Version-and-Edition) | [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) Next |
+| Previous [Connection String Stability](Connection-String-Stability) | [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) Next |
 --- | ---
 
 Choosing when and how to Scale Up and to Scale Out are important decisions in optimising the financial and computing resources devoted to the SQL Server estate.  This section gives advice on how to do this, using the following scenarios that are based on the number of CPU cores that need a SQL License:
@@ -16,7 +16,12 @@ The architectural options shown are intended to provide the best possible servic
 * All scenarios are designed to minimise data loss and therfore have a low RPO
 * All options apart from [Single Server](#single-server) are designed to allow the shortest possible RTO by using Always On capability
 * The best option to choose depends greatly on the number of cores the organisation needs to license
-* The options shown assume the workload has already been divided into Service Tiers, and that the option applies to a specific tier
+* The options shown assume the workload has already been divided into Service Tiers, and that the option chosen applies to a specific tier
+
+A balanced server will normally be provisioned with between 8GB and 16GB per CPU core, although some situations safely allow a higher memory allocation.  
+
+* Too little memory will normally result in a low CPU utilisation, giving a poor return for the costs of SQL Server Licensing
+* Too much memory will normally to SQL Server not making use of all the memory that has been provided
 
 The following terms are used within this section:
 
@@ -221,7 +226,7 @@ This option makes use of a single Windows Clusters with nodes defined at all dat
 * Requires separate Write and Read connections to use _ApplicationIntent=ReadOnly_ for Scale-Out
 * Hyper-V replication can optionally provide an additional layer of protection
 * Best suited to a 24-core to 48-core SQL License
-* Deployed as a totally symmetrical configuration deployed across multiple data centres, with all Windows cluster nodes running Active/Active and available to run workload
+* Deployed as a totally symmetrical configuration deployed across two or three data centres, with all Windows cluster nodes running Active/Active and available to run workload
 * The option design facilitates keeping to license restrictions by allowing all SQL instances to host a workload at all times
 * Advantage: Highest level of resilience and availability, data centres can act as Peers
 * Advantage: Uses 100% of SQL Server capacity
@@ -280,7 +285,7 @@ This option makes use of a single Windows Clusters with nodes defined at all dat
 * Requires separate Write and Read connections to use _ApplicationIntent=ReadOnly_ for Scale-Out
 * Hyper-V replication can optionally provide an additional layer of protection
 * Best suited to an over 48-core SQL License
-* Deployed as an asymmetrical configuration deployed across multiple data centres, with all Windows cluster nodes running Active/Active and available to run workload
+* Deployed as an asymmetrical configuration deployed across three or more data centres, with all Windows cluster nodes running Active/Active and available to run workload
 * The option design facilitates keeping to license restrictions by allowing all SQL instances to host a workload at all times
 * Advantage: Highest level of resilience and availability, data centres can act as Peers
 * Advantage: Uses 100% of SQL Server capacity
@@ -328,5 +333,5 @@ The following SQL FineBuild parameters will are needed to provide Large Scale-Ou
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Server Version and Edition](SQL-Server-Version-and-Edition) | [Top](Scale-Up-and-Scale-Out) | [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) Next |
+| Previous [Connection String Stability](Connection-String-Stability) | [Top](Scale-Up-and-Scale-Out) | [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) Next |
 --- | --- | ---
