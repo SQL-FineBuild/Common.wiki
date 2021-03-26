@@ -1,4 +1,4 @@
-| Previous [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | [Manual Install](#manual-linked-report-generator-install) | Install PowerBI Desktop Next |
+| Previous [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | [Manual Install](#manual-linked-report-generator-install) | [Install SQL Best Practice Analyzer](Install-SQL-Best-Practice-Analyzer) Next |
 --- | --- | ---
 
 FineBuild can install and configure Linked Report Generator (RSLinkGen) as part of the SQL Server install process.  If you do not want to include Linked Report Generator in your FineBuild install, then do not download it.
@@ -97,5 +97,5 @@ This section adds an entry for Linked Report Generator to the Report Services me
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | [Top](Install-Linked-Report-Generator) | Install PowerBI Desktop Next |
+| Previous [Install Reporting Services Scripter](Install-Reporting-Services-Scripter) | [Top](Install-Linked-Report-Generator) | [Install SQL Best Practice Analyzer](Install-SQL-Best-Practice-Analyzer) Next |
 --- | --- | ---
