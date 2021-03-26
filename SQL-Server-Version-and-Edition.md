@@ -16,9 +16,17 @@ With proper planning, keeping the major database systems of a business on the la
 
 ### SQL Server 2019
 
-The most recently released SQL Server version, currently SQL2019, contains many features designed to improve the technology that can be offered to the business.  
+The most recently released SQL Server version, currently SQL2019, contains many features designed to improve the technology that can be offered to the business:
 
-It should therefore be the version of choice for all new SQL Server installations.
+* Availability Group and Distributed Availability Group improvementss that simpilify BCO and Scaleout
+* Performance improvements, such as Scalar UDF Inlining
+* In-memory processing improvements
+* Improved workload monitoring
+* Java data type and language support
+* Improved security, including use of Secure Enclaves
+* Support for working with Containers
+
+SQL Server 2019 should therefore be the version of choice for all new SQL Server installations.
 
 [Top](SQL-Server-Version-and-Edition)
 
