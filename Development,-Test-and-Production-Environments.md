@@ -1,9 +1,9 @@
-| Previous [SQL Server Administration](SQL-Server-Administration) | [SQL Client Tools](SQL-Client-Tools) Next |
+| Previous [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) | [SQL Server Version and Edition](SQL-Server-Version-and-Edition) Next |
 --- | ---
 
 A fundamental best-practice principle for SQL Server is to use separate servers for Development, Test and Production use.  This is to cover both separation of responsibilities governance issues and server stability and performance issues.  
 
-A description of each environment is listed below:
+A description of each of the basic environments is given below, although many organisations will decide they need aditional environments:
 
 | Environment | Description of Use |
 --- | ---
@@ -13,7 +13,7 @@ A description of each environment is listed below:
 
 ## Technical Notes
 
-It is customary to deploy Development and Test servers as Guest machines in a virtual environment.  Licences for non-Production use are available for nominal cost or no cost from  both Microsoft and all other responsible vendors.  There should therefore be no Business or Technical reasons to run both non-Production and Production on the same server.  
+It is customary to deploy all servers as Guest machines in a virtual environment.  Licences for non-Production use are available for nominal cost or no cost from  both Microsoft and all other responsible vendors.  There should therefore be no Business or Technical reasons to run both non-Production and Production on the same server.  
 
 Some small organisations can safely combine Development and Test on the same SQL instance by timesharing these functions.  However, many organisations will have multiple non-Production environments to meet the requirements of specific aspects of the Development and Test process.
 
@@ -39,5 +39,5 @@ In addition to pre-production automated testing, some organisations will also sc
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Server Administration](SQL-Server-Administration) | [Top](Development,-Test-and-Production-Environments) | [SQL Client Tools](SQL-Client-Tools) Next |
+| Previous [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) | [Top](Development,-Test-and-Production-Environments) | [SQL Server Version and Edition](SQL-Server-Version-and-Edition) Next |
 --- | --- | ---
