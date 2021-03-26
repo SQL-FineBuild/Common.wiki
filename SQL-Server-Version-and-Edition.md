@@ -1,17 +1,29 @@
-| Previous Large Scale Deployment Overview | [Scale Up and Scale Out](Scale-Up-and-Scale-Out) Next |
+| Previous [Development, Test and Production Environments](Development,-Test-and-Production-Environments) | [Connection String Stability](Connection-String-Stability) Next |
 --- | ---
 
-## SQL Server Version
-
 It is important to choose the correct SQL Server Version and Edition in order to deliver the most cost-effective database environment to the Business.
+
+This section gives advice for choosing the following items:
+
+* [Optimal SQL Server Version](#optimal-sql-server-version)
+* [Optimal SQL Server Edition](#optimal-sql-server-edition)
+
+## Optimal SQL Server Version
 
 It is also important that the technology stack does not become an inhibitor to delivering business advantage.  If the technology team wait until the business could take advantage of functionality only present in the most recent SQL Server version, there will be a cost of lost opportunity to the business.  The cost may be minor or major, but it will always exist.
 
 With proper planning, keeping the major database systems of a business on the latest SQL Server version becomes a line-of-business item for the technology team.  For many organisation, this can best be achieved by using a Cloud PaaS solution, but where these are not appropriate then using SQL FineBuild to deliver On-Premise or IAAS environments can be the right choice.
 
-The most recently released SQL Server version, currently SQL2019, contains many features designed to improve the technology that can be offered to the business.  It should therefore be the version of choice for all new SQL Server installations.
+### SQL Server 2019
 
-## SQL Server Edition
+The most recently released SQL Server version, currently SQL2019, contains many features designed to improve the technology that can be offered to the business.  
+
+It should therefore be the version of choice for all new SQL Server installations.
+
+[Top](SQL-Server-Version-and-Edition)
+
+---
+## Optimal SQL Server Edition
 
 ### Enterprise Edition with Software Assurance
 
@@ -39,5 +51,5 @@ There wil be some situations where other SQL Server Editions are appropriate.
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous Large Scale Deployment Overview | [Top](SQL-Server-Version-and-Edition) | [Scale Up and Scale Out](Scale-Up-and-Scale-Out) Next |
+| Previous [Development, Test and Production Environments](Development,-Test-and-Production-Environments) | [Top](SQL-Server-Version-and-Edition) | [Connection String Stability](Connection-String-Stability) Next |
 --- | --- | ---
