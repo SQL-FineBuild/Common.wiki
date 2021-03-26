@@ -1,4 +1,4 @@
-| Previous Install PowerBI Desktop | [Manual Install](#manual-sql-best-practice-analyzer-install) | [Install Java DBC Driver](Install-Java-DBC-Driver) Next |
+| Previous [Install Linked Report Generator](Install-Linked-Report-Generator) | [Manual Install](#manual-sql-best-practice-analyzer-install) | [Install Java DBC Driver](Install-Java-DBC-Driver) Next |
 --- | --- | ---
 
 FineBuild can install and configure the SQL Best Practice Analyzer (BPA) as part of the SQL Server install process.  If you do not want to include SQL Best Practice Analyzer in your FineBuild install, then do not download it.
@@ -138,5 +138,5 @@ The menu for SQL Server BPA to the Microsoft SQL Server menu structure, so that 
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous Install PowerBI Desktop | [Top](Install-SQL-Best-Practice-Analyzer) | [Install Java DBC Driver](Install-Java-DBC-Driver) Next |
+| Previous [Install Linked Report Generator](Install-Linked-Report-Generator) | [Top](Install-SQL-Best-Practice-Analyzer) | [Install Java DBC Driver](Install-Java-DBC-Driver) Next |
 --- | --- | ---
