@@ -17,8 +17,6 @@ It is customary to deploy all servers as Guest machines in a virtual environment
 
 Some small organisations can safely combine Development and Test on the same SQL instance by timesharing these functions.  However, many organisations will have multiple non-Production environments to meet the requirements of specific aspects of the Development and Test process.
 
-If the total SQL Server estate is more than 20 servers, it is suggested to use a separate [Site SQL Files Folder](Site-SQL-Files-Folder) for each environment.
-
 ## Usage Notes
 
 If the same server is used for both non-Production and Production use, the organisation risks damage to its reputation if a Production issue is caused by a Development process running on the same server.  Case law has also shown that any regulatory failings are punished more severely if standard best practice processes have not been followed.
