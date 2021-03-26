@@ -1,4 +1,4 @@
-| Previous [SQL Agent Job Proxy Accounts](SQL-Agent-Job-Proxy-Accounts) | [Connection String Stability](Connection-String-Stability) Next |
+| Previous [SQL Agent Job Proxy Accounts](SQL-Agent-Job-Proxy-Accounts) | [DBA Password Store](DBA-Password-Store) Next |
 --- | ---
 
 It is important to synchronise the changing of a proxy account password in both Windows and SQL Server, otherwise SQL Server will use the old password value and the account may be locked out.
@@ -17,7 +17,7 @@ To change the password in SQL Server for a proxy, the details for the Credential
 
 SQL Server Management Studio can now be closed.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Agent Job Proxy Accounts](SQL-Agent-Job-Proxy-Accounts) | [Top](Change-Proxy-Account-Password) | [Connection String Stability](Connection-String-Stability) Next |
+| Previous [SQL Agent Job Proxy Accounts](SQL-Agent-Job-Proxy-Accounts) | [Top](Change-Proxy-Account-Password) | [DBA Password Store](DBA-Password-Store) Next |
 --- | --- | ---
