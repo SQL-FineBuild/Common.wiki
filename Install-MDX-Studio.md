@@ -40,6 +40,10 @@ Automated silent installation of MDX Studio is performed by Process Id **4BB** a
 
 In order to maintain compatibility with older versions of SQL FineBuild, the parameters _/InstMDXStudio:_ and _/InstSQLTools:_ can also be used.
 
+MDX Studio will be installed with _CLIENT_ and _WORKSTATION_ builds, but not with a _FULL_ build.  If you want to install it with a _FULL_ build, the following parameter should be added at run time:
+```
+  /SetupSQLTools:Yes
+```
 SQL Server versions SQL2016 or higher should use MDX Studio v0.4.20.  Older versions of SQL Server should use MDX Studio v0.4.15.
 
 FineBuild also uses the following parameters to help install MDX Studio:
@@ -48,12 +52,6 @@ FineBuild also uses the following parameters to help install MDX Studio:
 --- | --- | ---
 | /MDXzip: | MDXStudio_**_**_**.zip | Name of file containing MDX Studio install media |
 | /MDXexe: | MDXStudio.exe | Name of MDX Studio program file |
-
-MDX Studio will be installed with _CLIENT_ and _WORKSTATION_ builds, but not with a _FULL_ build.
-
-If you want to install it with a _FULL_ build, the following parameter should be added at run time:
-
-   _/SetupSQLTools:Yes_
 
 The FineBuild install for MDX Studio includes the following:
 
@@ -101,7 +99,7 @@ The following steps show what you would have to do to install MDX Studio manuall
 
    [[https://github.com/SQL-FineBuild/Common/blob/master/Blob/ExtraComponents/BusinessIntellegenceExtras/MDXStudio/ShortcutRename.png|alt=Shortcut Rename]]
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2011 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [Install SSDT-BI](Install-SSDT-BI) | [Top](Install-MDX-Studio) | [Install BIDS Helper](Install-BIDS-Helper) Next |
 --- | --- | ---
