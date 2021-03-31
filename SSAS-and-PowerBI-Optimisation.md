@@ -9,8 +9,8 @@ There are a number of ways in which SSAS and PowerBI can be used within an organ
  :--- | :---: | :---
 | | | **SSAS Use** |
 | [SSAS Tabular Mode with Live Connect](#ssas-tabular-mode-with-live-connect) | **Yes** | Combination of Live Connect and Columnstore Indexing provides fast query performance with minimal resource use |
-| [SSAS Tabular Mode with Imported Data](#ssas-tabular-mode-with-imported-data) | No | Provides fast query performance but requires dedicated resource use |
 | [SSAS Tabular Model Design Using Perspectives](#ssas-tabular-model-design-using-perspectives) | **Yes** | Provides abstraction layer to tailor data presentation to the needs of a report |
+| [SSAS Tabular Mode with Imported Data](#ssas-tabular-mode-with-imported-data) | No | Provides fast query performance but requires dedicated resource use |
 | [SSAS MDX Mode](#ssas-mdx-mode) | No | Legacy mode that provides fast query performance but requires dedicated resource use |
 | | | **Data Mart Design** |
 | [Data Mart Design Using Columnstore Indexing](#data-mart-design-using-columnstore-indexing) | **Yes** | Key technology to providing fast query performance while minimising resource use |
@@ -35,6 +35,8 @@ SQL FineBuild provides the following parameters to cap the amount of memory that
 
 This option minimises resource use, and when combined with Columnstore Indexing of the underlying data provides query performance comparable with dedicated SSAS database performance.
 
+Recommended Option: **Yes**
+
 Characteristics of this option:
 
 * Causes SSAS to pass all data queries through to the underlying data store
@@ -48,26 +50,11 @@ Characteristics of this option:
 
 ---
 
-## SSAS Tabular Mode with Imported Data
-
-This option provides fast query performance but requires dedicated resources, and data refresh times can be problmatic.
-
-Characteristics of this option:
-
-* Causes SSAS to import all data from the underlying data store into a SSAS database
-* SSAS database requires disk and memory resources for all data even when it is not being used
-* Model deployment needs scheduling as it results in an empty database that needs time allowed for processing to load data
-* Underlying data store can be in any format as all data imported into SSAS to provide good user query performance
-* Advantage: Computed columns can be used, also provides better support for legacy query platforms
-* Disadvantage: Resource use and refresh time can prove problematic for many organisations
-
-[Top](SSAS-and-PowerBI-Optimisation)
-
----
-
 ## SSAS Tabular Model Design using Perspectives
 
 This option provides an abstraction layer to tailor data presentation to the needs of a report or a group of reports.
+
+Recommended Option: **Yes**
 
 Characteristics of this option:
 
@@ -82,9 +69,30 @@ Characteristics of this option:
 
 ---
 
+## SSAS Tabular Mode with Imported Data
+
+This option provides fast query performance but requires dedicated resources, and data refresh times can be problmatic.
+
+Recommended Option: No
+
+Characteristics of this option:
+
+* Causes SSAS to import all data from the underlying data store into a SSAS database
+* SSAS database requires disk and memory resources for all data even when it is not being used
+* Model deployment needs scheduling as it results in an empty database that needs time allowed for processing to load data
+* Underlying data store can be in any format as all data imported into SSAS to provide good user query performance
+* Advantage: Computed columns can be used, also provides better support for legacy query platforms
+* Disadvantage: Resource use and refresh time can prove problematic for many organisations
+
+[Top](SSAS-and-PowerBI-Optimisation)
+
+---
+
 ## SSAS MDX Mode
 
 This option is now considered a legacy format.  It provides fast query performance but requires dedicated resources, and data refresh times can be problmatic.
+
+Recommended Option: No
 
 Characteristics of this option:
 
@@ -104,6 +112,8 @@ Characteristics of this option:
 
 This option is a key technology to providing fast query performance while minimising resource use.
 
+Recommended Option: **Yes**
+
 Characteristics of this option:
 
 * Query performance comparable to SSAS database performance
@@ -120,6 +130,8 @@ Characteristics of this option:
 ## Data Mart Blue Green Deployment
 
 This option enables the refresh of unlimited amounts of data with under 2 seconds user disruption.
+
+Recommended Option: **Yes**
 
 Characteristics of this option:
 
@@ -163,6 +175,8 @@ A suggested workflow that takes advantage of Blue/Green deployment is given belo
 
 This option provides fast query performance and startup with minimal resource use but has some design restrictions.
 
+Recommended Option: **Yes**
+
 Characteristics of this option:
 
 * Causes PowerBI to pass all data queries through to the underlying data store
@@ -180,6 +194,8 @@ Characteristics of this option:
 
 This option provides fast query performance but can be slow to start and maximises dedicated resource use.
 
+Recommended Option: No
+
 Characteristics of this option:
 
 * Causes PowerBI to import all data into the internal SSAS instance
@@ -195,6 +211,8 @@ Characteristics of this option:
 ## PowerBI with Direct Connect to SQL DB
 
 This option provides fast query performance at the expense of limited design capabilities.
+
+Recommended Option: No
 
 Characteristics of this option:
 
