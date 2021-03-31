@@ -18,28 +18,14 @@ The architectural options shown are intended to provide the best possible servic
 * The best option to choose depends greatly on the number of cores the organisation needs to license
 * The options shown assume the workload has already been divided into Service Tiers, and that the option chosen applies to a specific tier
 
+The cost of minimising RPO and RTO has declined greatly since 2015.  Prior to that the cost of a 5-second RPO could easily be 10 times that for a 5-minute RPO, and a 0.5 second RPO easily cost over 100 times that for a 5-minute RPO.  The capabilities of SQL Server Availability Groups from SQL 2016 onwards has changed this cost basis.  The latest SQL Server version can provide a RPO of under 0.5 seconds at a cost only perhaps twice that of a 5-minute RPO.  
+
+The RTO can be similarly reduced, but the automation needed for even a 5-second RTO is often found to get triggered by false positives.  Many organisations re-phrase the RTO to cover the time between making a management decision to invoke BCO and the time is is delivered.
+
 A balanced server will normally be provisioned with between 8GB and 16GB per CPU core, although some situations safely allow a higher memory allocation.  
 
 * Too little memory will normally result in a low CPU utilisation, giving a poor return for the costs of SQL Server Licensing
 * Too much memory will normally to SQL Server not making use of all the memory that has been provided
-
-The following terms are used within this section:
-
-| Item | Description |
---- | ---
-| Scale Up | Increasing the Core Count and Memory for a given instance of SQL Server |
-| Scale Out | Distributing the SQL Server workload over a number of Windows instances |
-| Line of Business (LoB) workload | The resources an organisation needs to process its day to day business |
-| Business Continuity Operations (BCO) | Provision of LoB capability at an alternative location when the primary data centre is not useable |
-| SQL Server Licencing | The Microsoft Licensing requirements for implementing the chosen environment |
-| Recovery Point Objective (RPO) | A measurement of time between a disruption event and the most recently available LoB data available at an alternative data centre.  This time difference is the amount of data loss that a business is willing to tolerate |
-| Recovery Time Objective (RTO) | The measurement of time between a disruption event and being able to continue LoB operations at an alternative data centre |
-| Service Level Agreement (SLA) | The 'contract' between the Technical Team and the Business Users on what level of service should be provided in various circumstances | 
-| Service Tiers | The relative importance to the Business of a given database and application.  Best Practice recommends that applications are grouped into Tiers (eg Gold, Silver, Bronze) with each tier having specific SLA objectives for performance, RPO and RTO |
-
-The cost of minimising RPO and RTO has declined greatly since 2015.  Prior to that the cost of a 5-second RPO could easily be 10 times that for a 5-minute RPO, and a 0.5 second RPO easily cost over 100 times that for a 5-minute RPO.  The capabilities of SQL Server Availability Groups from SQL 2016 onwards has changed this cost basis.  The latest SQL Server version can provide a RPO of under 0.5 seconds at a cost only perhaps twice that of a 5-minute RPO.  
-
-The RTO can be similarly reduced, but the automation needed for even a 5-second RTO is often found to get triggered by false positives.  Many organisations re-phrase the RTO to cover the time between making a management decision to invoke BCO and the time is is delivered.
 
 Each organisation will need to decide which option is best for them, and it is likely that different service tiers will use a different option.  If necessary an organisation should develop a solution specific to their requirements.
 
