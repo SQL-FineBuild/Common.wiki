@@ -3,7 +3,7 @@
 
 This section describes how deployments of standardised builds of SQL Server to a large number of machines can be done and suggests an architecture that can be used.
 
-The information given in the sections below is suitable for someone with limited skills in deploying SQL Server, but the information is also intended to be of use to experienced staff.
+The information given in the sections below is suitable for someone with limited skills in deploying SQL Server, but the information is also of use to experienced staff.
 
 | Item | Comment |
 --- | ---
