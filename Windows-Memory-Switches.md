@@ -46,7 +46,7 @@ The NOEXECUTE Switch has a number of possible values.  For more details see http
 ## 3GB Switch
 This switch restricts a 32-bit Windows operating system to using 1GB memory, making 3GB memory available to applications instead of the normal 2GB.  It is not used on a 64-bit operating system.
 
-On a 32-bit system, by default the Windows operating system can use a maximum of 2GB memory for its own use, leaving a further 2GB memory for use by all other applications, including SQL Server.  The 3GB Switch allows more memory to be used by applications, at the expense of restricting what Windows can itself use.  Windows does not normally need all 2GB memory, so it can run other programs on computers with less than 2GB memory.  However, those programs are restricted to using a maximum total of 2GB memory.
+On a 32-bit system, by default the Windows operating system can use a maximum of 2GB memory for its own use, leaving a further 2GB memory for use by all other applications, including SQL Server.  The 3GB Switch allows more memory to be used by applications, at the expense of restricting what Windows can itself use to no more than 1GB.  However, to achieve best performance all programs and Windows itself need to fit within the memory available to the computer.
 
 For applications that can fit entirely within 2GB memory, the 3GB Switch makes no difference to how they perform.  However, SQL Server will generally perform better if it can use more memory, so the 3GB switch can help SQL Server performance.
 
@@ -69,7 +69,7 @@ A 32-bit version of Windows can only access memory above the 4GB line if it uses
 ## USERVA Switch
 The _User Variable Area_ (USERVA) switch can be used with the [3GB Switch](#3gb-switch) to reduce the amount of memory available to programs from 3GB to any value above 2GB.
 
-The USERVA Switch can help maintain system stability and allow more than 2GB memory to be used by programs on a system with between 12GB and 16GB.  Details of how to use the USERVA Switch are given at [http://support.microsoft.com/kb/316739](http://support.microsoft.com/kb/316739).
+The USERVA Switch can help maintain system stability and allow more than 2GB memory to be used by programs on a system with between 12GB and 16GB.  Details of how to use the USERVA Switch are given at [KB316739](https://web.archive.org/web/20120122171654/http://support.microsoft.com/kb/316739).
 
 [Top](Windows-Memory-Switches)
 
@@ -81,7 +81,7 @@ The recommended settings for the Windows Memory Switches described on this page 
 * The [PAE Switch](#pae-switch) can be set on any computer, but it is not needed if the [NOEXECUTE Switch](#noexecute-switch) is also present
 * The [NOEXECUTE Switch](#noexecute-switch) should always be present and be set to OPTOUT
 * The [3GB Switch](#3gb-switch) should be set on any 32-bit version of Windows with **less than** 12GB memory
-* The [3GB Switch](#3gb-switch) should not be used on and 64-bit version of Windows
+* The [3GB Switch](#3gb-switch) should not be used on any 64-bit version of Windows
 * The [USERVA Switch](#userva-switch) should not be required if these recommendations are followed
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
