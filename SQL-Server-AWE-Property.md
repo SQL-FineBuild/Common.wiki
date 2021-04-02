@@ -1,9 +1,9 @@
 | Previous [SQL Server Memory Startup Switches](SQL-Server-Memory-Startup-Switches) | [Group Policy Management](Group-Policy-Management) Next |
 --- | ---
 
-The SQL Server property _Use AWE to allocate memory_ can significantly improve performance for a 32-bit version of SQL Server.  It can also give a minor improvement in performance for 64-bit versions of SQL Server 2005.  In order to understand how the use of AWE benefits SQL Server, it is important to know what is happening 'behind the scenes' when this option is used.
+The SQL Server property _Use AWE to allocate memory_ can significantly improve performance for a 32-bit version of SQL Server.  It can also give a minor improvement in performance for 64-bit versions of SQL Server 2005.  The AWE property only affectes the SQL Server database engine.  Other components (SSAS, SSRS, etc) cannot use AWE and must share memory below the 4GB line.
 
-The details of what happens for 32-bit versions of SQL Server are explained below:
+In order to understand how the use of AWE benefits SQL Server, it is important to know what is happening 'behind the scenes' when this option is used.  The details of what happens for 32-bit versions of SQL Server are explained below:
 
 * [Limitations of 32-bit Programs](#limitations-of-32-bit-programs)
 * [Using Memory above the 4GB Line](#using-memory-above-the-4gb-line)
@@ -84,9 +84,7 @@ The code to use extended memory in SQL Server was written by a different team wh
 
 2) Because a page of extended memory can only be read or written after it has been copied below the 4GB line, SQL Server only uses extended memory for the database buffer pool. 
 
-   The Database Buffer Pool was chosen because increasing the size of the buffer pool normally results in improved performance for SQL Queries.
-
-   Additionally, the database buffer pool pages get changed very seldom compared to other memory used by SQL Server.
+   The Database Buffer Pool was chosen because increasing the size of the buffer pool normally results in improved performance for SQL Queries.  Additionally, the database buffer pool pages get changed very seldom compared to other memory used by SQL Server.
 
 3) When SQL Server requests that memory is reserved for AWE use, it will make this request only once at SQL Server Startup time.  
 
@@ -128,10 +126,10 @@ The SQL Server AWE property should be used as shown in the table below.  SQL Fin
 
 | SQL Server Version | SQL Server Edition | Enable AWE |
 --- | --- | ---
-| SQL Server 2005 | All except Express and Workgroup | Yes |
-| SQL Server 2008, 2008R2 32-bit | All except Express and Workgroup | Yes |
 | All | Express Edition | No |
 | All | Workgroup Edition | No |
+| SQL Server 2005 | All except Express and Workgroup | Yes |
+| SQL Server 2008, 2008R2 32-bit | All except Express and Workgroup | Yes |
 | SQL Server 2008 and above 64-bit | All Editions | No |
 | SQL Server 2012 and above 32-bit | All Editions | No |
 
