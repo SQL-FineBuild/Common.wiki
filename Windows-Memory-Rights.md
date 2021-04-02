@@ -13,7 +13,7 @@ A number of other Windows Rights exist that are not relevant for SQL Server memo
 ## Lock Pages in Memory Right
 The _Lock Pages in Memory_ Right will let Windows honour an API call from a program to reserve a range of memory for its exclusive use.
 
-If Windows runs short of memory, it uses something like the following multi-stage process to reclaim memory from programs.  If enough memory is reclaimed at the end of a given stage, the following stages are not processed:
+If Windows runs short of memory, it uses a multi-stage process similar to that shown below to reclaim memory from programs.  If enough memory is reclaimed at the end of a given stage, the following stages are not processed:
 
 1) Non-essential program and Windows memory is moved to the Windows Page File
 
