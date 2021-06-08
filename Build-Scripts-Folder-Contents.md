@@ -248,7 +248,7 @@ This Cab file contains the following files.  These are installed into SQL Server
 --- | ---
 | Install.bat	Installation routine for the other files.
 | Job Archive suspect_pages.sql | Daily job to run spArchiveSuspectPages routine |
-| Proc FB_DBRestore.sql | Database Restore procedure |
+| [Proc FB_DBRestore](Proc-FB_DBRestore) | Database Restore procedure |
 | Proc spArchiveSuspectPages.sql | Move contents of the suspect_pages table to the DBA database, and alert the DBA if any suspect pages have been found |
 | Proc spCreateAgentProxy.sql | Simplify the creation of a SQL Agent proxy account |
 | Proc spDTSExportPackages.sql | Export details of DTS packages.  The automated export or import of DTS packages using SQL Server facilities will lose the layout of these packages and annotations in DTS Designer.  It will not affect how they work, just how they look in DTS Designer |
