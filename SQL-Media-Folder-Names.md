@@ -27,7 +27,7 @@ The table below maps the _/Edition:_ value to folder name (For example _SQL2016_
 
 If no _/Edition_ parameter is given, SQL FineBuild will default to using _/Edition:Eval_.
 
-The bit style of the operating system and the install language are also included in the discovery process, by the use of further suffixes.  SQL FineBuild will search for the most specific media first, then progressively search for less specific media until a suitable install media folder is found.
+The bit style of the operating system and the install language are also included in the discovery process, by the use of further suffixes.  SQL FineBuild will search for the most specific media first, then progressively search for less specific media until a suitable install media folder is found.  In the examples below the _DEU_ folders will not be considered for discovery unless a _/Language:DEU_ parameter is supplied - if no _/Language:_ parameter is given then SQL FineBuild will default to using English.
 
 | OS Type | Folder Name |
 --- | ---
@@ -61,7 +61,7 @@ If you use the folder structure above then the Media Folder parameters can be le
 | /PathSQLSP: | Path to the folder containing the SQL Server Service Packs and Cumulative Updates |
 | | Specify the path and name of the _\Service Packs_ folder if the default value is not being used. |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Special Builds](FineBuild-Special-Builds) | [Top](SQL-Media-Folder-Names) | Upgrade from Old Version of SQL Server Next |
 --- | --- | ---
