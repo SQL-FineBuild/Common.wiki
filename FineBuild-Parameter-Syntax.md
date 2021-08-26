@@ -23,7 +23,7 @@ The restrictions for parameter values are given below:
 
 * If a value contains an Account Name, the domain name must be under 254 characters and the user account name must be under 20 characters. BOL states this restriction for the Report Services service account, but it also applies to other accounts.
 
-* Values must not contain any of the characters below:
+* Values must not contain any of the characters below unless they are within a quoted string.  Quotes within a string must be specified twice:
 ```
   \ / : ; = , + ? “ ‘ [ ] < > | %
 ```
@@ -39,7 +39,7 @@ Other rules affecting parameters:
 
 All installation activity must be performed while logged on using an account that is a member of the local _Administrators_ group on the server on which SQL Server is being installed. The account must also be able to update the Windows registry using _REGEDIT_. When installing on Windows 2008 or above, FineBuild must be run using the Administrator context (i.e. Use _Run as Administrator_ or turn _User Access Control_ off).
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2018. [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021. [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) | [Top](FineBuild-Parameter-Syntax) | [SQL DB Parameters](SQL-DB-Parameters) Next |
 --- | --- | ---
