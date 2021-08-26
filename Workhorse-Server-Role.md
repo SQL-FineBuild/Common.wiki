@@ -1,10 +1,18 @@
-| Previous [Site Level Default Values](Site-Level-Default-Values) | [Lightweight Server Role](Lightweight-Server-Role) Next |
+| Previous [Sample Role Files](Sample-Role-Files) | [Lightweight Server Role](Lightweight-Server-Role) Next |
 --- | ---
 
-This page describes the Workhorse Server Role deployment file.
+This page describes Workhorse Server Role deployment.  This consists of the following steps:
+
+* [Workhorse Role Assumptions](#workhorse-role-assumptions)
+* [Create Role File](#create-role-file)
+* [Create Server File](#create-server-file)
+* [Install Process](#install-process)
+
+## Workhorse Role Assumptions
 
 The assumptions relating to this role are:
 
+* A number of servers will be created using this role
 * The operating system has use of 128 GB RAM and 32 processor cores, and may be running as a guest server
 * A separate drive letter is used for each type of database file
 * SQL Server is the only software installed, apart from installation-standard anti-virus and monitoring tools
@@ -13,8 +21,7 @@ The assumptions relating to this role are:
 * Some of the servers created within this role require the replication Distributor database
 * SQL client tools are not required
 * Java connectivity is required
-* A Buffer Pool extension file is required if SQL2014 is installed
-* A number of servers will be created using this role
+* A Buffer Pool extension file is required if SQL2014 or above is installed
 
 ## Create Role File
 
@@ -41,7 +48,7 @@ The role file contains all the parameters that define the role
 
 1) Create an install file for each server similar to the example below.  Call the file _PDGB01SQLD0020.bat_, for use with server PDGB01SQLD0020
 
-   The install file contains the parameters unique to the server, such as the account names and server name.
+   The install file contains the parameters unique to the server, such as the account names and server name
 ```
   REM Copyright FineBuild Team © 2014 - 2016.  Distributed under Ms-Pl License
   REM
@@ -67,17 +74,19 @@ The role file contains all the parameters that define the role
     /RSEXECPASSWORD:"Prf53g#fdf$Efbv8QGH3"           ^
    /SetupDistributor:Yes
 ```
-2) Create similar Server files for each of the other servers that will use this role.  
+2) Create similar Server files for each of the other servers that will use this role
 
-   The _/SetupDistributor:_ parameter should only be included for those servers that will act as a replication distributor.
+   [SQL Service Accounts](SQL-Service-Accounts) has recommendations about the use of service accounts.  The parameters relating to all accounts could be moved to the _SQLWorkhorse.bat_ file if the same accounts and passwords are used on all servers
 
-3) When each install file is run, it runs the role file to pick up the standard role parameters.  
+   The _/SetupDistributor:_ parameter should only be included for those servers that will act as a replication distributor
 
-   The role file then runs the environment default values file which in turn will invoke FineBuild with the combined set of parameters.
+## Install Process
 
-4) At run time add the _/AdminPassword:_ parameter to specify your password.  This will allow SQL FineBuild to log on automatically when it needs to perform a reboot.
+When each install file is run, it runs the role file to pick up the standard role parameters.  The role file then runs the environment default values file which in turn will invoke FineBuild with the combined set of parameters
+
+At run time add the _/AdminPassword:_ parameter to specify your password.  This will allow SQL FineBuild to log on automatically when it needs to perform a reboot
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Site Level Default Values](Site-Level-Default-Values) | [Top](Workhorse-Server-Role) | [Lightweight Server Role](Lightweight-Server-Role) Next |
+| Previous [Sample Role Files](Sample-Role-Files) | [Top](Workhorse-Server-Role) | [Lightweight Server Role](Lightweight-Server-Role) Next |
 --- | --- | ---
