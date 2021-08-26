@@ -34,7 +34,7 @@ The install media for SQL Server 2019 supplied by Microsoft is normally download
 ## Install Media Preparation Example
 The procedure for preparing the install media for Evaluation Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Folder Names](SQL-Media-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  
+The download locations given below were correct as of 10 June 2021, but they may change if new versions of these components are released or non-English versions are downloaded.  
 
 The file names given in the _SQL2019Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
@@ -96,7 +96,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
 1) Create a sub-folder of _SQL2019_ called _Service Packs_
 
-2) Create a sub-folder of _Service Packe_ called _RTM_
+2) Create a sub-folder of _Service Packs_ called _RTM_
 
    There are no Service Packs issued for SQL Server 2019.  All updates are in the form of Cumulative Updates (CUs)
 
@@ -104,7 +104,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\RTM_).  All Cumulative Updates for the RTM release are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
 
-   The _SQL2019Config.xml_ configuration file holds details of Cumulative Updates up to CU8.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
+   SQL FineBuild uses the standard Microsoft CU discovery during an install to find the latest available CU.  Even though the _SQL2019Config.xml_ file only holds details of Cumulative Updates up to CU11, additional CU files do not need to be added unless you also intend to use the _FineFix_ process to apply future CUs, in which case the _SQL2019Config.xml_ file should be updated to hold details of the new CUs.
 
    [KB4518398](https://support.microsoft.com/en-gb/help/4518398/kb4518398-sql-server-2019-build-versions) provides a list of all Cumulative Updates for SQL Server 2019.  For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update).
 
