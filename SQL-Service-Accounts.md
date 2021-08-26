@@ -17,7 +17,9 @@ SQL Server can be installed using either a domain or a local Service Account.  T
 
 A Service Account is no more than a normal account, but one that is used only to provide the credentials for a Windows Service.  The security applied to each service account can be tailored to provide the minimum rights required for the service, and the account should definitely not be given local Administrator authority.  SQL FineBuild will automatically apply the rights needed for each SQL Server service account.
 
-SQL FineBuild can use either local or domain accounts for services.  For Windows 2012 and above with SQL Server 2012 and above, FineBuild can also use _Group Managed Service Accounts_.  The parameters used for Service Accounts within SQL FineBuild are listed below:
+SQL FineBuild can use either local or domain accounts for services.  For Windows 2012 and above with SQL Server 2012 and above, FineBuild can also use _[Group Managed Service Accounts](#managed-service-accounts)_.  
+
+The parameters used for Service Accounts within SQL FineBuild are listed below:
 
 | Parameter | Default Value | Note | Description |
 --- | --- | :---: | ---
@@ -59,7 +61,7 @@ The Microsoft documentation about Virtual Accounts and Group Managed Service Acc
 
 * [Service Accounts Step-by-Step Guide](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd548356(v=ws.10))
 
-  Ignore information about Managed Service Accounts, it does not apply to Windows 2012
+  Ignore information about Managed Service Accounts, it applies only to Windows 2008 R2
 
 * [Windows 2012 Group Managed Service Accounts](https://techcommunity.microsoft.com/t5/Core-Infrastructure-and-Security/Windows-Server-2012-Group-Managed-Service-Accounts/ba-p/255910)
 
@@ -67,11 +69,11 @@ The Microsoft documentation about Virtual Accounts and Group Managed Service Acc
 
 * [Configure Windows Service Accounts and Permissions](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-windows-service-accounts-and-permissions?view=sql-server-2017).
 
-If Local Accounts or Domain Accounts are used, each SQL service should use a separate service account.  This is to avoid the risk of all services being compromised if the security of a single service account is breached.  Although it is not best practice, SQL FineBuild does support all services being installed using a single account if required.  
+Where a gMSA account is used then all Services of the same type can use the same account.  For example, all SQL DB services can share the same account, and all Analysis services can share a different account.  It is safe to do this because the password for a gMSA account is not human-readable so there is no risk of all services being compromised as there is no known way to breach the security of a gMSA account.
 
 If you need to get an account created, follow your site standards to do this.  Typically, the process takes about 2 days to complete.
 
-A Local Virtual Account and a Group Managed Service Account (gMSA) do not have a password.  If Local Virtual Accounts are used, FineBuild will create these automatically, but Group Managed Service Accounts must be created using _New-ADServiceAccount_ before running SQL FineBuild.
+A Local Virtual Account and a Group Managed Service Account (gMSA) do not have a human-readable password.  If Local Virtual Accounts are used, FineBuild will create these automatically, but Group Managed Service Accounts must be created using _New-ADServiceAccount_ before running SQL FineBuild.
 
 ### Prepare for gMSA Accounts
 
@@ -85,9 +87,9 @@ There are some pre-requisites that must be completed before a gMSA account can b
 
 ### Plan gMSA Group Requirements
 
-All gMSA accounts must have a Windows Group assigned in the _PrincipalsAllowedToRetrieveManagedPassword_ parameter of the _New-ADServiceAccount_ cmdlet to allow the account to be used.  It is important to plan a strategy for these group names.
+In order to use a gMSA account, it must have a Windows Group assigned in the _PrincipalsAllowedToRetrieveManagedPassword_ parameter of the _New-ADServiceAccount_.  It is important to plan a strategy for these group names.
 
-The recommended approach is to have a dedicated group for each SQL Server environment (Development, Acceptance, Production, etc) in your environment, and to use that group for all gMSA accounts intended for that environment.  If your environment has specific security policies for a set of servers you may want to use a separate group for each set of servers, but most organisations are likely to find that a single group for each environment is sufficient.  Even if you do use multiple groups, all Primary site and Disaster Recovery site installations for a given set of servers should normally use the same group.
+The recommended approach is to have a dedicated group for each SQL Server environment (Development, Acceptance, Production, etc) in your environment, and to use that group for all gMSA accounts intended for that environment.  If your environment has specific security policies for a set of servers you may want to use a separate group for each set of servers, but most organisations are likely to find that a single group for each environment is sufficient.  All Primary site and Disaster Recovery site installations for a given set of servers should normally use the same group.
 
 All the gMSA acounts and servers that will use a given gMSA account must be a member of the group specified for the account.  SQL FineBuild will automatically assign any memberships that are missing.
 
@@ -142,10 +144,9 @@ The optimum type of legacy Service Account is shown below:
 | Remote queries | Domain | Domain Account |
 | SQL Server Cluster | Domain | Domain Account |
 
-If Local Accounts or Domain Accounts are used, each SQL service should use a separate service account.  This is to avoid the risk of all services being compromised if the security of a single service account is breached.  Although it is not best practice, SQL FineBuild does support all services being installed using a single account if required.
+If Local Accounts or Domain Accounts are used, each SQL service should use a separate service account.  This is to avoid the risk of all services being compromised if the security of a single service account is breached.  Although it is not best practice, SQL FineBuild does support all services being installed using a single account if required.  
 
-If you need to get an account created, follow your site standards to do this.  Typically, the process takes about 2 days to complete.  For accounts that have passwords, the supplied password should immediately be changed and recorded in the [DBA Password Store](DBA-Password-Store).  The password must comply with site standards for service accounts, but it is recommended that a strong password of at least 30 characters is used.
-
+If you need to get an account created, follow your site standards to do this.  Typically, the process takes about 2 days to complete.  For accounts that have passwords, the supplied password should immediately be changed and recorded in the [DBA Password Store](DBA-Password-Store).  The password must comply with site standards for service accounts, and it is recommended that a strong password of at least 30 characters is used.
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
