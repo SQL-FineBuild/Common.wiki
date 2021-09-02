@@ -1,4 +1,4 @@
-| Previous [Connection String Stability](Connection-String-Stability) | [SQL Server Memory Management](SQL-Server-Memory-Management) Next |
+| Previous [Connection String Stability](Connection-String-Stability) | [Security Compliance](Security-Compliance) Next |
 --- | ---
  
 The DBA Team will need to keep a record of a large number of passwords as part of their normal work.  They should make sure they have a secure place to store these passwords.
@@ -9,7 +9,7 @@ One of the simplest methods is to use the built-in encryption features in Micros
 
 After the document is encrypted, the password for the document can be shared across all of the DBA Team.  If someone leaves the DBA Team, it is a simple process to re-encrypt the password document with a new password.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Connection String Stability](Connection-String-Stability) | [Top](DBA-Password-Store) | [SQL Server Memory Management](SQL-Server-Memory-Management) Next |
+| Previous [Connection String Stability](Connection-String-Stability) | [Top](DBA-Password-Store) | [Security Compliance](Security-Compliance) Next |
 --- | --- | ---
