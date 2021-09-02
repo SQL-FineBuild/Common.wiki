@@ -22,7 +22,7 @@ Cluster names can be generated as shown in the table below.  If the generated na
 | Fileserver Cluster | PDGB01SQLC01 | /ClusFSSuffix: | FS | PDGB01SQLC01IFS | /ClusterNameFS: |
 | SQL IS Cluster | PDGB01SQLC01 | /ClusISSuffix: | IS | PDGB01SQLC01IS | |
 | SQL RS Cluster | PDGB01SQLC01 | /ClusRSSuffix: | RS | PDGB01SQLC01RS | /ClusterNameRS: |
-| SQL Always On Cluster | PDGB01SQLC01 | /ClusAOSuffix: | AO | PDGB01SQLC01AOA | /ClusterNameAO: |
+| SQL Always On Listener | PDGB01SQLC01 | /ClusAOSuffix: | AO | PDGB01SQLC01AOA | /ClusterNameAO: |
 
 A further character is added to the MSDTC, SQL DB and SQLAS cluster names to allow for multiple instances of these services to be installed:
 
@@ -30,6 +30,7 @@ A further character is added to the MSDTC, SQL DB and SQLAS cluster names to all
 --- | --- | --- | --- | --- 
 | MSDTC Cluster | PDGB01SQLC01 | TC | | PDGB01SQLC01TCA |
 | SQL AS Cluster | PDGB01SQLC01 | AS | HR | PDGB01SQLC01ASB |
+| SQL DB Cluster | PDGB01SQLC01 | DB | (default) | PDGB01SQLC01DBA |
 | SQL DB Cluster | PDGB01SQLC01 | DB | HR | PDGB01SQLC01DBB |
 
 It is also suggested that a numeric suffix is given for each node in the cluster, as this will group all names used by a cluster together in AD or DNS.  This would result in the suggested node names shown below:
@@ -42,7 +43,7 @@ It is also suggested that a numeric suffix is given for each node in the cluster
 | Server Node 4 | N04 | PDGB01SQLC01N04 |
 | Server Node 5 | N05 | PDGB01SQLC01N05 |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [SQL FineBuild Cluster Overview](SQL-FineBuild-Cluster-Overview) | [Top](Cluster-Naming-Convention) | [Cluster IP Address Allocation](Cluster-IP-Address-Allocation) Next |
 --- | --- | ---
