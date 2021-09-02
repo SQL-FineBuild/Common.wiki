@@ -3,15 +3,15 @@
 
 The parameters that are useful for a SQL DB Install are given below.  The parameters cover both the basic install and the provisioning that can be performed by SQL FineBuild.
 
-If you are happy that the default value for a given parameter is right for your organisation then you do not need to provide that parameter.
+If you are happy that the default value for a given parameter is right for your organisation then you do not need to provide that parameter.  Where relevant, some parameters appear in multiple categories.
 
 When you run SQL FineBuild you should always provide an _/AdminPassword:_ parameter giving your own password in order to log on automatically after a reboot.
 
 ## Index
 
-The parameters are divided into the following sections:
+The parameters are divided into the following sections.  You should always loom at the [Basic Install](#basic-install) parameters, and then look at the additional parameters you need to provision specific items:
 
-* [Basic Install](#basic-install) 
+* [SQL DB Basic Install](#sql-db-basic-install) 
 * [Account Provisioning](#account-provisioning)
 * [Always On Provisioning](#always-on-provisioning) 
 * [Buffer Pool Extension Provisioning](#buffer-pool-extension-provisioning)
@@ -19,23 +19,30 @@ The parameters are divided into the following sections:
 * [Database Mail Provisioning](#database-mail-provisioning) 
 * [Database Maintenance Provisioning](#database-maintenance-provisioning)
 * [Data Quality and Master Data Services Provisioning](#data-quality-and-master-data-services-provisioning)
+* [Disk Volume and Folder Provisioning](#disk-volume-and-folder-provisioning)
 * [Distributed Replay Provisioning](#distributed-replay-provisioning)
 * [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning)
 * [External Services Provisioning](#external-services-provisioning)
-* [Management Data Warehouse Provisioning](#management-data-warehouse-provisioning)
 * [FileStream Provisioning](#filestream-provisioning)
 * [Full Text Search Provisioning](#full-text-search-provisioning)
+* [Management Data Warehouse Provisioning](#management-data-warehouse-provisioning)
+* [Network Provisioning](#network-provisioning)
 * [PolyBase Provisioning](#polybase-provisioning)
+* [Post Install Community Components Provisioning](#post-install-community-components-provisioning)
+* [Post Install SQL Server Configuration Provisioning](#post-install-sql-server-configuration-provisioning)
+* [Pre Install Provisioning](#pre-install-provisioning)
 * [Replication Provisioning](#replication-provisioning)
+* [Service Pack and Cumulative Update Provisioning](#service-pack-and-cumulative-update-provisioning)
+* [SQL Service Provisioning](#sql-service-provisioning)
 * [SQL Agent Provisioning](#sql-agent-provisioning) 
 * [tempdb Provisioning](#tempdb-provisioning) 
 * [Version Upgrade Provisioning](#version-upgrade-provisioning)
 * [Special Situations](#special-situations) 
 
 ---
-## Basic Install
+## SQL DB Basic Install
 
-The table below shows the parameters that are most commonly used with a SQL DB Install
+Parameters that are most commonly used with a SQL DB Install
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -46,73 +53,18 @@ The table below shows the parameters that are most commonly used with a SQL DB I
 | /SecurityMode: | (none) | Security Mode of SQL Server |
 | /SqlSvcAccount: | (none) | Name of SQL DB Service Account |
 | /SqlSvcPassword: | (none) | Password for SQL DB Service Account |
-| /GroupDBA: | (none) | Name of DBA _sysadmin_ group |
-| /GroupDBANonSA: | (none) | Name of DBA Non-sysadmin group |
 
 You should also consider the [Vol Parameters](FineBuild-Run-Time-Parameters#vol-parameters)
 
-The table below shows the parameters that can normally be left at their default values for a SQL DB Install
+The table below shows parameters that can normally be left at their default values for a SQL DB Install
 
 | Parameter | Default | Comment |
 --- | --- | --- 
-| /SetupGovernor: | (none) | Setup Resource Governor |
-| /AuditLevel: | 2 | Level of autiding within SQL Server |
-| /BrowserSvcAccount: | (none) | Name of SQL Browser Service Account |
-| /BrowserSvcPassword: | (none) | Password for SQL Browser Service Account |
-| /BrowserSvcStartupType: | Manual | (SQL2008 and above) SQL Browser service startup type |
-| /CollationSQL: | Latin1_General_CI_AS | Collation setting for SQL DB Engine |
-| /DirSQL: | MSSQL | Folder name to hold SQL Server database files, etc |
-| /DisableNetworkProtocols: | 0 | (SQL2005 Only) Code to disable various network protocols |
+| /EnableRANU: | 1 | Enable Run as Normal User (SQL Express Edition only) |
 | /ErrorReporting: | 0 | Automatically report errors back to Microsoft |
-| /LabBackup: | Backup | Volume Label to be applied to Backup Volume |
-| /LabData: | SQL Data | Volume Label to be applied to SQL Data Volume |
-| /LabDataFS: | FS Data | Volume Label to be applied to SQL FileStream Volume |
-| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
-| /LabLog: | SQL Log | Volume Label to be applied to SQL Log Volume |
-| /LabLogTemp: | Temp Log | Volume Label to be applied to SQL tempdb Log Volume |
-| /LabPrefix: | (none) | Prefix to be added to all Volume labels |
-| /LabSysDB: | SQL SysDB | Volume Label to be applied to SQL System Databases Volume |
-| /LabTemp: | SQL Temp | Volume Label to be applied to SQL tempdb data Volume |
-| /MaxDop: | (calculated) | Maximum Degree of Parallelism (based on number of Processors) |
-| /NPEnabled: | 1 | (SQL2008 and above) Named Pipes Protocol enabled |
-| /NumErrorLogs: | 30 | Number of SQL Server Errorlogs to be retained |
-| /NumTF: | 20 | Number of Trace Flag (/TFnn:) parameters to search for |
-| /PathSQLSP: | ..\Service Packs | Path to Service Packs folder |
-| /PID: | (none) | PID for SQL Server installation |
-| /RoleDBANonSA: | DBA_NonAdmin | DBA Non-Sysadmin System Role name |
-| /SetupParam: | Yes | Configure SQL Server Trace Flag parameters |
-| /SetupPBM: | Yes | Setup Policy Based Management |
-| /SetupServices: | Yes | Configure service recovery options |
-| /SetupSnapshot: | Yes | Configure Snapshot Isolation |
-| /SetupSPN: | Yes | Configure Service Principal Names |
+| /PID: | (discovered) | PID for SQL Server installation. Discovered from Install Media, except for SQL2005 |
 | /SetupSQLBC: | Yes | Install SQL Server Backward Compatibility components |
-| /SetupSQLDBFS: | Yes | Install SQL Server Filestream components |
-| /SetupSQLInst: | Yes | Configure SQL Server *Properties* options |
-| /SetupSQLServer: | Yes | Configure SQL Server Surface Area options |
-| /spConfigureCLREnabled: | 1 | Enable CLR |
-| /spConfigureCostThreshold: | 20 | Cost Threshold fopr Parallelism |
-| /spConfigureMaxServerMemory: | (calculated) | Maximum memory for SQL Server |
-| /spConfigureOptimizeForAdHocWorkloads: | 1 | Enable Optimize for Ad-Hoc Workloads |
-| /spConfigureRemoteAdminConnections: | 1 | Enable Remote Management of SQL Server |
-| /spConfigureRemoteProcTrans: | 0 | Enable MSDTC support for Remote Procedure execution |
-| /SQLAutoStart: | 1 | (SQL2005 only) SQL DB service startup type  
-| /SQLSvcStartupType: | Automatic | (SQL2008 and above) SQL DB service startup type |
-| /SQLBrowserAutoStart: | 0 | (SQL2005 only) SQL Browser service startup type |
-| /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
-| /SQLOperator: | SQL Alerts | Default Operator name for Alert notification |
-| /SQLWriterAutoStart: | 0 | (SQL2005 only) SQL VDI Writer service startup type |
-| /SPLevel: | (see text) | Desired Service Pack Level.  Varies dependent on SQL Version |
-| /SPCULevel: | (see text) | Desired Cumulative Update Level.  Varies dependent on SQL Version, but not relevant for SQL 2012 and above |
-| /SQLProgDir: | Microsoft SQL Server | High-level folder name for SQL Server programs |
 | /SQMReporting: | 0 | ??? |
-| /TCPEnabled: | 1 | Enable TCP Protocol |
-| /TCPPort: | 1433 | Port for SQL Server |
-| /TCPPortDAC: | 1434 | Port for SQL Server DAC |
-| /TelvcAccount: | (none) | Name of SQL Telemetry Service Account |
-| /TelSvcPassword: | (none) | Password for SQL Telemetry Service Account |
-| /TelSvcStartupType: | Manual | SQL Telemetry service startup type |
-| /TF*nn*: | (none) | Additional SQL Server Startup Trace Flags (*nn* is 01 to 20) |
-| /WriterSvcStartupType: | Manual | (SQL2008 and above) SQL VDI Writer service startup type |
 
 [Index](#index)
 
@@ -122,42 +74,44 @@ The table below shows the parameters that can normally be left at their default 
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupCmdShell: | No | Setup xp_cmdshell Proxy Account |
+| /SetupOldAccounts: | Yes | Remove redundant accounts created during SQL install |
+| /SetupSAAccounts: | Yes | Configure sysadmin accounts |
+| /SetupSAPassword: | Yes | Configure sa account password |
+| /SetupStdAccounts: | Yes | Configure SQL Server standard accounts |
 | /CmdShellAccount: | (none) | Name of xp_Cmdshell Proxy Account |
 | /CmdShellPassword: | (none) | Password for xp_Cmdshell Proxy Account |
 | /GroupDBA: | (none) | Name of DBA _sysadmin_ group |
 | /GroupDBANonSA: | (none) | Name of DBA non _sysadmin_ group |
 | /NTAuthAccount: | Network Service | (Windows 2008 R2 and below) Default Service Account name |
-| /NumLogins: | 20 | Number of accounts to search for |
+| /NumLogins: | 20 | Maximum number of Additional Accounts to process |
+| /RoleDBANonSA: | DBA_NonAdmin | DBA Non-Sysadmin System Role name |
 | /saName: | sa | New name of sa account |
-| /SetupOldAccounts: | Yes | Remove redundant accounts created during SQL install |
-| /SetupSAAccounts: | Yes | Configure sysadmin accounts |
-| /SetupSAPassword: | Yes | Configure sa account password |
-| /SetupStdAccounts: | Yes | Configure SQL Server standard accounts |
-| /SetupStretch: | No | Configure Azure Strtch Database support |
-| /SetupSysDB: | Yes | Configure System Database options |
-| /SetupSysIndex: | Yes | Configure additional indexes for System Databases |
-| /SetupSysManagement: | Yes | Configure system management routines |
-| /SetupSystemViews: | Yes | Install *System Views* chart |
+| /SecurityMode: | (none) | Security Mode of SQL Server |
+| /SQLOperator: | SQL Alerts | Default Operator name for Alert notification |
 | /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
-| /UserLogin*nn*: | (none) | Additional SQL logins (*nn* is 01 to 20) |
-| /UserPassword*nn*: | (none) | Passwords for additional SQL logins (*nn* is 01 to 20) |
-| /WinLogin*nn*: | (none) | Additional Windows logins (*nn* is 01 to 20) |
+| /UserLogin*nn*: | (none) | Additional SQL logins (*nn* is 01 to _NumLogins_) |
+| /UserPassword*nn*: | (none) | Passwords for Additional SQL logins (*nn* is 01 to _NumLogins:_) |
+| /WinLogin*nn*: | (none) | Additional Windows logins (*nn* is 01 to _NumLogins_) |
 
 [Index](#index) 
 
 ---
 ## Always On Provisioning
 
-This section shows the parameters that can be added to the basic install in order to provision for Always On.  These parameters are only valid if you are installing on to a Windows Cluster.
+Parameters that can be added to the basic install in order to provision for Always On.  These parameters are only valid if you are installing on to a Windows Cluster.
 
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupAlwaysOn: | No | Setup Always On |
-| /SetupAODB: | No | Add databases to Availability Group |
+| /SetupAOAlias: | (none) | Setup DNS Alias for Availability Group |
+| /SetupAODB: | No | Add existing databases to Availability Group |
+| /SetupAOProcs: | (none) | Install procedures for managing Availability Groups |
+| /AGName: | (none) | Name of Availability Group (non-clustered only) |
+| /AGDagName: | (none) | Name of Distributed Availability Group |
 | /ClusterNameAO: | (calculated) | Name of Always On Cluster |
+| /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
 | /ClusAOIPSuffix: | (calculated) | TCP final octet for AO Cluster address |
 | /EncryptAO: | AES | Encryption algorithm for Always On communications |
-| /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
 | /TCPPortAO: | 5022 | Port for Always On communication |
 
 [Index](#index)
@@ -169,13 +123,14 @@ This section shows the parameters that can be added to the basic install in orde
 --- | --- | ---
 | /SetupBPE: | No | Setup Buffer Pool Extension |
 | /BPEFile: | 100 GB | Size of BPE File |
+| /LabBPE: | BPE | Volume Label to be applied to BPE Volume |
 
 [Index](#index)
 
 ---
 ## Cluster Provisioning
 
-This section shows the parameters that can be added to the basic install in order to provision a SQL Server Cluster.  These parameters are only valid if you are installing on to a Windows Cluster.
+Parameters that can be added to the basic install in order to provision a SQL Server Cluster.  These parameters are only valid if you are installing on to a Windows Cluster.
 
 Cluster names can either be generated automatically or supplied by you.  See [Cluster Naming Convention](Cluster-Naming-Convention) for more details of how this is done.
 
@@ -186,12 +141,13 @@ The table below shows the parameters that are most commonly used with a SQL Serv
 | /SetupSQLDBCluster: | No | Set to YES to install a SQL Server DB Engine Cluster |
 | /SetupAPCluster: | No | Enforce Active/Passive cluster configuration |
 
-The following parameters are mandatory for SQL2005 but not required for more recent versions:
+The following parameters are mandatory for SQL2005 or for installing on Windows 2003, but are not required for more recent versions:
 
 | Parameter | Default | Comment |
 --- | --- | ---
 | /AgtClusterGroup: | (none) | Local Group holding SQL Agent Service Accounts |
 | /SQLClusterGroup: | (none) | Local Group holding SQL DB Service Accounts |
+| /FTSClusterGroup: | (none) | Name of FTS Cluster Group |
 
 The table below shows the parameters that can normally be left at their default values for a SQL Server Cluster Install
 
@@ -208,7 +164,6 @@ The table below shows the parameters that can normally be left at their default 
 | /ClusDBSuffix: | DB | Suffix added to Windows Cluster Name to form the DB Engine Cluster Name |
 | /ClusWinSuffix: | (none) | Suffix _removed_ from Windows Cluster Name before forming remaining cluster names |
 | /ConfirmIPDependencyChange: | 0 | Prompt for IP Dependency Change for Distributed Clusters |
-| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
 | /NetNameSource: | CLUSTER | Source of names to be assigned to Network Adaptors |
 | /PreferredOwner: | (none) | Preferred Server to own Cluster Roles |
 | /SetupClusterShares: | No | Setup Shares for Cluster Volumes |
@@ -219,12 +174,13 @@ The table below shows the parameters that can normally be left at their default 
 ---
 ## Database Mail Provisioning
 
-This section shows the parameters that can be added to the basic install in order to provision for Database Mail.
+Parameters that can be added to the basic install in order to provision for Database Mail.
 
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupDBMail: | Yes | Setup Database Mail |
 | /DBMailProfile: | Public DB Mail | Name of default public DB Mail profile |
+| /DBAEmail: | (none) | Email Address for DBA Alert Messages |
 | /MailServer: | (none) | Mail Server Name or Alias |
 | /SQLEmail: | (DBAEmail) | DBMail public Email Address |
 
@@ -238,16 +194,14 @@ This section shows the parameters that can be added to the basic install in orde
 | /SetupDBAManagement: | Yes | Setup basic DBA management routines |
 | /SetupDBOpts: | Yes | Setup FineBuild Standard Database Options |
 | /SetupGenMaint: | Yes | Setup advanced generic database maintenance |
-| /BackupStart: | 21:00:00 | Time Database Full Backups will start |
-| /BackupRetain: | 23 | Number of hours a Full or Differential Backup will be retained |
-| /BackupLogFreq: | 60 | Number of minutes between Database Log Backups |
-| /BackupLogRetain: | 24 | Number of hours a Log Backup will be retained |
 | /DBA_DB: | DBA_Data | Database name to hold DBA routines |
 | /DBAEmail: | (none) | Email Address for DBA Alert Messages |
 | /DBOwner: | DBOwner | Name of default Database Owner account |
-| /DirDBA: | DBA Files | Folder name to hold DBA files |
 | /JobCategory: | Database Maintenance | Name of Job Category for Database Maintenance jobs |
-| /LabDBA: | DBA Misc | Volume Label to be applied to DBA Files Volume |
+| /SetBackupStart: | 21:00:00 | Time Database Full Backups will start |
+| /SetBackupRetain: | 23 | Number of hours a Full or Differential Backup will be retained |
+| /SetBackupLogFreq: | 60 | Number of minutes between Database Log Backups |
+| /SetBackupLogRetain: | 24 | Number of hours a Log Backup will be retained |
 
 [Index](#index)
 
@@ -270,7 +224,41 @@ This section shows the parameters that can be added to the basic install in orde
 [Index](#index)
 
 ---
+## Disk Volume and Folder Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /DirDBA: | DBA Files | Folder name to hold DBA files |
+| /DirSQL: | MSSQL | Folder name to hold SQL Server database files, etc |
+| /LabBackup: | Backup | Volume Label to be applied to Backup Volume |
+| /LabData: | SQL Data | Volume Label to be applied to SQL Data Volume |
+| /LabDataFS: | FS Data | Volume Label to be applied to SQL FileStream Volume |
+| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
+| /LabDBA: | DBA Misc | Volume Label to be applied to DBA Files Volume |
+| /LabLog: | SQL Log | Volume Label to be applied to SQL Log Volume |
+| /LabLogTemp: | Temp Log | Volume Label to be applied to SQL tempdb Log Volume |
+| /LabPrefix: | (none) | Prefix to be added to all Volume labels |
+| /LabSysDB: | SQL SysDB | Volume Label to be applied to SQL System Databases Volume |
+| /LabTemp: | SQL Temp | Volume Label to be applied to SQL tempdb data Volume |
+| /PathSQLSP: | ..\Service Packs | Path to Service Packs folder |
+| /SQLProgDir: | Microsoft SQL Server | High-level folder name for SQL Server programs |
+| /VolData: | (System Drive) | Volume to host SQL DB data files |
+| /VolBackup: | (VolData) | Volume to host SQL DB data files |
+| /VolDataFS: | (VolData) | Volume to host SQL DB Filestream files |
+| /VolDataFT: | (VolData) | Volume to host Full Text files |
+| /VolTemp: | (VolData) | Volume to host tempdb data files |
+| /VolLog: | (VolData) | Volume to host SQL DB data files |
+
+| /VolLogTemp: | (VolLog) | Volume to host tempdb log file |
+
+[Index](#index)
+
+---
 ## Distributed Replay Provisioning
+
+Parameters to provision Distributed Replay.
+
+For SQL2008 R2 and below these functions are provided via [Install RML Utilities](Install-RML-Utilities).
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -297,6 +285,7 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /SetupDTCNetAccess: | No | Setup MSDTC Network Access |
 | /ClusDTCIPSuffix: | (calculated) | TCP final octet for DTC Cluster address |
 | /DTCMultiInstance: | Yes | Create a dedicated MSDTC Cluster for each SQL DB Instance Cluster |
+| /LabDTC: | MSDTC | Volume Label to be applied to MSDTC Volume |
 | /TCPPortDTC | 13300 | Port for DTC communication |
 
 [Index](#index)
@@ -320,8 +309,10 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 
 | Parameter | Default | Comment |
 --- | --- | ---
+| /SetupSQLDBFS: | Yes | Install SQL Server Filestream components |
 | /FileStreamLevel: | 2 | Level of Filestream provisioning |
 | /FileStreamShareName: | FS(instance) | Share Name for Filestream |
+| /LabDataFS: | FS Data | Volume Label to be applied to SQL FileStream Volume |
 | /VolDataFS: | (VolData) | Volume to host FileStream files |
 
 [Index](#index)
@@ -335,6 +326,7 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /SetupFT: | Yes | Configure SQL Server Full Text options |
 | /SetupSemantics: | Yes | Install Semantic Search database |
 | /VolDataFT: | (VolData) | Volume to host Full Text files |
+| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
 
 [Index](#index)
 
@@ -347,6 +339,20 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /ManagementDW: | ManagementDW | Database name for Management Data Warehouse |
 | /MDWAccount: | (none) | Name of MDW Data Collector Proxy Account |
 | /MDWPassword: | (none) | Password for MDW Data Collector Proxy Account |
+
+[Index](#index)
+
+---
+## Network Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /DisableNetworkProtocols: | 0 | (SQL2005 Only) Code to disable various network protocols |
+| /NetNameSource: | Cluster | Source for renaming network names |
+| /NPEnabled: | 1 | (SQL2008 and above) Named Pipes Protocol enabled |
+| /TCPEnabled: | 1 | Enable TCP Protocol |
+| /TCPPort: | 1433 | Port for SQL Server |
+| /TCPPortDAC: | 1434 | Port for SQL Server DAC |
 
 [Index](#index)
 
@@ -368,6 +374,72 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 [Index](#index)
 
 ---
+## Post Install Community Components Provisioning
+
+Parameters that can install and configure Communuity Components
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupSystemViews: | Yes | Install *System Views* chart |
+
+[Index](#index)
+
+---
+## Post Install SQL Server Configuration Provisioning
+
+Parameters that control SQL Server configuration
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupGovernor: | (none) | Setup Resource Governor |
+| /SetupParam: | Yes | Configure SQL Server Trace Flag parameters |
+| /SetupPBM: | Yes | Setup Policy Based Management |
+| /SetupServices: | Yes | Configure service recovery options |
+| /SetupServiceRights: | Yes | Configure service access rights (not used) |
+| /SetupSnapshot: | Yes | Configure Snapshot Isolation |
+| /SetupSQLDebug: | (none) | Setup Stored Procedure Remote Debugging ports |
+| /SetupSQLInst: | Yes | Configure SQL Server *Properties* options |
+| /SetupSQLServer: | Yes | Configure SQL Server Surface Area options |
+| /SetupStretch: | No | Configure Azure Strtch Database support |
+| /SetupSysDB: | Yes | Configure System Database options |
+| /SetupSysIndex: | Yes | Configure additional indexes for System Databases |
+| /SetupSysManagement: | Yes | Configure system management routines |
+| /AuditLevel: | 2 | Level of auditing within SQL Server |
+| /CollationSQL: | Latin1_General_CI_AS | Collation setting for SQL DB Engine |
+| /MaxDop: | (calculated) | Maximum Degree of Parallelism (based on number of Processors) |
+| /NumErrorLogs: | 30 | Number of SQL Server Errorlogs to be retained |
+| /NumTF: | 20 | Maximum number of Trace Flag (/TFnn:) parameters to configure |
+| /SetCLREnabled: | 1 | Enable CLR |
+| /SetCostThreshold: | 20 | Cost Threshold fopr Parallelism |
+| /SetMemOptHybridBP: | (none) | Set to ON to enable Hybrid Buffer Pool |
+| /SetMemOptTempdb: | (none) | Set to ON to enable Memory Optimised Tempdbl |
+| /SetOptimizeForAdHocWorkloads: | 1 | Enable Optimize for Ad-Hoc Workloads |
+| /SetRemoteAdminConnections: | 1 | Enable Remote Management of SQL Server |
+| /SetRemoteProcTrans: | 0 | Enable MSDTC support for Remote Procedure execution |
+| /SqlMaxMemory: | (calculated) | Maximum memory for SQL Server |
+| /SqlMinMemory: | (calculated) | Minimum memory for SQL Server |
+| /TF*nn*: | (none) | Additional SQL Server Startup Trace Flags (*nn* is 01 to (NumTF)) |
+
+[Index](#index)
+
+---
+## Pre Install Provisioning
+
+Parameters that prepare the server for the install of SQL Server
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupNoDefrag: | (none) | Disable Windows disk defragmentation |
+| /SetupPowerCfg: | (none) | [Setup Power Configuration](Setup-Power-Configuration) |
+| /SetupPS1: | (none) | Install PowerShell V1 |
+| /SetupPS2: | Yes | Install PowerShell V2 |
+| /SetupSPN: | Yes | Configure Service Principal Names |
+| /SetupTLS12: | (none) | Configure TLS 1.2 |
+| /SetupWinAudit: | (none) | [Setup Windows Audit](Setup-Windows-Audit) options |
+
+[Index](#index)
+
+---
 ## Replication Provisioning
 
 | Parameter | Default | Comment |
@@ -380,9 +452,60 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 [Index](#index)
 
 ---
+## Service Pack and Cumulative Update Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SPLevel: | (varies) | Desired Service Pack Level.  Varies dependent on SQL Version |
+| /SPCULevel: | (varies) | Desired Cumulative Update Level.  Varies dependent on SQL Version, but not relevant for SQL 2012 and above |
+
+[Index](#index)
+
+---
+## SQL Service Provisioning
+
+Parameters that provision the various services associated with SQL Server.  These can normally be left at their default values.
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /AGTSvcStartupType: | Automatic | (SQL2008 and above) SQL Agent service startup type |
+| /AGTAutoStart: | 1 | (SQL2005 only) SQL Agent service startup type |
+| /AgtSvcAccount: | (SqlSvcAccount) | Name of SQL Agent Service Account |
+| /AgtSvcPassword: | (SqlSvcPassword) | Password for SQL Agent Service Account |
+| /BrowserSvcAccount: | (none) | Name of SQL Browser Service Account |
+| /BrowserSvcPassword: | (none) | Password for SQL Browser Service Account |
+| /BrowserSvcStartupType: | Manual | (SQL2008 and above) SQL Browser service startup type |
+| /CltSvcAccount: | (none) | Name of Distributed Replay Client Service Account |
+| /CltSvcPassword: | (none) | Password for Distributed Replay Client Service Account |
+| /CltStartupType: | Manual | Distributed Replay Controller Service startup type |
+| /CtlrSvcAccount: | (none) | Name of Distributed Replay Controller Service Account |
+| /CtlrSvcPassword: | (none) | Password for Distributed Replay Controller Service Account |
+| /CtlrStartupType: | Manual | Distributed Replay Controller Service startup type |
+| /ExtSvcAccount: | (none) | Name of External Services Service Account |
+| /ExtSvcPassword: | (none) | Password for External Services Service Account |
+| /PBDMSSvcAccount: | (none) | Name of PolyBase Data Mover Service Account |
+| /PBDMSSvcPassword: | (none) | Password for PolyBase Data Mover Service Account |
+| /PBDMSSvcStartupType: | Automatic | PolyBase Data Mover Service startup type |
+| /PBEngSvcAccount: | (none) | Name of PolyBase Engine Service Account |
+| /PBEngSvcPassword: | (none) | Password for PolyBase Engine Service Account |
+| /PBEngSvcStartupType: | Automatic | PolyBase Engine Service startup type |
+| /SQLAutoStart: | 1 | (SQL2005 only) SQL DB service startup type |
+| /SqlSvcAccount: | (none) | Name of SQL DB Service Account |
+| /SqlSvcPassword: | (none) | Password for SQL DB Service Account |
+| /SQLSvcStartupType: | Automatic | (SQL2008 and above) SQL DB service startup type |
+| /SQLBrowserAutoStart: | 0 | (SQL2005 only) SQL Browser service startup type |
+| /SQLWriterAutoStart: | 0 | (SQL2005 only) SQL VDI Writer service startup type |
+| /TelvcAccount: | (none) | Name of SQL Telemetry Service Account |
+| /TelSvcPassword: | (none) | Password for SQL Telemetry Service Account |
+| /TelSvcStartupType: | Manual | SQL Telemetry service startup type |
+| /WriterSvcStartupType: | Manual | (SQL2008 and above) SQL VDI Writer service startup type |
+
+[Index](#index)
+
+---
 ## SQL Agent Provisioning
 
-This section shows the parameters that can be added to the Basic Install in order to provision SQL Agent. 
+Parameters that can be added to the Basic Install in order to provision SQL Agent. 
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -400,7 +523,7 @@ This section shows the parameters that can be added to the Basic Install in orde
 ---
 ## tempdb Provisioning
 
-This section shows the parameters that can be added to the Basic Install in order to provision tempdb. 
+Parameters that can be added to the Basic Install in order to provision tempdb. 
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -416,7 +539,7 @@ This section shows the parameters that can be added to the Basic Install in orde
 ---
 ## Version Upgrade Provisioning
 
-This section shows the parameters that can be added to the Basic Install in order to provision an upgrade to a new version of SQL Server. 
+Parameters that can be added to the Basic Install in order to provision an upgrade to a new version of SQL Server. 
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -431,7 +554,7 @@ This section shows the parameters that can be added to the Basic Install in orde
 
 * [Non-English Versions Of SQL Server](Non-English-Versions-Of-SQL-Server) - please refer to the link for details of the parameters you need
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2018 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) | [Top](SQL-DB-Parameters) | [SQL AS Parameters](SQL-AS-Parameters) Next |
 --- | --- | ---
