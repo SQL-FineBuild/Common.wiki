@@ -1,4 +1,4 @@
-| Previous [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) | [Site Level Default Values](Site-Level-Default-Values) Next |
+| Previous [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) | [Sample Role Files](Sample-Role-Fles) Next |
 --- | ---
 
 For [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) the SQL FineBuild scripts should be stored in a site SQL Files folder.   The use of such a folder will allow you to upgrade to a new SQL Server version or new SQL FineBuild version without having to change your install files.
@@ -21,7 +21,11 @@ The process for creating a SQL FineBuild SQL Files Folder is:
 
    Give it a suitable name for your organisation (eg _\AcmeSQLFiles_) as shown in [SQL Media Folder Names](SQL-Media-Folder-Names)
 
-2) Copy the file _CmdHere.bat_ from one of the FineBuild folders into your Site SQL Files Folder
+2) Restrict the folder security
+
+   TheSite SQL Files Folder will typically contain passwords for some accounts.  Access to this folder should be restricted to members of the DB Team
+
+3) Copy the file _CmdHere.bat_ from one of the FineBuild folders into your Site SQL Files Folder
 
    All the other files shown in this folder are described in [Sample Role Files](Sample_Role_Files)
 
@@ -29,5 +33,5 @@ The process for creating a SQL FineBuild SQL Files Folder is:
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) | [Top](Site-SQL-Files-Folder) | [Site Level Default Values](Site-Level-Default-Values) Next |
+| Previous [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) | [Top](Site-SQL-Files-Folder) | [Sample Role Files](Sample-Role-Fles) Next |
 --- | --- | ---
