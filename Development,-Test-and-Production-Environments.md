@@ -1,4 +1,4 @@
-| Previous [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) | [SQL Server Version and Edition](SQL-Server-Version-and-Edition) Next |
+| Previous [SQL Server Deployment Architecture](SQL-Server-Deployment-Architecture) | [Scale Up and Scale Out](Scale-Up-and-Scale-Out) Next |
 --- | ---
 
 A fundamental best-practice principle for SQL Server is to use separate servers for Development, Test and Production use.  This is to cover both separation of responsibilities governance issues and server stability and performance issues.  
@@ -37,5 +37,5 @@ In addition to pre-production automated testing, some organisations will also sc
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) | [Top](Development,-Test-and-Production-Environments) | [SQL Server Version and Edition](SQL-Server-Version-and-Edition) Next |
+| Previous [SQL Server Deployment Architecture](SQL-Server-Deployment-Architecture) | [Top](Development,-Test-and-Production-Environments) | [Scale Up and Scale Out](Scale-Up-and-Scale-Out) Next |
 --- | --- | ---
