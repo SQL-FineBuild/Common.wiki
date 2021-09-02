@@ -9,7 +9,7 @@ This page contains a brief description of all of the Parameters that can be used
 | | **Parameters by Function** |
 | [SQL DB Parameters](SQL-DB-Parameters) | Parameters for a SQL DB Install |
 | [SQL AS Parameters](SQL-AS-Parameters) | Parameters for an Analysis Services Install |
-| SQL RS Parameters | Parameters for a Report Services Install |
+| [SQL RS Parameters](SQL-RS-Parameters) | Parameters for a Report Services Install |
 | SQL IS Parameters | Parameters for an Integration Services Install |
 | SQL Tools Parameters | Parameters for a Community Tools Install |
 | SQL Misc Parameters | Parameters for minor services Install |
@@ -18,7 +18,7 @@ This page contains a brief description of all of the Parameters that can be used
 | [FineBuild Setup Parameters](FineBuild-Setup-Parameters) | Parameters that control the setup of software by SQL FineBuild |
 | [FineBuild Run Time Parameters](FineBuild-Run-Time-Parameters) | Parameters that are only specified at SQL FineBuild run time |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
 | Previous [FineBuild Components Inventory](FineBuild-Components-Inventory) | [Top](FineBuild-Parameter-Inventory) | [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) Next |
 --- | --- | ---
