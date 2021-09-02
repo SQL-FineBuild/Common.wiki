@@ -1,4 +1,4 @@
-| Previous [Development, Test and Production Environments](Development,-Test-and-Production-Environments) | [Connection String Stability](Connection-String-Stability) Next |
+| Previous [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) | [Connection String Stability](Connection-String-Stability) Next |
 --- | ---
 
 It is important to choose the correct SQL Server Version and Edition in order to deliver the most cost-effective database environment to the Business.
@@ -59,5 +59,5 @@ There wil be some situations where other SQL Server Editions are appropriate.
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Development, Test and Production Environments](Development,-Test-and-Production-Environments) | [Top](SQL-Server-Version-and-Edition) | [Connection String Stability](Connection-String-Stability) Next |
+| Previous [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) | [Top](SQL-Server-Version-and-Edition) | [Connection String Stability](Connection-String-Stability) Next |
 --- | --- | ---
