@@ -1,4 +1,4 @@
-| Previous [SQL Server Version and Edition](SQL-Server-Version-and-Edition) | [Scale Up and Scale Out](Scale-Up-and-Scale-Out) Next |
+| Previous [SQL Server Version and Edition](SQL-Server-Version-and-Edition) | [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) Next |
 --- | ---
 
 The term _Connection String Stability_ relates to avoiding changes to the connection strings used to connect to SQL Server regardless of changes in the underlying SQL Server topography.  
@@ -145,5 +145,5 @@ It should now be possible for a user to enter _//ACMEReports_ in their browser a
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Server Version and Edition](SQL-Server-Version-and-Edition) | [Top](Connection-String-Stability) | [Scale Up and Scale Out](Scale-Up-and-Scale-Out) Next |
+| Previous [SQL Server Version and Edition](SQL-Server-Version-and-Edition) | [Top](Connection-String-Stability) | [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) Next |
 --- | --- | ---
