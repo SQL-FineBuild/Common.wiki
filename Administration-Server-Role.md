@@ -1,4 +1,4 @@
-| Previous [Developer Workstation Role](Developer-Workstation-Role) | [Installing SQL Server on Windows Core](Installing-SQL-Server-on-Windows-Core) Next |
+| Previous [Developer Workstation Role](Developer-Workstation-Role) | [Site Level Default Values](Site-Level-Default-Values) Next |
 --- | ---
 
 This page describes the Administration Server Role deployment file.
@@ -23,7 +23,7 @@ The assumptions relating to this role are:
 
 3) When the _SQLAdmin_ file is run, it runs the environment default values file which in turn invokes FineBuild with the combined set of parameters.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Developer Workstation Role](Developer-Workstation-Role) | [Top](Administration-Server-Role) | [Installing SQL Server on Windows Core](Installing-SQL-Server-on-Windows-Core) Next |
+| Previous [Developer Workstation Role](Developer-Workstation-Role) | [Top](Administration-Server-Role) | [Site Level Default Values](Site-Level-Default-Values) Next |
 --- | --- | ---
