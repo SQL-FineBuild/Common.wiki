@@ -1,22 +1,27 @@
-| Previous [Scale Up and Scale Out](Scale-Up-and-Scale-Out) | [Site SQL Files Folder](Site-SQL-Files-Folder) Next |
+| Previous [Scale Up and Scale Out](Scale-Up-and-Scale-Out) | [SQL Server Version and Edition](SQL-Server-Version-and-Edition) Next |
 --- | ---
 
-SQL Server Analysis Services (SSAS) ands PowerBI Server are important components in providing a scalable advances reporting environment.  Each organisation needs to decide what resources they wish to dedicate to these components, and this section looks at how their use can be optimised to provide these capabilities while using the minimum possible CPU and memory resources.
+SQL Server Analysis Services (SSAS) ands PowerBI Server are important components in providing a scalable advanced reporting environment.  Each organisation needs to decide what resources they wish to dedicate to these components, and this section looks at how their use can be optimised to provide these capabilities while using the minimum possible CPU and memory resources.
 
-There are a number of ways in which SSAS and PowerBI can be used within an organisation.  The main methods of operation are shown below, along with their advantages and disadvantages.  The recommended approach is shown in the _Optimal_ column:
+Developing reports for an organisation is a complex process, and there is no magic bullet that will eliminate complexity and performance issues.  Each site needs to decide where it will put the complexity, and deal with the management and performance issues that arise.  
+
+There are a number of ways in which SSAS and PowerBI can be used within an organisation to help manage these issues.  The main methods of operation are shown below, along with their advantages and disadvantages.  The items are grouped to show the optimal approach if the design complexity is focussed on the Schema or the Report:
 
 | Item | Optimal | Description |
  :--- | :---: | :---
+| | | **Complexity Choices** |
+| [Complexity Focussed on Reports](#complexity-focussed-on-reports) | **Report** | Implications of focussing complexity into individual reports |
+| [Complexity Focussed on Schema](#complexity-focussed-on-schema) | **Schema** | Implications of focussing complexity on the database schema |
 | | | **SSAS Use** |
-| [SSAS Tabular Mode with Live Connect](#ssas-tabular-mode-with-live-connect) | **Yes** | Combination of Live Connect and Columnstore Indexing provides fast query performance with minimal resource use |
-| [SSAS Tabular Model Design Using Perspectives](#ssas-tabular-model-design-using-perspectives) | **Yes** | Provides abstraction layer to tailor data presentation to the needs of a report |
-| [SSAS Tabular Mode with Imported Data](#ssas-tabular-mode-with-imported-data) | No | Provides fast query performance but requires dedicated resource use |
+| [SSAS Tabular Mode with Live Connect](#ssas-tabular-mode-with-live-connect) | **Schema** | Combination of Live Connect and Columnstore Indexing provides fast query performance with minimal resource use |
+| [SSAS Tabular Model Design Using Perspectives](#ssas-tabular-model-design-using-perspectives) | **Both** | Provides abstraction layer to tailor data presentation to the needs of a report |
+| [SSAS Tabular Mode with Imported Data](#ssas-tabular-mode-with-imported-data) | **Report** | Provides fast query performance but requires dedicated resource use |
 | [SSAS MDX Mode](#ssas-mdx-mode) | No | Legacy mode that provides fast query performance but requires dedicated resource use |
 | | | **Data Mart Design** |
-| [Data Mart Design Using Columnstore Indexing](#data-mart-design-using-columnstore-indexing) | **Yes** | Key technology to providing fast query performance while minimising resource use |
-| [Data Mart Blue Green Deployment](#data-mart-blue-green-deployment) | **Yes** | Enables refresh of all data with under 2 seconds user disruption |
+| [Data Mart Design Using Columnstore Indexing](#data-mart-design-using-columnstore-indexing) | **Schema** | Key technology to providing fast query performance while minimising resource use |
+| [Data Mart Blue Green Deployment](#data-mart-blue-green-deployment) | **Schema** | Enables refresh of all data with under 2 seconds user disruption |
 | | | **PowerBI Desktop Use**
-| [PowerBI with Live Connect to SSAS](#powerbi-with-live-connect-to-ssas) | **Yes** |  Provides fast query performance and startup with minimal resource use but has some design restrictions |
+| [PowerBI with Live Connect to SSAS](#powerbi-with-live-connect-to-ssas) | **Both** |  Provides fast query performance and startup with minimal resource use but has some design restrictions |
 | [PowerBI with Imported Data](#powerbi-with-imported-data) | No | Provides fast query performance but can be slow to start and maximises dedicated resource use |
 | [PowerBI with Direct Connect to SQL DB](#powerbi-with-direct-connect-to-sql-db) | No |  Provides fast query performance at the expense of limited design capabilities |
 
@@ -26,6 +31,43 @@ SQL FineBuild provides the following parameters to cap the amount of memory that
 --- | --- | ---
 | /SetTotalMemLimit: | 8000000000 | Maximum memory allowed for SSAS instance, value given in bytes with default of 8GiB |
 | /SetWorkingSetMaximum: | 8000000 | Maximum memory allowed for PowerBI Server (or SSRS if that installed instead), value given in KB with default of 8GiB |
+
+[Top](SSAS-and-PowerBI-Optimisation)
+
+---
+
+## Complexity Focussed on Reports
+
+This option allows report developers to use whatever techniques they wish to produce the visualisations required by the users.  In general, reports can be developed with minimal DBA support, but a part-time Business Analyst will always be needed to resolve issues regarding presentation and unexpected data values.
+
+This approach typically needs data to be imported into SSAS in order to provide acceptable performance.  This in turn makes it difficult to include real-time data changes into reports.
+
+A typical end result of focussing complexity on reports is:
+* The number of DB schema objects is minimised
+* A Star Schema approach needs to be used to assist in data filtering
+* SSAS Perspective design is typically used to gain access to a table, with little use made of Hierarchies
+* Internal report design tends to be complex, with little opportunity to reuse objects between reports
+* Queries within reports will typically will join a number of tables, potentially giving performance issues
+* SSAS and reporting CPU and memory use will be considerably higher compared to focussing complexity on schema
+
+[Top](SSAS-and-PowerBI-Optimisation)
+
+---
+
+## Complexity Focussed on Schema
+
+This option focusses on providing a curated set of objects within the SQL DB schema, with each family of reports using a specific set of database objects.  The complexity of design within an individual report should be minimised, but ongoing report development will always require DBA support in order to maximise report performance.
+
+The need for ongoing DBA support during report development is vital.  Report developers will proceed at their own pace and find whatever way that works in order to produce their reports.  Without ongoing DBA support to curate the schema the most likely result will be both a complex schema and complex and slow reports.  As an estimate, each group of four report developers should have the services of one DBA.  A part-time Business Analyst will always be needed to resolve issues regarding presentation and unexpected data values.
+
+Where live connect is used to the SQL DB layer the DBA must be ready to enhance the schema to support DISTINCT and GROUP BY queries produced by Analysis Services.  This is particularly important where columnstore indexes are used within SQL DB, as these perform badly with SQL2019 and below, and normally require an Indexed View to be established to provide adequate performance.  If a future version of SQL Server allows DISTINCT queries to be pushed down into the columnstore index, the indexed views could be deleted without requiring any changes to reports.
+
+A typical end result of focussing complexity on the schema is:
+* Individual versions of Fact tables for each family of reports
+* Wide tables designed to support Hierarchies within SSAS Perspectives to minimise joins when a report is run
+* Extensive reuse of individual SSAS Perspectives, exploiting Hierarchies to provide data filtering
+* Simple queries within reports that require few joins to provide the data filtering needed by the user
+* SSAS and reporting CPU and memory use is minimised coampred to focussing complexity on reports
 
 [Top](SSAS-and-PowerBI-Optimisation)
 
@@ -44,6 +86,7 @@ Characteristics of this option:
 * Model deployment typically takes under a second, no further procesing needed
 * Underlying data store needs to be in columnstore format to provide good user query performance
 * Advantage: SSAS uses minimal disk, memory and CPU resources
+* Advantage: Real-time data changes can be included in reports relatively easily
 * Disadvantage: No support for computed columns and joins can only reference a single column, these items must be pushed down into the data layer
 
 [Top](SSAS-and-PowerBI-Optimisation)
@@ -64,6 +107,7 @@ Characteristics of this option:
 * Allows row-level security to be baked in to a perspective via views at the data mart level
 * Advantage: Provides layer of abstraction between Data Mart and PowerBI Visualisation allowing re-use of defined objects
 * Disadvantage: Requires staff familiar with Perspectives to take best advantage of this feature
+* Disadvantage: Hierarchies may need to be supported by Indexed Views if columnstore indexes are used, in order to mitigate performance issues
 
 [Top](SSAS-and-PowerBI-Optimisation)
 
@@ -83,6 +127,7 @@ Characteristics of this option:
 * Underlying data store can be in any format as all data imported into SSAS to provide good user query performance
 * Advantage: Computed columns can be used, also provides better support for legacy query platforms
 * Disadvantage: Resource use and refresh time can prove problematic for many organisations
+* Disadvantage: Real-time data changes require a refresh of imported data before they can be included in reports
 
 [Top](SSAS-and-PowerBI-Optimisation)
 
@@ -122,6 +167,8 @@ Characteristics of this option:
 * Advantage: No need to load data into SSAS, therefore avoiding duplication of disk and memory resources
 * Advantage: Supports distributed read-only queries when database part of an Availability Group
 * Disadvantage: Requires staff to use a different mindset to row-format design to get best performance
+* Disadvantage: DISTINCT queries (as used by Hierarchies) do not perform well, and may require Indexed Views to mitigate performance issues
+
 
 [Top](SSAS-and-PowerBI-Optimisation)
 
@@ -224,5 +271,5 @@ Characteristics of this option:
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Scale Up and Scale Out](Scale-Up-and-Scale-Out) | [Top](SSAS-and-PowerBI-Optimisation) | [Site SQL Files Folder](Site-SQL-Files-Folder) Next |
+| Previous [Scale Up and Scale Out](Scale-Up-and-Scale-Out) | [Top](SSAS-and-PowerBI-Optimisation) | [SQL Server Version and Edition](SQL-Server-Version-and-Edition) Next |
 --- | --- | ---
