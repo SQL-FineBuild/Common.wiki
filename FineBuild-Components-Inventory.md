@@ -1,4 +1,4 @@
-| Previous [Security Compliance](Security-Compliance) | [FineBuild Configuration File](FineBuild-Configuration-File) Next |
+| Previous [Non-English Versions Of SQL Server](Non-English-Versions-Of-SQL-Server) | [FineBuild Configuration File](FineBuild-Configuration-File) Next |
 --- | ---
 
 This page contains a brief description of all of the components that make up FineBuild folders.
@@ -17,10 +17,12 @@ If you make any changes to the FineBuild scripts, it is important that the scope
 | [Configuration Report File](Configuration-Report-File) | Details of the Configuration Report |
 | [FineBuild Folder Contents](FineBuild-Folder-Contents) | Scripts that can be run directly by the FineBuild user |
 | [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) | Scripts and other routines that are unlikely to be run directly by the FineBuild user |
+| | **SQL FineBuild Design** |
+| [Add New SQL Server Version](Add-New-SQL-Server-Version) | The process involved to add a new SQL Server Version to SQL FineBuild |
 
 If a script fails, it can normally be rerun after completing any relevant [FineBuild Troubleshooting](FineBuild-Troubleshooting), except where noted otherwise.  
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2020  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Security Compliance](Security-Compliance) | [Top](FineBuild-Components-Inventory) | [FineBuild Configuration File](FineBuild-Configuration-File) Next |
+| Previous [Non-English Versions Of SQL Server](Non-English-Versions-Of-SQL-Server) | [Top](FineBuild-Components-Inventory) | [FineBuild Configuration File](FineBuild-Configuration-File) Next |
 --- | --- | ---
