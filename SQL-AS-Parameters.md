@@ -1,4 +1,4 @@
-| Previous [SQL DB Parameters](SQL-DB-Parameters) | SQL RS Parameters Next |
+| Previous [SQL DB Parameters](SQL-DB-Parameters) | [SQL RS Parameters](SQL-RS-Parameters) Next |
 --- | ---
 
 The parameters that are useful for a SQL Analysis Services Install are given below.  The parameters cover both the basic install and the provisioning that can be performed by SQL FineBuild.
@@ -11,7 +11,7 @@ When you run SQL FineBuild you should always provide a /AdminPassword: parameter
 
 The parameters are divided into the following sections:
 
-* [Basic Install](#basic-install)
+* [SQL AS Basic Install](#sql-as-basic-install)
 * [Account Provisioning](#always-on-provisioning)
 * [Cluster Provisioning](#cluster-provisioning)
 * [Disk Volume and Folder Provisioning](#disk-volume-and-folder-provisioning)
@@ -19,13 +19,14 @@ The parameters are divided into the following sections:
 * [Special Situations](#special-situations)
 
 ---
-## Basic Install
+## SQL AS Basic Install
 
 The table below shows the parameters that are most commonly used with an Analysis Services Install
 
 | Parameter | Default | Comment |
 --- | --- | --- 
 | /SetupSQLAS: | (none) | Set to YES to install Analysis Services |
+| /AsServerMode: | Tabular | Install mode for SSAS (Tabular or Multidimensional) |
 | /AsSvcAccount: | (none) | Name of Analysis Services Service Account |
 | /AsSvcPassword: | (none) | Password for Analysis Services Service Account |
 
@@ -35,15 +36,15 @@ The table below shows the parameters that can normally be left at their default 
 
 | Parameter | Default | Comment |
 --- | --- | --- 
-| /ASAlias: | (blank) | DNS Alias for Analysis Services |
-| /ASProviderMSOlap: | 1 | Enable MS OLAP provider to run in-process |
-| /ASServerMode: | MultiDimensional | (SQL2012 and above) Storage mode for Analysis Services |
-| /ASCollation: | Latin1_General_SI_AS | Collation setting for Analysis Services |
 | /SetupOLAP: | Yes | Configure SSAS Instance |
 | /SetupOLAPAPI: | Yes | Configure SSAS WMI API  |
-| /TCPPortAS: | 2383 | Port for Analysis Services |
-| /ASSvcStartupType: | Manual | (SQL2008 and above) Analysis Services service startup type |
+| /ASAlias: | (blank) | DNS Alias for Analysis Services |
 | /ASAutoStart: | 0 | (SQL2005 only) Analysis Services service startup type |
+| /ASCollation: | Latin1_General_SI_AS | Collation setting for Analysis Services |
+| /ASProviderMSOlap: | 1 | Enable MS OLAP provider to run in-process |
+| /ASServerMode: | MultiDimensional | (SQL2012 and above) Storage mode for Analysis Services |
+| /ASSvcStartupType: | Manual | (SQL2008 and above) Analysis Services service startup type |
+| /TCPPortAS: | 2383 | Port for Analysis Services |
 
 [Index](#index)
 
@@ -52,11 +53,14 @@ The table below shows the parameters that can normally be left at their default 
 
 | Parameter | Default | Comment |
 --- | --- | ---
+| /AsSvcAccount: | (none) | Name of Analysis Services Service Account |
+| /AsSvcPassword: | (none) | Password for Analysis Services Service Account |
 | /ASSysadminAccounts: | (none) | Additional SSAS _sysadmin_ Accounts |
 
 [Index](#index)
 
 ---
+
 ## Cluster Provisioning
 
 This section shows the parameters you can add to the Basic Install in order to install an Analysis Services Cluster.  These parameters are only valid if you are installing on to a Windows Cluster.
@@ -71,6 +75,22 @@ This section shows the parameters you can add to the Basic Install in order to i
 [Index](#index)
 
 ---
+
+## Configuration Provisioning
+
+This section shows the parameters you can add to the Basic Install in order to configure an Analysis Services Cluster.  For memory limits, values below 100 relate to the percentage of memory available on the server, values above 100 relate to an absolute value in KB.
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetLowMemLimit: | 65 | SQL AS memory usage for starting Low Memory processing |
+| /SetHardMemLimit: | 0 | SQL AS memory usage for starting Hard Limit processing |
+| /SetTotalMemLimit: | (none) | SQL AS maximum memory |
+| /SetVirtMemLimit: | 60 | SQL AS memory usage for Vertipaq processing |
+
+[Index](#index)
+
+---
+
 ## Disk Volume and Folder Provisioning
 
 | Parameter | Default | Comment |
@@ -102,5 +122,5 @@ This section shows the parameters you can add to the Basic Install in order to i
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2018 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL DB Parameters](SQL-DB-Parameters) | [Top](SQL-AS-Parameters) | SQL RS Parameters Next |
+| Previous [SQL DB Parameters](SQL-DB-Parameters) | [Top](SQL-AS-Parameters) | [SQL RS Parameters](SQL-RS-Parameters) Next |
 --- | --- | ---
