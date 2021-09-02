@@ -1,4 +1,4 @@
-| Previous [Connection String Stability](Connection-String-Stability) | [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) Next |
+| Previous [Development, Test and Production Environments](Development,-Test-and-Production-Environments) | [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) Next |
 --- | ---
 
 Choosing when and how to Scale Up and to Scale Out are important decisions in optimising the financial and computing resources devoted to the SQL Server estate.  This section gives advice on how to do this, using the following scenarios that are based on the number of CPU cores that need a SQL License:
@@ -319,5 +319,5 @@ The following SQL FineBuild parameters will are needed to provide Large Scale-Ou
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Connection String Stability](Connection-String-Stability) | [Top](Scale-Up-and-Scale-Out) | [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) Next |
+| Previous [Development, Test and Production Environments](Development,-Test-and-Production-Environments) | [Top](Scale-Up-and-Scale-Out) | [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) Next |
 --- | --- | ---
