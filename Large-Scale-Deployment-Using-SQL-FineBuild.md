@@ -1,4 +1,4 @@
-| Previous [SQL Server Always On Install](SQL-Server-Always-On-Install) | [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) Next |
+| Previous [SQL Server Always On Install](SQL-Server-Always-On-Install) | [SQL Server Deployment Architecture](SQL-Server-Deployment-Architecture) Next |
 --- | ---
 
 This section describes how deployments of standardised builds of SQL Server to a large number of machines can be done and suggests an architecture that can be used.
@@ -18,7 +18,6 @@ The information given in the sections below is suitable for someone with limited
 | [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) | Overview of items needed for Large Scale deployment |
 | [Site SQL Files Folder](Site-SQL-Files-Folder) | Repository of files used to run SQL FineBuild |
 | [Sample Role Files](Sample-Role-Fles) | Examples of possible Role Files |
-| [Site Level Default Values](Site-Level-Default-Values) | Parameter values that should be applied to all SQL FineBuild installs |
 | Design Site SQL Server Estate | Defining the logical Roles and Service Tiers, and the Physical server layout |
 | | **Deployment Process** |
 | [Installing SQL Server on Windows Core](Installing-SQL-Server-on-Windows-Core) | Limitations when installing SQL Server on Windows Server Core |
@@ -26,5 +25,5 @@ The information given in the sections below is suitable for someone with limited
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL Server Always On Install](SQL-Server-Always-On-Install) | [Top](Large-Scale-Deployment-Using-SQL-FineBuild) | [Large Scale Deployment Overview](Large-Scale-Deployment-Overview) Next |
+| Previous [SQL Server Always On Install](SQL-Server-Always-On-Install) | [Top](Large-Scale-Deployment-Using-SQL-FineBuild) | [SQL Server Deployment Architecture](SQL-Server-Deployment-Architecture) Next |
 --- | --- | ---
