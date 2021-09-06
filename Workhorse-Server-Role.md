@@ -1,4 +1,4 @@
-| Previous [Sample Role Files](Sample-Role-Files) | [Lightweight Server Role](Lightweight-Server-Role) Next |
+| Previous [Site Level Default Values](Site-Level-Default-Values) | [Lightweight Server Role](Lightweight-Server-Role) Next |
 --- | ---
 
 This page describes Workhorse Server Role deployment.  This consists of the following steps:
@@ -12,81 +12,123 @@ This page describes Workhorse Server Role deployment.  This consists of the foll
 
 The assumptions relating to this role are:
 
-* A number of servers will be created using this role
-* The operating system has use of 128 GB RAM and 32 processor cores, and may be running as a guest server
-* A separate drive letter is used for each type of database file
-* SQL Server is the only software installed, apart from installation-standard anti-virus and monitoring tools
-* The SSRS Unattended Execution account is required
-* The xp_cmdshell proxy account is required
-* Some of the servers created within this role require the replication Distributor database
-* SQL client tools are not required
-* Java connectivity is required
-* A Buffer Pool extension file is required if SQL2014 or above is installed
+* This Role will be used to build a Failover Set for the [Clustered SQL with dAG](#clustered-sql-with-dag) architecture
+* Two SQL Clusters (DVGB01SQLC01 and DVGB02SQLC02) each consisting of two servers will be built using this Role
+* The two clusters will be linked using a Distributed Availability Group called DVGBSQL01
 
 ## Create Role File
 
-Create a role file in the [Site SQL Files Folder](Site-SQL-Files-Folder) similar to the example below.  Call the file _SQLWorkhorse.bat_.
+Create a role file in the [Site SQL Files Folder](Site-SQL-Files-Folder) similar to the example below.  Call the file _DVGBSQL01.bat_.
 ```
-REM Copyright FineBuild Team © 2014 - 2016.  Distributed under Ms-Pl License
-REM
-CALL "SQLProd.bat" %*       /Type:Full             ^
- /IAcceptLicenseTerms       /Edition:Enterprise    ^
- /SiteRole:Workhorse                               ^
- /VolDataAs:L /VolLogAs:M   /VolBackupAS:J         ^
- /VolData:GF  /VolDataFS:F  /VolDataFT:F /VolLog:H ^
- /VolTemp:T   /VolTempLog:U /VolBackup:J           ^
- /SetupCmdShell:Yes /SetupRSExec:Yes    /SetupSQLTools:No /SetupJavaDBC:Yes ^
- /SetupBPE:Yes /VolBPE:T /BPEFile:400GB
+  @ECHO OFF
+  REM Copyright FineBuild Team © 2021.  Distributed under Ms-Pl License
+  REM
+  REM ACME Development 8-Core dAG Role DVGBSQL01
+  REM
+  CALL "SQLDev.bat" %*                                     ^
+  /Comment:"General Environment Parameters"                ^
+   /IAcceptLicenseTerms                                    ^
+   /Server:"Unknown"                                       ^
+   /SetupSSL:Yes                                           ^
+   /ManagementServer:DVGBSQL01                             ^
+   /VolTempWin:Z                                           ^
+  /Comment:"SQL DB: https://github.com/SQL-FineBuild/Common/wiki/SQL-DB-Parameters"                          ^
+  /Comment:"SQL DB Accounts"                               ^
+   /SecurityMode:SQL                                       ^
+   /WinLogin10:ROOT\AppGB_SQLMD_D01                        ^
+   /WinLogin11:ROOT\AppGB_SQLMW_D01                        ^
+  /Comment:"SQL DB Always On"                              ^
+   /SetupAlwaysOn:Yes                                      ^
+   /SetupAODB:No                                           ^
+   /SetupAOAlias:Yes                                       ^
+   /AGDagName:DVGBSQL01                                    ^
+  /Comment:"SQL DB Cluster"                                ^
+   /SetupAPCluster:Yes                                     ^
+   /SetupSQLDBCluster:Yes                                  ^
+  /Comment:"SQL DB Data Quality and MDS"                   ^
+   /SetupDQ:YES                                            ^
+   /SetupMDS:YES                                           ^
+  /Comment:"SQL DB Disk Volume and Folder"                 ^
+   /DirSQL:MSSQL                                           ^
+   /VolData:"J"                                            ^
+   /VolLog:"K"                                             ^
+   /VolDataFS:J                                            ^
+   /VolTemp:Z                                              ^
+  /Comment:"SQL DB DTC"                                    ^
+   /VolDTC:M                                               ^
+  /Comment:"SQL DB External Services"                      ^
+   /SetupPython:Yes                                        ^
+   /SetupRServer:Yes                                       ^
+  /Comment:"SQL DB Filestream"                             ^
+   /FileStreamLevel:3                                      ^
+   /VolDataFT:J                                            ^
+  /Comment:"SQL DB Management Data Warehouse"              ^
+   /SetupMDW:NO                                            ^
+  /Comment:"SQL DB PolyBase"                               ^
+   /SetupPolyBase:Yes                                      ^
+  /Comment:"SQL AS: https://github.com/SQL-FineBuild/Common/wiki/SQL-AS-Parameters"                          ^
+  /Comment:"SQL AS Basic Install"                          ^
+   /ASServerMode:Multidimensional                          ^
+  /Comment:"SQL AS Cluster"                                ^
+   /SetupSQLASCluster:Yes                                  ^
+  /Comment:"SQL AS Configuration"                          ^
+   /SetupOLAPHTTP:Yes                                      ^
+  /Comment:"SQL AS Disk Volume and Folder"                 ^
+   /VolDataAS:F                                            ^
+   /VolLogAS:G                                             ^
+   /VolBackupAS:F                                          ^
+   /VolTempAS:G                                            ^
+  /Comment:"SQL RS: https://github.com/SQL-FineBuild/Common/wiki/SQL-RS-Parameters"                          ^
+  /Comment:"SQL RS Basic Install"                          ^
+   /SetupPowerBI:Yes                                       ^
+   /RSName:"Development Report Server"                     ^
+  /Comment:"SQL RS Alias"                                  ^
+   /SetupRSAlias:Yes                                       ^
+   /RSAlias:ACMEReportsDev                                 ^
+  /Comment:"SQL RS Cluster"                                ^
+   /SetupSQLRSCluster:Yes                                  ^
+  /Comment:"SQL RS Configuration"                          ^
+   /CatalogServer:DBDEVNPC3                                ^
+   /SetWorkingSetMaximum:6000000                           ^
+  /Comment:"SQL RS Unattended Execution"                   ^
+   /SETUPRSEXEC:YES                     
 ```
 The role file contains all the parameters that define the role
 
-* All servers built using this role will use Enterprise Edition of SQL Server
-* All servers built using this role will run the [AutoConfig Processing](AutoConfig-Processing) scripts in the _\Workhorse_ sub-folder
-* If SQL2014 or above is installed, the BPE file will be created, otherwise these parameters will be ignored
+* All servers built using this role will run the [AutoConfig Processing](AutoConfig-Processing) scripts in the _\DVGBSQL01_ sub-folder
 
 ## Create Server File
 
-1) Create an install file for each server similar to the example below.  Call the file _PDGB01SQLD0020.bat_, for use with server PDGB01SQLD0020
+1) Create install files for each of the 4 servers in the dAG similar to the example below.  The files should be called:
 
-   The install file contains the parameters unique to the server, such as the account names and server name
+   * _DVGB01SQLC01N01.bat_, for use with server DVGB01SQLC01N01
+   * _DVGB01SQLC01N02.bat_, for use with server DVGB01SQLC01N02
+   * _DVGB02SQLC02N01.bat_, for use with server DVGB02SQLC01N01
+   * _DVGB02SQLC02N02.bat_, for use with server DVGB02SQLC01N02
+
+   The install file contains the parameters unique to the server, which normally should only be the server name
 ```
-  REM Copyright FineBuild Team © 2014 - 2016.  Distributed under Ms-Pl License
+  @ECHO OFF
+  REM Copyright FineBuild Team © 2021.  Distributed under Ms-Pl License
   REM
-  CALL "SQLWorkhorse.bat" %*                         ^
-   /IAcceptLicenseTerms                              ^
-   /Server:PDGB01SQLD0020                            ^
-   /SAPWD:"UseAL0ngPa55phrase!"                      ^
-   /SQLSVCAccount:"ROOT\ServGB_SQLDB_0001"           ^
-    /SQLSVCPassword:"Argyt$6hsGGWMP894s4Gw2b73GS2o0" ^
-   /AGTSVCACCOUNT:"ROOT\ServGB_SQLAG_0001"           ^
-    /AGTSVCPASSWORD:"F6tbmd*nf!dfGFrcQnm84g4K7zwq2j" ^
-   /ASSVCACCOUNT:"ROOT\ServGB_SQLAS_0001"            ^
-    /ASSVCPASSWORD:"kE44bmutFGS579*bssJW84f=Rb6ehj"  ^
-   /FTSVCACCOUNT:"ROOT\ServGB_SQLFT_0001"            ^
-    /FTSVCPASSWORD:"w$Yhfb84nmkl5r*hsdFR7yNs2$ynd6"  ^
-   /ISSVCACCOUNT:"ROOT\ServGB_SQLIS_0001"            ^
-    /ISSVCPASSWORD:"bSHG5iuf9DFF#dw2!F5sKSIw43tnb7"  ^
-   /RSSVCACCOUNT:"ROOT\ServGB_SQLRS_0001"            ^
-    /RSSVCPASSWORD:"Orfd450!#DTWjn63hw45JDD873hk84"  ^
-   /CmdshellAccount:"ROOT\AppGB_SQLCS_0001"          ^
-    /CmdshellPassword:"j25Fb*ef$36ySIyBW7hZ"         ^
-   /RSEXECACCOUNT:"PROD\APPGB_SQLRS_0001"            ^
-    /RSEXECPASSWORD:"Prf53g#fdf$Efbv8QGH3"           ^
-   /SetupDistributor:Yes
+  REM Server DVGB01SQLC01N01
+  REM ACME Development 8-Core dAG Role DVGBSQL01
+  REM
+  CALL "DVGBSQL01.bat" %*                                  ^
+  /IAcceptLicenseTerms                                     ^
+  /Server:DBDEVTDC4N1           
 ```
-2) Create similar Server files for each of the other servers that will use this role
+2) Create similar Server files for each of the other three servers that will use this role
 
-   [SQL Service Accounts](SQL-Service-Accounts) has recommendations about the use of service accounts.  The parameters relating to all accounts could be moved to the _SQLWorkhorse.bat_ file if the same accounts and passwords are used on all servers
-
-   The _/SetupDistributor:_ parameter should only be included for those servers that will act as a replication distributor
-
+   The file and server names should reflect the server to be built.  The _/IAcceptLicenseTerms_ parameter is shown in all build files as a reminder that performing a SQL FineBuild install requires acceptance of all License Terms
+ 
 ## Install Process
 
-When each install file is run, it runs the role file to pick up the standard role parameters.  The role file then runs the environment default values file which in turn will invoke FineBuild with the combined set of parameters
+The Server-level files can be run in any order but must be run sequentially.  When each install file is run, it runs the role file to pick up the standard role parameters.  The role file then runs the environment default values file which in turn will invoke FineBuild with the combined set of parameters
 
 At run time add the _/AdminPassword:_ parameter to specify your password.  This will allow SQL FineBuild to log on automatically when it needs to perform a reboot
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Sample Role Files](Sample-Role-Files) | [Top](Workhorse-Server-Role) | [Lightweight Server Role](Lightweight-Server-Role) Next |
+| Previous [Site Level Default Values](Site-Level-Default-Values) | [Top](Workhorse-Server-Role) | [Lightweight Server Role](Lightweight-Server-Role) Next |
 --- | --- | ---
