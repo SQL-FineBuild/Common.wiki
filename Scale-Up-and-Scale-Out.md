@@ -16,7 +16,7 @@ The architectural options shown are intended to provide the best possible servic
 * All scenarios are designed to minimise data loss and therfore have a low RPO
 * All options apart from [Single Server](#single-server) are designed to allow the shortest possible RTO by using Always On capability
 * The best option to choose depends greatly on the number of cores the organisation needs to license
-* The options shown assume the workload has already been divided into Service Tiers, and that the option chosen applies to a specific tier
+* The options shown assume the workload has already been divided into physical Roles (as described in Design Site SQL Server Estate)
 
 The cost of minimising RPO and RTO has declined greatly since 2015.  Prior to that the cost of a 5-second RPO could easily be 10 times that for a 5-minute RPO, and a 0.5 second RPO easily cost over 100 times that for a 5-minute RPO.  The capabilities of SQL Server Availability Groups from SQL 2016 onwards has changed this cost basis.  The latest SQL Server version can provide a RPO of under 0.5 seconds at a cost only perhaps twice that of a 5-minute RPO.  
 
@@ -40,9 +40,9 @@ This option provides BCO capability at the lowest cost, but it also has the most
 * Provides low RPO but RTO could take an hour
 * Requires SQL Express Edition or above
 * Requires 2 data centres
-* Requires Hyper-V replication to provide BCO capability
 * Best suited for a small 1-core to 4-core SQL License
 * Disadvantage: Limited resilience and availability, difficult to use data centres as Peers
+* Disadvantage: Requires Hyper-V replication to provide BCO capability
 * Advantage: Uses 100% of SQL Server capacity
 
 ### Single Server Configuration Details
