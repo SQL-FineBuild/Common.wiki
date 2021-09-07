@@ -1,4 +1,4 @@
-| Previous [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) | [FineBuild Setup Parameters](FineBuild-Setup-Parameters) Next |
+| Previous [FineBuild Setup Parameters](FineBuild-Setup-Parameters) | [FineBuild Troubleshooting](FineBuild-Troubleshooting) Next |
 --- | ---
 
 This page lists the parameters that do not normally need to be changed when running SQL FineBuild.  
@@ -120,7 +120,9 @@ The vaues for the _Menu..._ parameters can change depending on the SQL Server ve
 | /MenuSQL2008R2: | Microsoft SQL Server 2008 R2 | SQL 2008 R2 menu name |
 | /MenuSQL2012: | Microsoft SQL Server 2012 | SQL 2012 menu name |
 | /MenuSQL2014: | Microsoft SQL Server 2014 | SQL 2014 menu name |
-| /MenuSQL2016: | Microsoft SQL Server 2014 | SQL 2016 menu name |
+| /MenuSQL2016: | Microsoft SQL Server 2016 | SQL 2016 menu name |
+| /MenuSQL2017: | Microsoft SQL Server 2017 | SQL 2017 menu name |
+| /MenuSQL2019: | Microsoft SQL Server 2019 | SQL 2019 menu name |
 | /MenuSQLAS: | SQL Version dependant | Analysis Services menu name |
 | /MenuSQLDocs: | SQL Version dependant | SQL _Documentation and Tutorials_ menu name |
 | /MenuSQLIS: | Integration Services | Integration Services menu name |
@@ -135,7 +137,10 @@ The vaues for the _Menu..._ parameters can change depending on the SQL Server ve
 | /ResponseNo: | N | "No" response to Windows commands |
 | /ResponseYes: | Y | "Yes" response to Windows commands |
 | /SQLProgDir: | Microsoft SQL Server | SQL Server program folder name |
-| /SQLRecoveryComplete | Recovery Complete | Message in SQL Error Log when start-up recovery has completed |
+| /SQLRecoveryComplete: | Recovery Complete | Message in SQL Error Log when start-up recovery has completed |
+| /WaitLong: | 10000 | Number of milliseconds delay when a long wait is needed in SQL FineBuild processing |
+| /WaitMed: | 2000 | Number of milliseconds delay when a medium wait is needed in SQL FineBuild processing |
+| /WaitShort: | 500 | Number of milliseconds delay when a short wait is needed in SQL FineBuild processing |
 
 [Top](FineBuild-Static-Parameters)
 
@@ -165,7 +170,7 @@ The keywords in this node control the fine details of what is installed for a no
 --- | --- | ---
 | /Features: | (none) | Additional install features required for local standards |
 | /Options: | (none) | Additional install options required for local standards |
-| /spConfigureCLREnabled: | 1 | See [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) |
+| /SetConfigureCLREnabled: | 1 | See [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) |
 | /spConfigureCostThreshold: | Cost Threshold for Parallelism (Default 20) |
 | /spConfigureMaxServerMemory: | (none) | See [Configure SQL Instance Memory Properties](Configure-SQL-Instance-Memory-Properties) |
 | /spConfigureOptimizeForAdHocWorkloads: | 0 | See [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) |
@@ -192,7 +197,7 @@ The keywords in this node contain the file names of components that will be used
 
 A list of these parameters is not included in this SQL FineBuild Parameter Inventory.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) | [Top](FineBuild-Static-Parameters) | [FineBuild Setup Parameters](FineBuild-Setup-Parameters) Next |
+| Previous [FineBuild Setup Parameters](FineBuild-Setup-Parameters) | [Top](FineBuild-Static-Parameters) | [FineBuild Troubleshooting](FineBuild-Troubleshooting) Next |
 --- | --- | ---
