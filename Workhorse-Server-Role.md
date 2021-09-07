@@ -1,7 +1,7 @@
 | Previous [Site Level Default Values](Site-Level-Default-Values) | [Lightweight Server Role](Lightweight-Server-Role) Next |
 --- | ---
 
-his page describes Workhorse Server Role deployment.  The purpose of this file is to hold the parameters that define what is needed to be added to the [Site Level Default Values](Site-Level-Default-Values) to define the Role.  A suggested approach is to use the [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) and review each of the pages in _Parameters by Function_ as a checklist for what may be useful to your organisation.  The source of each parameter used can be documented using _/Comment:_ parameters.
+This page describes Workhorse Server Role deployment.  The purpose of this file is to hold the parameters that define what is needed to be added to the [Site Level Default Values](Site-Level-Default-Values) to define the Role.  A suggested approach is to use the [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) and review each of the pages in _Parameters by Function_ as a checklist for what may be useful to your organisation.  The source of each parameter used can be documented using _/Comment:_ parameters.
 
 This page consists of the following steps:
 
@@ -30,11 +30,12 @@ Create a role file in the [Site SQL Files Folder](Site-SQL-Files-Folder) similar
   REM ACME Development 8-Core dAG Role DVGBSQL01
   REM
   CALL "SQLDev.bat" %*                                     ^
+  /Comment:"FineBuild: https://github.com/SQL-FineBuild/Common/wiki/FineBuild-General-Parameters"            ^
   /Comment:"General Environment Parameters"                ^
    /IAcceptLicenseTerms                                    ^
-   /Server:"Unknown"                                       ^
-   /SetupSSL:Yes                                           ^
    /ManagementServer:DVGBSQL01                             ^
+   /Server:"Unknown"                                       ^
+  /Comment:"Disk Volume Parameters"                        ^
    /VolTempWin:Z                                           ^
   /Comment:"SQL DB: https://github.com/SQL-FineBuild/Common/wiki/SQL-DB-Parameters"                          ^
   /Comment:"SQL DB Accounts"                               ^
