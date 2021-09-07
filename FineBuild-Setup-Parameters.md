@@ -1,4 +1,4 @@
-| Previous [FineBuild Static Parameters](FineBuild-Static-Parameters) | [FineBuild Run Time Parameters](FineBuild-Run-Time-Parameters) Next |
+| Previous [FineBuild Run Time Parameters](FineBuild-Run-Time-Parameters) | [FineBuild Static Parameters](FineBuild-Static-Parameters) Next |
 --- | ---
  
 This page lists all the parameters that control the setup of software by SQL FineBuild.  
@@ -151,7 +151,7 @@ These parameters can also be found in the _Flags_ subnode of the _BuildServer_, 
 | /SetupXMLNotepad: | [Install XML Notepad](Install-XML-Notepad) |
 | /SetupZoomIt: | [Install ZoomIt](Install-ZoomIt) |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Static Parameters](FineBuild-Static-Parameters) | [Top](FineBuild-Setup-Parameters) | [FineBuild Run Time Parameters](FineBuild-Run-Time-Parameters) Next |
+| Previous [FineBuild Run Time Parameters](FineBuild-Run-Time-Parameters) | [Top](FineBuild-Setup-Parameters) | [FineBuild Static Parameters](FineBuild-Static-Parameters) Next |
 --- | --- | ---
