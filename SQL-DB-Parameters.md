@@ -1,4 +1,4 @@
-| Previous [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) | [SQL AS Parameters](SQL-AS-Parameters) Next |
+| Previous [FineBuild General Parameters](FineBuild-General-Parameters) | [SQL AS Parameters](SQL-AS-Parameters) Next |
 --- | ---
 
 The parameters that are useful for a SQL DB Install are given below.  The parameters cover both the basic install and the provisioning that can be performed by SQL FineBuild.
@@ -15,7 +15,8 @@ The parameters are divided into the following sections.  You should always loom 
 * [Account Provisioning](#account-provisioning)
 * [Always On Provisioning](#always-on-provisioning) 
 * [Buffer Pool Extension Provisioning](#buffer-pool-extension-provisioning)
-* [Cluster Provisioning](#cluster-provisioning) 
+* [Cluster Provisioning](#cluster-provisioning)
+* [Community Components Provisioning](#community-components-provisioning) 
 * [Database Mail Provisioning](#database-mail-provisioning) 
 * [Database Maintenance Provisioning](#database-maintenance-provisioning)
 * [Data Quality and Master Data Services Provisioning](#data-quality-and-master-data-services-provisioning)
@@ -28,13 +29,11 @@ The parameters are divided into the following sections.  You should always loom 
 * [Management Data Warehouse Provisioning](#management-data-warehouse-provisioning)
 * [Network Provisioning](#network-provisioning)
 * [PolyBase Provisioning](#polybase-provisioning)
-* [Post Install Community Components Provisioning](#post-install-community-components-provisioning)
-* [Post Install SQL Server Configuration Provisioning](#post-install-sql-server-configuration-provisioning)
-* [Pre Install Provisioning](#pre-install-provisioning)
 * [Replication Provisioning](#replication-provisioning)
 * [Service Pack and Cumulative Update Provisioning](#service-pack-and-cumulative-update-provisioning)
-* [SQL Service Provisioning](#sql-service-provisioning)
 * [SQL Agent Provisioning](#sql-agent-provisioning) 
+* [SQL Server Configuration Provisioning](#sql-server-configuration-provisioning)
+* [SQL Service Provisioning](#sql-service-provisioning)
 * [tempdb Provisioning](#tempdb-provisioning) 
 * [Version Upgrade Provisioning](#version-upgrade-provisioning)
 * [Special Situations](#special-situations) 
@@ -172,6 +171,17 @@ The table below shows the parameters that can normally be left at their default 
 [Index](#index)
 
 ---
+## Community Components Provisioning
+
+Parameters that can install and configure Communuity Components
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupSystemViews: | Yes | Install *System Views* chart |
+
+[Index](#index)
+
+---
 ## Database Mail Provisioning
 
 Parameters that can be added to the basic install in order to provision for Database Mail.
@@ -237,7 +247,6 @@ Parameters that can be added to the basic install in order to provision for Data
 | /LabDBA: | DBA Misc | Volume Label to be applied to DBA Files Volume |
 | /LabLog: | SQL Log | Volume Label to be applied to SQL Log Volume |
 | /LabLogTemp: | Temp Log | Volume Label to be applied to SQL tempdb Log Volume |
-| /LabPrefix: | (none) | Prefix to be added to all Volume labels |
 | /LabSysDB: | SQL SysDB | Volume Label to be applied to SQL System Databases Volume |
 | /LabTemp: | SQL Temp | Volume Label to be applied to SQL tempdb data Volume |
 | /PathSQLSP: | ..\Service Packs | Path to Service Packs folder |
@@ -248,7 +257,6 @@ Parameters that can be added to the basic install in order to provision for Data
 | /VolDataFT: | (VolData) | Volume to host Full Text files |
 | /VolTemp: | (VolData) | Volume to host tempdb data files |
 | /VolLog: | (VolData) | Volume to host SQL DB data files |
-
 | /VolLogTemp: | (VolLog) | Volume to host tempdb log file |
 
 [Index](#index)
@@ -374,18 +382,48 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 [Index](#index)
 
 ---
-## Post Install Community Components Provisioning
 
-Parameters that can install and configure Communuity Components
+## Replication Provisioning
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /SetupSystemViews: | Yes | Install *System Views* chart |
+| /SetupSQLDBRepl: | Yes |Install SQL Server Replication components |
+| /SetupDistributor: | No | Setup SL Server Replication Distributor Database |
+| /DistributorDatabase: | Distribution | Name of Replication Distribution database |
+| /DistributorPassword: | (saPwd) | Password for Replication Distribution |
 
 [Index](#index)
 
 ---
-## Post Install SQL Server Configuration Provisioning
+## Service Pack and Cumulative Update Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SPLevel: | (varies) | Desired Service Pack Level.  Varies dependent on SQL Version |
+| /SPCULevel: | (varies) | Desired Cumulative Update Level.  Varies dependent on SQL Version, but not relevant for SQL 2012 and above |
+
+[Index](#index)
+
+---
+## SQL Agent Provisioning
+
+Parameters that can be added to the Basic Install in order to provision SQL Agent. 
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /SetupSQLDBAG: | Yes | Install SQL Agent components |
+| /SetupSQLAgent: | Yes | Configure SQL Agent *Properties* options |
+| /AgentJobHistory: | 500 | Number of history records to be kept for a given SQL Agent Job |
+| /AgentMaxHistory: | 20000 | Maximum number of Job History records to be kept |
+| /AGTSvcStartupType: | Automatic | (SQL2008 and above) SQL Agent service startup type |
+| /AGTAutoStart: | 1 | (SQL2005 only) SQL Agent service startup type |
+| /AgtSvcAccount: | (SqlSvcAccount) | Name of SQL Agent Service Account |
+| /AgtSvcPassword: | (SqlSvcPassword) | Password for SQL Agent Service Account |
+
+[Index](#index)
+
+---
+## SQL Server Configuration Provisioning
 
 Parameters that control SQL Server configuration
 
@@ -419,45 +457,6 @@ Parameters that control SQL Server configuration
 | /SqlMaxMemory: | (calculated) | Maximum memory for SQL Server |
 | /SqlMinMemory: | (calculated) | Minimum memory for SQL Server |
 | /TF*nn*: | (none) | Additional SQL Server Startup Trace Flags (*nn* is 01 to (NumTF)) |
-
-[Index](#index)
-
----
-## Pre Install Provisioning
-
-Parameters that prepare the server for the install of SQL Server
-
-| Parameter | Default | Comment |
---- | --- | ---
-| /SetupNoDefrag: | (none) | Disable Windows disk defragmentation |
-| /SetupPowerCfg: | (none) | [Setup Power Configuration](Setup-Power-Configuration) |
-| /SetupPS1: | (none) | Install PowerShell V1 |
-| /SetupPS2: | Yes | Install PowerShell V2 |
-| /SetupSPN: | Yes | Configure Service Principal Names |
-| /SetupTLS12: | (none) | Configure TLS 1.2 |
-| /SetupWinAudit: | (none) | [Setup Windows Audit](Setup-Windows-Audit) options |
-
-[Index](#index)
-
----
-## Replication Provisioning
-
-| Parameter | Default | Comment |
---- | --- | ---
-| /SetupSQLDBRepl: | Yes |Install SQL Server Replication components |
-| /SetupDistributor: | No | Setup SL Server Replication Distributor Database |
-| /DistributorDatabase: | Distribution | Name of Replication Distribution database |
-| /DistributorPassword: | (saPwd) | Password for Replication Distribution |
-
-[Index](#index)
-
----
-## Service Pack and Cumulative Update Provisioning
-
-| Parameter | Default | Comment |
---- | --- | ---
-| /SPLevel: | (varies) | Desired Service Pack Level.  Varies dependent on SQL Version |
-| /SPCULevel: | (varies) | Desired Cumulative Update Level.  Varies dependent on SQL Version, but not relevant for SQL 2012 and above |
 
 [Index](#index)
 
@@ -503,24 +502,6 @@ Parameters that provision the various services associated with SQL Server.  Thes
 [Index](#index)
 
 ---
-## SQL Agent Provisioning
-
-Parameters that can be added to the Basic Install in order to provision SQL Agent. 
-
-| Parameter | Default | Comment |
---- | --- | --- 
-| /SetupSQLDBAG: | Yes | Install SQL Agent components |
-| /SetupSQLAgent: | Yes | Configure SQL Agent *Properties* options |
-| /AgentJobHistory: | 500 | Number of history records to be kept for a given SQL Agent Job |
-| /AgentMaxHistory: | 20000 | Maximum number of Job History records to be kept |
-| /AGTSvcStartupType: | Automatic | (SQL2008 and above) SQL Agent service startup type |
-| /AGTAutoStart: | 1 | (SQL2005 only) SQL Agent service startup type |
-| /AgtSvcAccount: | (SqlSvcAccount) | Name of SQL Agent Service Account |
-| /AgtSvcPassword: | (SqlSvcPassword) | Password for SQL Agent Service Account |
-
-[Index](#index)
-
----
 ## tempdb Provisioning
 
 Parameters that can be added to the Basic Install in order to provision tempdb. 
@@ -556,5 +537,5 @@ Parameters that can be added to the Basic Install in order to provision an upgra
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2018 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) | [Top](SQL-DB-Parameters) | [SQL AS Parameters](SQL-AS-Parameters) Next |
+| Previous [FineBuild General Parameters](FineBuild-General-Parameters) | [Top](SQL-DB-Parameters) | [SQL AS Parameters](SQL-AS-Parameters) Next |
 --- | --- | ---
