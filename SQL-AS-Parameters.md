@@ -84,8 +84,10 @@ This section shows the parameters you can add to the Basic Install in order to c
 --- | --- | ---
 | /SetLowMemLimit: | 65 | SQL AS memory usage for starting Low Memory processing |
 | /SetHardMemLimit: | 0 | SQL AS memory usage for starting Hard Limit processing |
-| /SetTotalMemLimit: | (none) | SQL AS maximum memory |
+| /SetTotalMemLimit: | (calculated) | SQL AS maximum memory (Byte value) |
 | /SetVirtMemLimit: | 60 | SQL AS memory usage for Vertipaq processing |
+
+/SetTotalMemLimit: If no value is given then this is calculated as the lower of 8GiB or 10% of server memory
 
 [Index](#index)
 
@@ -106,6 +108,8 @@ This section shows the parameters you can add to the Basic Install in order to c
 
 ---
 ## SSAS Farm Provisioning
+
+**Note** The features needed to implement a SSAS Farm have been deprecated as from SQL 2014
 
 | Parameter | Default | Comment |
 --- | --- | ---
