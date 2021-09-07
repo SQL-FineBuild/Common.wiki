@@ -75,5 +75,5 @@ The parameters are divided into the following sections:
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) | [Top](FineBuild General-Parameters) | [SQL DB Parameters](SQL-DB-Parameters) Next |
+| Previous [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) | [Top](FineBuild-General-Parameters) | [SQL DB Parameters](SQL-DB-Parameters) Next |
 --- | --- | ---
