@@ -16,6 +16,7 @@ The parameters are divided into the following sections:
 * [Alias Provisioning](#alias-provisioning)
 * [Cluster Provisioning](#cluster-provisioning)
 * [RS Configuration Provisioning](#rs-configuration-provisioning)
+* [Upgrade Provisioning](#upgrade-provisioning)
 * [Unattended Execution Provisioning](#unattended-execution-provisioning)
 
 ---
@@ -24,9 +25,17 @@ The parameters are divided into the following sections:
 | Parameter | Default | Comment |
 --- | --- | --- 
 | /SetupSQLRS: | (none) | Set to YES to install Report Service |
-| /SetupPowerBI: | (none) Set to YES to install PowerBI Server in place of SQL Reporting Services |
-| /TCPPortRS: | 80 | TCP Port for Reporting Services |
+| /SetupPowerBI: | (none) | Set to YES to install PowerBI Server in place of SQL Reporting Services |
 | /RSName: | _/Server:_ Report Server | Discription to show on Report Manager Home Page |
+
+The following basic install parameters do not normally need to be changed:
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /CatalogServer: | (none) | Server/Instance name that holds the Reporting Services Catalog |
+| /RSSvcStartupType: | Automatic | (SQL2008 and above) SQL Report Service startup type |
+| /RSAutoStart: | 1 | (SQL2005 only) SQL Report Service startup type |
+| /TCPPortRS: | 80 | TCP Port for Reporting Services |
 
 [Index](#index)
 
@@ -59,6 +68,14 @@ This section shows the parameters you can add to the Basic Install in order to i
 --- | --- | ---
 | /SetupSQLRSCluster: | No | Set to YES to install a Report Service Cluster |
 
+The following cluster parameters do not normally need to be changed:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /ClusterNameRS: | (calculated) | Name of Report Services Cluster |
+| /ClusRSIPSuffix: | (calculated) | TCP final octet for RS Cluster address |
+| /ClusRSSuffix: | RS | Suffix added to Windows Cluster Name to form the Report Services Cluster Name |
+
 [Index](#index)
 
 ---
@@ -69,9 +86,26 @@ This section shows the parameters you can add to the Basic Install to configure 
 
 | Parameter | Default | Comment |
 --- | --- | ---
+| /SetupRSAdmin: | Yes | Configure RS Administration Accounts |
 | /SetupRSKeepAlive: | No | Set to YES to install RS Keep Alive job |
+| /SetupRSIndexes: | (none) | Configure additional RS Indexes |
 | /SetHeaderLength: | 65335 | Set maximum report URL length (bytes) |
-| /SetWorkingSetMaximum: | (none) | Set maximum RS Working Set size (bytes) |
+| /SetWorkingSetMaximum: | (calculated) | Set maximum RS Working Set size (KB) |
+
+/SetWorkingSetMaximum: If no value is given then this is calculated as the lower of 8GiB or 10% of server memory
+
+[Index](#index)
+
+---
+
+## Upgrade Provisioning
+
+This section shows the parameters you can add to the Basic Install when upgrading from a previous version of Report Service
+.
+| Parameter | Default | Comment |
+--- | --- | ---
+| /RSUpgradeDatabaseAccount: | (none) | Database Owner account for RS Upgrade |
+| /RSUpgradePassword: | (none) | Password for Database Owner account for RS Upgrade |
 
 [Index](#index)
 
