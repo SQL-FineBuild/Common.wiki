@@ -1,4 +1,4 @@
-| Previous [SQL AS Parameters](SQL-AS-Parameters) | SQL IS Parameters Next |
+| Previous [SQL AS Parameters](SQL-AS-Parameters) | [SQL IS Parameters](SQL-IS-Parameters) Next |
 --- | ---
 
 The parameters that are useful for a Report Service Install are given below.  SQL FineBuild can install both SQL Reporting Services and PowerBI Report Server.  The parameters cover both the basic install and the provisioning that can be performed by SQL FineBuild.
@@ -92,7 +92,7 @@ This section shows the parameters you can add to the Basic Install to configure 
 | /SetHeaderLength: | 65335 | Set maximum report URL length (bytes) |
 | /SetWorkingSetMaximum: | (calculated) | Set maximum RS Working Set size (KB) |
 
-/SetWorkingSetMaximum: If no value is given then this is calculated as the lower of 8GiB or 10% of server memory
+_/SetWorkingSetMaximum:_ If no value is given then this is calculated as the lower of 8GiB or 10% of server memory
 
 [Index](#index)
 
@@ -114,7 +114,7 @@ This section shows the parameters you can add to the Basic Install when upgradin
 ## Unattended Execution Provisioning
 
 This section shows the parameters you can add to the Basic Install to set up unattended report execution for use with scheduled reports
-.
+
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupRSExec: | No | Set to YES to setup Unattended Report Execution |
@@ -128,5 +128,5 @@ This section shows the parameters you can add to the Basic Install to set up una
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL AS Parameters](SQL-AS-Parameters) | [Top](SQL-RS-Parameters) | SQL IS Parameters Next |
+| Previous [SQL AS Parameters](SQL-AS-Parameters) | [Top](SQL-RS-Parameters) | [SQL IS Parameters](SQL-IS-Parameters) Next |
 --- | --- | ---
