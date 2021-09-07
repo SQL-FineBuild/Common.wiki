@@ -87,7 +87,7 @@ This section shows the parameters you can add to the Basic Install in order to c
 | /SetTotalMemLimit: | (calculated) | SQL AS maximum memory (Byte value) |
 | /SetVirtMemLimit: | 60 | SQL AS memory usage for Vertipaq processing |
 
-/SetTotalMemLimit: If no value is given then this is calculated as the lower of 8GiB or 10% of server memory
+_/SetTotalMemLimit:_ If no value is given then this is calculated as the lower of 8GiB or 10% of server memory
 
 [Index](#index)
 
