@@ -12,7 +12,7 @@ This page contains a brief description of all of the Parameters that can be used
 | [SQL AS Parameters](SQL-AS-Parameters) | Parameters for an Analysis Services Install |
 | [SQL RS Parameters](SQL-RS-Parameters) | Parameters for a Report Services Install |
 | [SQL IS Parameters](SQL-IS-Parameters) | Parameters for an Integration Services Install |
-| SQL Tools Parameters | Parameters for installing Community Tools |
+| [Tools Parameters](Tools-Parameters) | Parameters for installing Community Tools |
 | | **Parameters by Type** |
 | [FineBuild Static Parameters](FineBuild-Static-Parameters) | Parameters with a value that is not normally changed |
 | [FineBuild Setup Parameters](FineBuild-Setup-Parameters) | Parameters that control the setup of software by SQL FineBuild |
