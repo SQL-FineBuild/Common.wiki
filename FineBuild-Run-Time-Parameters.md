@@ -1,4 +1,4 @@
-| Previous [FineBuild Setup Parameters](FineBuild-Setup-Parameters) | [FineBuild Troubleshooting](FineBuild-Troubleshooting) Next |
+| Previous [Tools Parameters](Tools-Parameters) | [FineBuild Setup Parameters](FineBuild-Setup-Parameters) Next |
 --- | ---
 
 This page lists the parameters that may be required when running SQL FineBuild.
@@ -162,7 +162,7 @@ The parameters in the list below are not often required.
 | /WinLogin01: | to /WinLogin99: see [Configure User Accounts](Configure-User-Accounts) |
 | /X86: | See BOL for details.  Also required by FineBuild for SQL 2005 when installing x86 media on a 64-bit server |
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2018.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Setup Parameters](FineBuild-Setup-Parameters) | [Top](FineBuild-Run-Time-Parameters) | [FineBuild Troubleshooting](FineBuild-Troubleshooting) Next |
+| Previous [Tools Parameters](Tools-Parameters) | [Top](FineBuild-Run-Time-Parameters) | [FineBuild Setup Parameters](FineBuild-Setup-Parameters) Next |
 --- | --- | ---
