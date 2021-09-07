@@ -7,12 +7,12 @@ This page contains a brief description of all of the Parameters that can be used
 --- | ---
 | [FineBuild Parameter Syntax](FineBuild-Parameter-Syntax) | Syntax for SQL FineBuild Parameters |
 | | **Parameters by Function** |
+| [FineBuild General Parameters](FineBuild-General-Parameters) | Parameters not specifically related to SQL Server |
 | [SQL DB Parameters](SQL-DB-Parameters) | Parameters for a SQL DB Install |
 | [SQL AS Parameters](SQL-AS-Parameters) | Parameters for an Analysis Services Install |
 | [SQL RS Parameters](SQL-RS-Parameters) | Parameters for a Report Services Install |
 | SQL IS Parameters | Parameters for an Integration Services Install |
 | SQL Tools Parameters | Parameters for a Community Tools Install |
-| SQL Misc Parameters | Parameters for minor services Install |
 | | **Parameters by Type** |
 | [FineBuild Static Parameters](FineBuild-Static-Parameters) | Parameters with a value that is not normally changed |
 | [FineBuild Setup Parameters](FineBuild-Setup-Parameters) | Parameters that control the setup of software by SQL FineBuild |
