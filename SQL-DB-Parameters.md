@@ -429,7 +429,9 @@ Parameters that control SQL Server configuration
 
 | Parameter | Default | Comment |
 --- | --- | ---
+| /SetupDisableSA | Yes | Disable sa account |
 | /SetupGovernor: | (none) | Setup Resource Governor |
+| /SetupNonSaAccounts: | Yes | Setup Non-SA Accounts |
 | /SetupParam: | Yes | Configure SQL Server Trace Flag parameters |
 | /SetupPBM: | Yes | Setup Policy Based Management |
 | /SetupServices: | Yes | Configure service recovery options |
@@ -438,7 +440,7 @@ Parameters that control SQL Server configuration
 | /SetupSQLDebug: | (none) | Setup Stored Procedure Remote Debugging ports |
 | /SetupSQLInst: | Yes | Configure SQL Server *Properties* options |
 | /SetupSQLServer: | Yes | Configure SQL Server Surface Area options |
-| /SetupStretch: | No | Configure Azure Strtch Database support |
+| /SetupStretch: | No | Configure Azure Stretch Database support |
 | /SetupSysDB: | Yes | Configure System Database options |
 | /SetupSysIndex: | Yes | Configure additional indexes for System Databases |
 | /SetupSysManagement: | Yes | Configure system management routines |
