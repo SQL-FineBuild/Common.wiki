@@ -1,4 +1,4 @@
-| Previous [SQL RS Parameters](SQL-RS-Parameters) | SQL Tools Parameters Next |
+| Previous [SQL RS Parameters](SQL-RS-Parameters) | [Tools Parameters](Tools-Parameters) Next |
 --- | ---
 
 The parameters that are useful for a Integration Services Install are given below.  The parameters cover both the basic install and the provisioning that can be performed by SQL FineBuild.
@@ -40,6 +40,8 @@ The following basic install parameters do not normally need to be changed:
 --- | --- | ---
 | /IsSvcAccount: | (none) | Name of SSIS Service Account |
 | /IsSvcPassword: | (none) | Password for SSIS Service Account |
+
+[Index](#index)
 
 ---
 
@@ -100,5 +102,5 @@ This section shows the parameters you can add to the Basic Install for IS Scaleo
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL RS Parameters](SQL-RS-Parameters) | [Top](SQL-IS-Parameters) | SQL Tools Parameters Next |
+| Previous [SQL RS Parameters](SQL-RS-Parameters) | [Top](SQL-IS-Parameters) | [Tools Parameters](Tools-Parameters) Next |
 --- | --- | ---
