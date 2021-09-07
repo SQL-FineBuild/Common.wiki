@@ -24,13 +24,15 @@ The assumptions relating to this role are:
   REM
   IF '%SQLVERSION%' == '' SET SQLVERSION=SQL2019
   CALL "..\%SQLVERSION%\FineBuild\SQLFineBuild.bat" %*     ^
+  /Comment:"FineBuild: https://github.com/SQL-FineBuild/Common/wiki/FineBuild-General-Parameters"            ^
   /Comment:"General Environment Parameters"                ^
    /IAcceptLicenseTerms                                    ^
    /Edition:Developer                                      ^
-   /SetupCompliance:YES                                    ^
-   /SetupSQLDebug:Yes                                      ^
-   /OUPath:"Servers.Development Servers.Database Servers"  ^
    /Type:Full                                              ^
+  /Comment:"Windows Configuration Parameters"              ^
+   /OUPath:"Servers.Development Servers.Database Servers"  ^
+  /Comment:"Windows Security Parameters"                   ^
+   /SetupCompliance:YES                                    ^
   /Comment:"SQL DB: https://github.com/SQL-FineBuild/Common/wiki/SQL-DB-Parameters"                          ^
   /Comment:"SQL DB Accounts"                               ^
    /SetupCMDShell:YES                                      ^
@@ -38,6 +40,10 @@ The assumptions relating to this role are:
    /GroupDBA:"GBGGDBAS01"                                  ^
    /GroupDBANonSA:"GBGGDBAN01"                             ^
    /SAPWD:"UseAL0ngPa55phrase!"                            ^
+  /Comment:"Community Components"                          ^
+   /SETUPDB2OLE:NO                                         ^
+  /Comment:"SQL DB Configuration"                          ^
+   /SetupSQLDebug:Yes                                      ^
   /Comment:"SQL DB Database Mail"                          ^
    /DBAEmail:"SQL.ALERTS@root.local"                       ^
    /MAILSERVER:"Acme.Mail.root.local"                      ^
@@ -62,8 +68,6 @@ The assumptions relating to this role are:
   /Comment:"SQL DB PolyBase"                               ^
    /PBDMSSvcAccount:"ROOT\SrvGB_SQLPB_D1$"                 ^
    /PBEngSvcAccount:"ROOT\SrvGB_SQLPB_D1$"                 ^
-  /Comment:"SQL DB Community Components"                   ^
-   /SETUPDB2OLE:NO                                         ^
   /Comment:"SQL DB SQL Agent"                              ^
    /AGTSVCACCOUNT:"ROOT\SrvGB_SQLAG_D1$"                   ^
   /Comment:"SQL AS: https://github.com/SQL-FineBuild/Common/wiki/SQL-AS-Parameters"                          ^
