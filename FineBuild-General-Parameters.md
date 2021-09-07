@@ -11,11 +11,40 @@ When you run SQL FineBuild you should always provide a _/AdminPassword:_ paramet
 
 The parameters are divided into the following sections:
 
+* [FineBuild Environment Provisioning](#finebuild-environment-provisioning)
 * [Disk Volume and Folder Provisioning](#disk-volume-and-folder-provisioning)
-* [FineBuild General Provisioning](#finebuild-general-provisioning)
 * [Windows Configuration Provisioning](#windows-configuration-provisioning)
 * [Windows Security Provisioning](#windows-security-provisioning)
 * [Windows Software Provisioning](#windows-software-provisioning)
+
+---
+## FineBuild Environment Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /Edition: | Eval | SQL Server Edition to install |
+| /IAcceptLicenseTerms: | Yes | Confirms that the person running SQL FineBuild accepts all license terms |
+| /Type: | Full | type of SQL FineBuild run that is being performed |
+
+The following parameters do not normally need to be changed:
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /SetupCMD: | Yes | Setup improvements for CMD window |
+| /SetupMenus: | Yes | Setup SQL and Windows menus |
+| /SetupMyDocs: | Yes | Setup common DBA My Documents location |
+| /Language: | ENU | Language for the SQL Install |
+| /Mode: | QUIET | Level of interaction with Install routines |
+| /SpeedTest: | 5.0 | Speed Test baseline time |
+| /SQLFullExe: | SETUP.EXE | Name of SQL Server Install program |
+| /SQLExpExe: | (calculated) | Name of SQL Server Express Edition Install program |
+| /UserConfiguration: | No | Run custom _User Configuration_ process |
+| /UserConfigurationvbs: | (none) | Name of custom _User Configuration_ process |
+| /UserPreparation: | No | Run custom _User Preparation_ process |
+| /UserPreparationvbs: | (none) | Name of custom _User Preparation_ process |
+| /Validate: | Yes | Perform SQL FineBuild Validation |
+
+[Index](#index)
 
 ---
 ## Disk Volume and Folder Provisioning
@@ -35,32 +64,6 @@ The parameters are divided into the following sections:
 [Index](#index)
 
 ---
-## FineBuild General Provisioning
-
-| Parameter | Default | Comment |
---- | --- | --- 
-| /SetupCMD: | Yes | Setup improvements for CMD window |
-| /SetupMenus: | Yes | Setup SQL and Windows menus |
-| /SetupMyDocs: | Yes | Setup common DBA My Documents location |
-
-The following parameters do not normally need to be changed:
-
-| Parameter | Default | Comment |
---- | --- | --- 
-| /Language: | ENU | Language for the SQL Install |
-| /Mode: | QUIET | Level of interaction with Install routines |
-| /SpeedTest: | 5.0 | Speed Test baseline time |
-| /SQLFullExe: | SETUP.EXE | Name of SQL Server Install program |
-| /SQLExpExe: | (calculated) | Name of SQL Server Express Edition Install program |
-| /UserConfiguration: | No | Run custom _User Configuration_ process |
-| /UserConfigurationvbs: | (none) | Name of custom _User Configuration_ process |
-| /UserPreparation: | No | Run custom _User Preparation_ process |
-| /UserPreparationvbs: | (none) | Name of custom _User Preparation_ process |
-| /Validate: | Yes | Perform SQL FineBuild Validation |
-
-[Index](#index)
-
----
 ## Windows Configuration Provisioning
 
 | Parameter | Default | Comment |
@@ -73,6 +76,7 @@ The following parameters do not normally need to be changed:
 | /SetupNoTCPOffload: | Yes | Disable TCP Offload to Network Adaptors |
 | /SetupNoWinGlobal: | Yes | Disable Guest and othe global access to Server |
 | /SetupPowerCfg: | (none) | [Setup Power Configuration](Setup-Power-Configuration) |
+| /OUPath: | (none) | Path to OU that server should be placed in |
 
 [Index](#index)
 
