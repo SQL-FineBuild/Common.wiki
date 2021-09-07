@@ -1,4 +1,4 @@
-| Previous [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) | [SQL DB Parameters](SQL-DB-Parameters) Next |
+| Previous [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) | [FineBuild General Parameters](FineBuild-General-Parameters) Next |
 --- | ---
 
 This page describes the syntax and restrictions for SQL FineBuild parameters.
@@ -41,5 +41,5 @@ All installation activity must be performed while logged on using an account tha
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2013 - 2021. [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) | [Top](FineBuild-Parameter-Syntax) | [SQL DB Parameters](SQL-DB-Parameters) Next |
+| Previous [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) | [Top](FineBuild-Parameter-Syntax) | [FineBuild General Parameters](FineBuild-General-Parameters) Next |
 --- | --- | ---
