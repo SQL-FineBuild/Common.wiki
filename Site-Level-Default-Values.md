@@ -1,7 +1,9 @@
 | Previous [Sample Role Files](Sample-Role-Fles) | [Workhorse Server Role](Workhorse-Server-Role) Next |
 --- | ---
 
-This page describes the Site Level SQL FineBuild deployment file.
+This page describes the Site Level SQL FineBuild deployment file.  The purpose of this file is to hold the parameters that define the environment (Production, Development, etc) and which will be common to all SQL Server installations in that environment.
+
+A suggested approach is to use the [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) and review each of the pages in _Parameters by Function_ as a checklist for what may be useful to your organisation.  The source of each parameter used can be documented using _/Comment:_ parameters.
 
 The assumptions relating to this role are:
 
@@ -11,9 +13,8 @@ The assumptions relating to this role are:
 1) Create a file in the [Site SQL Files Folder](Site-SQL-Files-Folder) similar to the example below.  Call the file _SQLDev.bat_ and use accounts and server names used by your organisation
 
    * The site Dev file defines and enforces the accounts and major storage locations for all SQL FineBuild installations
-   * The _/Comment:_ parameters are optional, but they relate to the section headings in the [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory)
    * All servers that are built using these parameters will by default install SQL Server 2019.  If you want to use a different default version of SQL Server, then change the value of the _SQLVERSION_ variable
-
+   * The _/Comment:_ parameters are optional, but help in documenting the options chosen
 ```
   @ECHO OFF
   REM Copyright FineBuild Team © 2014 - 2021.  Distributed under Ms-Pl License
