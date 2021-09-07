@@ -1,4 +1,4 @@
-| Previous [SQL IS Parameters](SQL-IS-Parameters) | [FineBuild Static Parameters](FineBuild-Static-Parameters) Next |
+| Previous [SQL IS Parameters](SQL-IS-Parameters) | [FineBuild Run Time Parameters](FineBuild-Run-Time-Parameters) Next |
 --- | ---
 
 The parameters that are useful for installing Microsoft and Community Tools are given below.  The parameters cover both the basic install and the provisioning that can be performed by SQL FineBuild.
@@ -73,5 +73,5 @@ The following tools are not designed to work with SQL 2012 or above and should b
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [SQL IS Parameters](SQL-IS-Parameters) | [Top](Tools-Parameters) | [FineBuild Static Parameters](FineBuild-Static-Parameters) Next |
+| Previous [SQL IS Parameters](SQL-IS-Parameters) | [Top](Tools-Parameters) | [FineBuild Run Time Parameters](FineBuild-Run-Time-Parameters) Next |
 --- | --- | ---
