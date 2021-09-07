@@ -15,6 +15,7 @@ The parameters are divided into the following sections:
 * [FineBuild General Provisioning](#finebuild-general-provisioning)
 * [Windows Configuration Provisioning](#windows-configuration-provisioning)
 * [Windows Security Provisioning](#windows-security-provisioning)
+* [Windows Software Provisioning](#windows-software-provisioning)
 
 ---
 ## Disk Volume and Folder Provisioning
@@ -38,8 +39,24 @@ The parameters are divided into the following sections:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
+| /SetupCMD: | Yes | Setup improvements for CMD window |
+| /SetupMenus: | Yes | Setup SQL and Windows menus |
+| /SetupMyDocs: | Yes | Setup common DBA My Documents location |
+
+The following parameters do not normally need to be changed:
+
+| Parameter | Default | Comment |
+--- | --- | --- 
 | /Language: | ENU | Language for the SQL Install |
 | /Mode: | QUIET | Level of interaction with Install routines |
+| /SpeedTest: | 5.0 | Speed Test baseline time |
+| /SQLFullExe: | SETUP.EXE | Name of SQL Server Install program |
+| /SQLExpExe: | (calculated) | Name of SQL Server Express Edition Install program |
+| /UserConfiguration: | No | Run custom _User Configuration_ process |
+| /UserConfigurationvbs: | (none) | Name of custom _User Configuration_ process |
+| /UserPreparation: | No | Run custom _User Preparation_ process |
+| /UserPreparationvbs: | (none) | Name of custom _User Preparation_ process |
+| /Validate: | Yes | Perform SQL FineBuild Validation |
 
 [Index](#index)
 
@@ -51,9 +68,11 @@ The parameters are divided into the following sections:
 | /SetupDCOM: | Yes | Setup DCOM for SQL Server routines |
 | /SetupNetBind: | (none) | Setup Network Binding order |
 | /SetupNoDefrag: | (none) | Disable Windows disk defragmentation |
+| /SetupNoDriveIndex: | Yes | Disable indexing of drive contents |
+| /SetupNoTCPNetBios: | Yes | Disable NetBios broadcasting of Server Name |
+| /SetupNoTCPOffload: | Yes | Disable TCP Offload to Network Adaptors |
+| /SetupNoWinGlobal: | Yes | Disable Guest and othe global access to Server |
 | /SetupPowerCfg: | (none) | [Setup Power Configuration](Setup-Power-Configuration) |
-| /SetupPS1: | (none) | Install PowerShell V1 |
-| /SetupPS2: | Yes | Install PowerShell V2 |
 
 [Index](#index)
 
@@ -64,10 +83,26 @@ The parameters are divided into the following sections:
 --- | --- | --- 
 | /SetupCompliance: | No | Enforce settings to support various Compliance requirements |
 | /SetupFirewall: | Yes | Setup Firewall Exemptions |
-| /SetupSPN: | Yes | Configure Service Principal Names |
+| /SetupKerberos: | Yes |  Setup SPNs, Delegation, and other items for Kerberos authentication |
+| /SetupNoSSL3: | Yes | Disable SSL3 protocol |
 | /SetupTLS12: | (none) | Configure TLS 1.2 |
 | /SetupWinAudit: | (none) | [Setup Windows Audit](Setup-Windows-Audit) options |
 | /AVCmd: | POWERSHELL Add-MpPreference -ExclusionPath  | Command to run Anti-Virus Exclusions |
+
+[Index](#index)
+
+---
+## Windows Software Provisioning
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /SetupKB4019990: | (none) | [Install Windows 2012 KB4019990](Install-Windows-2012-KB4019990) d3dcompiler update |
+| /SetupMSI45: | Yes | [Install Windows Installer 4.5](Install-Windows-Installer-4.5) for Windows 2008 and 2008 R2 |
+| /SetupNet3: | Yes | [Install .Net 3.5](Install-.Net-3.5) for SQL Server 2005 through to 2017 |
+| /SetupNet4: | Yes | [Install .Net 4.0](Install-.Net-4.0) for Windows 2003, 2008 and 2008 R2 |
+| /SetupNet4x: | Yes | [Install .Net 4.x](Install-.Net-4.x) for Windows 2008 through to 2019 |
+| /SetupPS1: | (none) | [Install PowerShell V1](Install-PowerShell-V1) for Windows 2003 |
+| /SetupPS2: | Yes | [Install PowerShell V2](Install-PowerShell-V2) for Windows 2003, 2008 and 2008 R2 |
 
 [Index](#index)
 
