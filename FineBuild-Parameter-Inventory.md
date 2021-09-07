@@ -14,9 +14,9 @@ This page contains a brief description of all of the Parameters that can be used
 | [SQL IS Parameters](SQL-IS-Parameters) | Parameters for an Integration Services Install |
 | [Tools Parameters](Tools-Parameters) | Parameters for installing Community Tools |
 | | **Parameters by Type** |
-| [FineBuild Static Parameters](FineBuild-Static-Parameters) | Parameters with a value that is not normally changed |
-| [FineBuild Setup Parameters](FineBuild-Setup-Parameters) | Parameters that control the setup of software by SQL FineBuild |
 | [FineBuild Run Time Parameters](FineBuild-Run-Time-Parameters) | Parameters that are only specified at SQL FineBuild run time |
+| [FineBuild Setup Parameters](FineBuild-Setup-Parameters) | Parameters that control the setup of software by SQL FineBuild |
+| [FineBuild Static Parameters](FineBuild-Static-Parameters) | Parameters with a value that is not normally changed |
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
