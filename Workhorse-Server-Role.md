@@ -1,7 +1,9 @@
 | Previous [Site Level Default Values](Site-Level-Default-Values) | [Lightweight Server Role](Lightweight-Server-Role) Next |
 --- | ---
 
-This page describes Workhorse Server Role deployment.  This consists of the following steps:
+his page describes Workhorse Server Role deployment.  The purpose of this file is to hold the parameters that define what is needed to be added to the [Site Level Default Values](Site-Level-Default-Values) to define the Role.  A suggested approach is to use the [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) and review each of the pages in _Parameters by Function_ as a checklist for what may be useful to your organisation.  The source of each parameter used can be documented using _/Comment:_ parameters.
+
+This page consists of the following steps:
 
 * [Workhorse Role Assumptions](#workhorse-role-assumptions)
 * [Create Role File](#create-role-file)
@@ -12,13 +14,15 @@ This page describes Workhorse Server Role deployment.  This consists of the foll
 
 The assumptions relating to this role are:
 
-* This Role will be used to build a Failover Set for the [Clustered SQL with dAG](#clustered-sql-with-dag) architecture
+* This Role will be used to build a Failover Set for the [Clustered SQL with dAG](Scale-Up-and-Scale-Out#clustered-sql-with-dag) architecture
 * Two SQL Clusters (DVGB01SQLC01 and DVGB02SQLC02) each consisting of two servers will be built using this Role
 * The two clusters will be linked using a Distributed Availability Group called DVGBSQL01
 
 ## Create Role File
 
 Create a role file in the [Site SQL Files Folder](Site-SQL-Files-Folder) similar to the example below.  Call the file _DVGBSQL01.bat_.
+
+   * The _/Comment:_ parameters are optional, but help in documenting the options chosen
 ```
   @ECHO OFF
   REM Copyright FineBuild Team © 2021.  Distributed under Ms-Pl License
