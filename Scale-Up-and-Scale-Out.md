@@ -20,12 +20,12 @@ The architectural options shown are intended to provide the best possible servic
 
 The cost of minimising RPO and RTO has declined greatly since 2015.  Prior to that the cost of a 5-second RPO could easily be 10 times that for a 5-minute RPO, and a 0.5 second RPO easily cost over 100 times that for a 5-minute RPO.  The capabilities of SQL Server Availability Groups from SQL 2016 onwards has changed this cost basis.  The latest SQL Server version can provide a RPO of under 0.5 seconds at a cost only perhaps twice that of a 5-minute RPO.  
 
-The RTO can be similarly reduced, but the automation needed for even a 5-second RTO is often found to get triggered by false positives.  Many organisations re-phrase the RTO to cover the time between making a management decision to invoke BCO and the time is is delivered.
+The RTO can be similarly reduced, but the automation needed for even a 5-second RTO is often found to get triggered by false positives.  Many organisations re-phrase the RTO to cover the time between making a management decision to invoke BCO and the time it is delivered.
 
 A balanced server will normally be provisioned with between 8GB and 16GB per CPU core, although some situations safely allow a higher memory allocation.  
 
-* Too little memory will normally result in a low CPU utilisation, giving a poor return for the costs of SQL Server Licensing
-* Too much memory will normally to SQL Server not making use of all the memory that has been provided
+* Too little memory will normally result in a low CPU utilisation, giving a poor return for the costs of SQL Server Licensing 
+* Too much memory will normally result in SQL Server not making use of all the memory that has been provided
 
 Each organisation will need to decide which option is best for them, and it is likely that different service tiers will use a different option.  If necessary an organisation should develop a solution specific to their requirements.
 
@@ -62,12 +62,12 @@ Where an organisation needs only 4 cores to run a given tier of its database sta
 
 It is recommended to provision all servers as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
-* Live migration can be used to move a given Windows image to alternative hardware
-* Hyper-V replication can maintain a backup copy of the server image and all data even where the host runs Windows 2019 Standard Edition
+* Live Migration can be used to move a given Windows image to alternative hardware within the Hyper-V Host Cluster
+* Hyper-V replication can maintain a backup copy of the server image and all data even when the host runs Windows 2019 Standard Edition
 
 ### Single Server FineBuild Parameters
 
-The following SQL FineBuild parameters will are needed to provide Clustered SQL with dAG capability:
+The following SQL FineBuild parameters will are needed to provide Single Server capability:
 
 | Parameter | Value | Description |
 --- | --- | ---
@@ -95,6 +95,7 @@ This option provides the entry-level build for a low RTO.  It makes use of separ
 * Best suited to a 8-core to 12-core SQL License, but can be used with a 4-core SQL License
 * Deployed as a totally symmetrical configuration across two data centres, with each Windows Cluster running Active/Passive and the two clusters joined by the Active/Passive dAG
 * The option design facilitates keeping to license restrictions by allowing only a single SQL instance to host a workload at any one time
+  * All workload is processed only on the Primary node of the Availability Group on the active Windows cluster
 * Advantage: High level of resilience and availability, data centres can act as Peers
 * Disadvantage: 75% of SQL Server capacity not useable
 
@@ -116,7 +117,7 @@ Where an organisation needs only 8 to 12 cores to run a given tier of its databa
 
 It is recommended to provision all cluster nodes as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
-* Live migration can be used to move a given Windows image to alternative hardware
+* Live Migration can be used to move a given Windows image to alternative hardware within the Hyper-V Host Cluster
 * Hyper-V replication can maintain a backup copy of the server image where the host runs Windows 2019 Standard Edition
 * Hyper-V replication can maintain a backup copy of the server image plus all data stored on shared disks where the host runs Windows 2019 Datacentre Edition and shared disks are defined as _VHD Sets_
 
@@ -154,6 +155,9 @@ This option provides the first-level of scale out as server cores increase.  It 
 * Best suited to a 12-core to 24-core SQL License deployed
 * Deployed as a totally symmetrical configuration across two data centres, with each Windows cluster running Active/Active and the two clusters joined by the Active/Passive dAG
 * The option design facilitates keeping to license restrictions by allowing only two SQL instances to host a workload at any one time
+  * SQL DB write workload is processed only on the Primary node of the Availability Group on the active Windows cluster
+  * SQL DB read workload can be processed on all nodes of the active Windows cluster
+  * All workload for SSAS is processed only on the active node of the Windows cluster
 * Advantage: High level of resilience and availability, data centres can act as Peers
 * Disadvantage: 50% of SQL Server capacity not useable
 
@@ -175,7 +179,7 @@ Where an organisation needs 12 to 24 cores to run a given tier of its database s
 
 It is recommended to provision all cluster nodes as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
-* Live migration can be used to move a given Windows image to alternative hardware
+* Live Migration can be used to move a given Windows image to alternative hardware within the Hyper-V Host Cluster
 * Hyper-V replication can maintain a backup copy of the server image where the host runs Windows 2019 Standard Edition
 * Hyper-V replication can maintain a backup copy of the server image plus all data stored on SSAS shared disks where the host runs Windows 2019 Datacentre Edition and shared disks are defined as _VHD Sets_
 
@@ -186,7 +190,7 @@ The following SQL FineBuild parameters will are needed to provide Non-Clustered 
 | Parameter | Value | Description |
 --- | --- | ---
 | /SetupSQLDB: | Yes | Install SQL Server |
-| /SetupSQLDBCluster: | No | Do not nstall SQL Server as a Cluster |
+| /SetupSQLDBCluster: | No | Do not install SQL Server as a Cluster |
 | /SetupSQLASCluster: |Yes | Install SSAS as a Cluster |
 | /SetupSSISCluster: | No | Do not install SSIS as a Cluster |
 | /SetupAlwaysOn: | Yes | Configure Always On for the server |
@@ -214,6 +218,9 @@ This option makes use of a single Windows Clusters with nodes defined at all dat
 * Best suited to a 24-core to 48-core SQL License
 * Deployed as a totally symmetrical configuration deployed across two or three data centres, with all Windows cluster nodes running Active/Active and available to run workload
 * The option design facilitates keeping to license restrictions by allowing all SQL instances to host a workload at all times
+  * SQL DB write workload is processed only on the Primary node of the Availability Group on the active Windows cluster
+  * SQL DB read workload can be processed on all nodes of the all Windows clusters
+  * All workload for SSAS is processed only on the active node of the Windows cluster
 * Advantage: Highest level of resilience and availability, data centres can act as Peers
 * Advantage: Uses 100% of SQL Server capacity
 
@@ -231,11 +238,16 @@ The key design points that allow this configuration to work are:
 * The number of cores needed to be licensed for each node must cover all write and the relevant portion of the combined workload for SQL read and SSAS, SSIS, PowerBI, etc
 * Design patterns for optimising SSAS and PowerBI workload are given in [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) 
 
+This allows workload to be processed as follows:
+
+* SQL DB write workload is processed only on the Primary node of the Availability Group on the active Windows cluster
+* SQL DB read workload for can be processed on all nodes of the active Windows cluster
+* All workload for SSAS is processed only on the active node of the Windows cluster
 Where an organisation needs 24 to 48 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  The cost of provisioning servers of this capability is proportionally higher than servers of a lower core count, which demands a solution that allows all servers to be processing workload.  Additionally, there are now enough SQL cores licensed to provide a solution that allows all servers to be processing workload.  However, higher core counts are best served using the asymmetrical setup given in [Large Scale-Out Scenarios](#large-scale-out-scenarios).
 
 It is recommended to provision all cluster nodes as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
-* Live migration can be used to move a given Windows image to alternative hardware
+* Live Migration can be used to move a given Windows image to alternative hardware within the Hyper-V Host Cluster
 * Hyper-V replication can maintain a backup copy of the server image where the host runs Windows 2019 Standard Edition
 * Hyper-V replication can maintain a backup copy of the server image plus all data stored on SSAS shared disks where the host runs Windows 2019 Datacentre Edition and shared disks are defined as _VHD Sets_
 
@@ -246,7 +258,7 @@ The following SQL FineBuild parameters will are needed to provide Windows Stretc
 | Parameter | Value | Description |
 --- | --- | ---
 | /SetupSQLDB: | Yes | Install SQL Server |
-| /SetupSQLDBCluster: | No | Do not nstall SQL Server as a Cluster |
+| /SetupSQLDBCluster: | No | Do not install SQL Server as a Cluster |
 | /SetupSQLASCluster: |Yes | Install SSAS as a Cluster |
 | /SetupSSISCluster: | No | Do not install SSIS as a Cluster |
 | /SetupAlwaysOn: | Yes | Configure Always On for the server |
@@ -270,9 +282,13 @@ This option makes use of a single Windows Clusters with nodes defined at all dat
 * Does not use Clustered SQL Server
 * Requires separate Write and Read connections to use _ApplicationIntent=ReadOnly_ for Scale-Out
 * Hyper-V replication can optionally provide an additional layer of protection
-* Best suited to an over 48-core SQL License
+* Best suited to a more than 48-core SQL License
 * Deployed as an asymmetrical configuration deployed across three or more data centres, with all Windows cluster nodes running Active/Active and available to run workload
 * The option design facilitates keeping to license restrictions by allowing all SQL instances to host a workload at all times
+  * SQL DB write workload is processed only on the Primary node of the Availability Group on the active Windows cluster
+  * Sharding the most active databases allows SQL DB write workload to be distributed to the Primary node of each shard
+  * SQL DB read workload can be processed on all nodes of the all Windows clusters
+  * All workload for SSAS is processed only on the active node of the Windows cluster
 * Advantage: Highest level of resilience and availability, data centres can act as Peers
 * Advantage: Uses 100% of SQL Server capacity
 
@@ -290,13 +306,13 @@ The key design points that allow this configuration to work are:
 * The number of cores needed to be licensed for each node must cover all write and the relevant portion of the combined workload for SQL read and SSAS, SSIS, PowerBI, etc, plus some servers also need to have additional licences to cover the write workload
 * Design patterns for optimising SSAS and PowerBI workload are given in [SSAS and PowerBI Optimisation](SSAS-and-PowerBI-Optimisation) 
 
-Where an organisation needs 24 to 48 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  The key factor governing server core count is the number of cores needed to satisfy the write workload, and this gives an opportunity for an asymmetrical design for scaleout.  Where two datacentres are used to host the stretch cluster, then two SQL Server instances at each data centre must be sized to support the write workload, in order to provide resilience if one data center becomes unavailable.  However when three or more datacentres are used to host the stretch cluster, then only one SQL Server instance at each data centre needs to be sized to support the write workload, as a second write-capable server will be available at another data centre if one of the data centres becomes unavailable.  Aditional SQL Server instances at each data center need to be sized only large enough to support their portion of the read workload.
+Where an organisation needs more than 48 cores to run a given tier of its database stack, this option provides possibly the best technical solution.  The key factor governing server core count is the number of cores needed to satisfy the write workload, and this gives an opportunity for an asymmetrical design for scaleout.  Where two datacentres are used to host the stretch cluster, then two SQL Server instances at each data centre must be sized to support the write workload, in order to provide resilience if one data center becomes unavailable.  However when three or more datacentres are used to host the stretch cluster, then only one SQL Server instance at each data centre needs to be sized to support the write workload, as a second write-capable server will be available at another data centre if one of the data centres becomes unavailable.  Aditional SQL Server instances at each data center need to be sized only large enough to support their portion of the read workload.
 
 It may be that the write workload becomes sufficiently large that the cost of multiple write-capable servers that are used only for read workload when they are not the primary write server becomes an issue.  In this situation database sharding should be used to allow the write workload to be distributed across multiple write-capable servers, which in turn decreases the size needed for each write-capable server.
 
 It is recommended to provision all cluster nodes as Hyper-V guests (other hypervisors are available).  This allows the following capabilities:
 
-* Live migration can be used to move a given Windows image to alternative hardware
+* Live Migration can be used to move a given Windows image to alternative hardware within the Hyper-V Host Cluster
 * Hyper-V replication can maintain a backup copy of the server image where the host runs Windows 2019 Standard Edition
 * Hyper-V replication can maintain a backup copy of the server image plus all data stored on SSAS shared disks where the host runs Windows 2019 Datacentre Edition and shared disks are defined as _VHD Sets_
 
@@ -308,7 +324,7 @@ The following SQL FineBuild parameters will are needed to provide Large Scale-Ou
 | Parameter | Value | Description |
 --- | --- | ---
 | /SetupSQLDB: | Yes | Install SQL Server |
-| /SetupSQLDBCluster: | No | Do not nstall SQL Server as a Cluster |
+| /SetupSQLDBCluster: | No | Do not install SQL Server as a Cluster |
 | /SetupSQLASCluster: |Yes | Install SSAS as a Cluster |
 | /SetupSSISCluster: | No | Do not install SSIS as a Cluster |
 | /SetupAlwaysOn: | Yes | Configure Always On for the server |
