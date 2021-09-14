@@ -63,7 +63,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 3) Create a sub-folder of _SQL Install_ called _SQL2014_
 
-4) Copy the FineBuild folder into the _SQL2014_ folder
+4) Copy the SQL 2014 FineBuild folder into the _SQL2014_ folder
 
 5) Create a sub-folder of _SQL2014_ called _SQL2014_Exp_X86_
 
@@ -87,10 +87,10 @@ The following items are required in order to allow the SQL Server install to run
 
    | Component | Download Location | NLS |
    --- | --- | ---
-   | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
    | KB2919442 | See [Install Windows 2012 R2 KB2919442](Install-Windows-2012-R2-KB2919442) | N |
    | KB2919355 | See [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355) | N |
    | KB3090973 | See  [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | N |
+   | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
 
 4) If you are installing on Windows 8 or Windows 2012
 
@@ -99,6 +99,7 @@ The following items are required in order to allow the SQL Server install to run
    | Component | Download Location | NLS |
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
+   | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
 
 5) If you are installing on Windows 7 or Windows 2008 R2
 
@@ -107,7 +108,7 @@ The following items are required in order to allow the SQL Server install to run
    | Component | Download Location | NLS |
    --- | --- | ---
    | .Net 4.0 | See [Install .Net 4.0](Install-.Net-4.0) | Y |
-   | .Net 4.5 | See [Install .Net 4.5](Install-.Net-4.5) | Y |
+   | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
 
 6) If you are installing on Windows Vista or Windows 2008
 
@@ -115,11 +116,11 @@ The following items are required in order to allow the SQL Server install to run
 
    | Component | Download Location | NLS |
    --- | --- | ---
-   | Windows Installer 4.5 | See [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | N |
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
    | .Net 4.0 | See [Install .Net 4.0](Install-.Net-4.0) | Y |
-   | .Net 4.5 | See [Install .Net 4.5](Install-.Net-4.5) | Y |
+   | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
    | Powershell V2 | See [Install Powershell V2](Install-Powershell-V2) | N |
+   | Windows Installer 4.5 | See [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | N |
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
@@ -128,6 +129,8 @@ The following items are optional.  **If you do not want a given component then d
 FineBuild can optionally upgrade various components supplied in the SQL install media to more recent versions.  If you want to take advantage of this, then download the components listed below.
 
 1) Download the following recommended updates to the SQL Server install media
+
+   Copy the files into the _Additional Components_ folder
 
    | Component | Download Location | NLS |
    --- | --- | ---
@@ -140,7 +143,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
 2) Download the required Service Pack for SQL Server 2014
 
-The Service Pack must be placed in a sub-folder of the _\Service Packs_ folder, as shown in the table below.  All Service Packs are cumulative, so if you want to install Service Pack 3 you do not need to also install the previous Service Packs.
+   The Service Pack must be placed in a sub-folder of the _\Service Packs_ folder, as shown in the table below.  All Service Packs are cumulative, so if you want to install Service Pack 3 you do not need to also install the previous Service Packs.
 
    | Component | Sub Folder | Download Location | NLS |
    --- | --- | --- | ---
@@ -154,7 +157,7 @@ The Service Pack must be placed in a sub-folder of the _\Service Packs_ folder, 
 
    The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\RTM_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates
 
-   The _SQL2014Config.xml_ configuration file holds details of Cumulative Updates up to SP3 CU4.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly
+   SQL FineBuild uses the standard Microsoft CU discovery during an install to find the latest available CU.  Even though the _SQL2014Config.xml_ file only holds details of Cumulative Updates up to SP3 CU4, additional CU files do not need to be added unless you also intend to use the _FineFix_ process to apply future CUs, in which case the _SQL2014Config.xml_ file should be updated to hold details of the new CUs.
 
    [KB2936603](https://support.microsoft.com/kb/2936603) provides a list of all Cumulative Updates for SQL Server 2014.  For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update)
 
