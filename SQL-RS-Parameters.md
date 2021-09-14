@@ -17,7 +17,7 @@ The parameters are divided into the following sections:
 * [Cluster Provisioning](#cluster-provisioning)
 * [RS Configuration Provisioning](#rs-configuration-provisioning)
 * [Upgrade Provisioning](#upgrade-provisioning)
-* [Unattended Execution Provisioning](#unattended-execution-provisioning)
+* [Report Distribution Provisioning](#report-distribution-provisioning)
 
 ---
 ## Basic Install
@@ -80,6 +80,21 @@ The following cluster parameters do not normally need to be changed:
 
 ---
 
+## Report Distribution Provisioning
+
+This section shows the parameters you can add to the Basic Install to set up report distribution options for use with scheduled reports
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupRSExec: | No | Set to YES to setup Unattended Report Execution |
+| /RsEmail: | (none) | Sending Email Address for scheduld reports configured to be emailed |
+| /RsExecAccount: | (none) | Name of account to be used for unattended report execution |
+| /RsExecPassword: | (none) | Password for unattended execution account |
+
+[Index](#index)
+
+---
+
 ## RS Configuration Provisioning
 
 This section shows the parameters you can add to the Basic Install to configure a Report Server.
@@ -106,21 +121,6 @@ This section shows the parameters you can add to the Basic Install when upgradin
 --- | --- | ---
 | /RSUpgradeDatabaseAccount: | (none) | Database Owner account for RS Upgrade |
 | /RSUpgradePassword: | (none) | Password for Database Owner account for RS Upgrade |
-
-[Index](#index)
-
----
-
-## Unattended Execution Provisioning
-
-This section shows the parameters you can add to the Basic Install to set up unattended report execution for use with scheduled reports
-
-| Parameter | Default | Comment |
---- | --- | ---
-| /SetupRSExec: | No | Set to YES to setup Unattended Report Execution |
-| /RsEmail: | (none) | Sending Email Address for scheduld reports configured to be emailed |
-| /RsExecAccount: | (none) | Name of account to be used for unattended report execution |
-| /RsExecPassword: | (none) | Password for unattended execution account |
 
 [Index](#index)
 
