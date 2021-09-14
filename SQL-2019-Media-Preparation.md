@@ -6,7 +6,7 @@ Before FineBuild can be used, the install media must be prepared.  This section 
 ## Overview
 The install media preparation includes downloading the items below.  Ensure you comply with your site standards regarding downloading, virus checking and licensing of this software. 
 
-SQL Server 2019 can only be installed on Windows 10 or Windows 2016 and above.
+SQL Server 2019 can be installed on Windows 10 or Windows 2016 and above.
 
 | Item | Description |
 --- | ---
@@ -34,9 +34,7 @@ The install media for SQL Server 2019 supplied by Microsoft is normally download
 ## Install Media Preparation Example
 The procedure for preparing the install media for Evaluation Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Folder Names](SQL-Media-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 10 June 2021, but they may change if new versions of these components are released or non-English versions are downloaded.  
-
-The file names given in the _SQL2019Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
+The download locations given below were correct as of 10 June 2021, but they may change if new versions of these components are released or non-English versions are downloaded.  The file names given in the _SQL2019Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
 ### Mandatory Items
 The following items must be completed before FineBuild can be used.
@@ -54,7 +52,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 3) Create a sub-folder of _SQL Install_ called _SQL2019_
 
-4) Copy the _FineBuild_ folder into the _SQL2019_ folder
+4) Copy the SQL 2019 _FineBuild_ folder into the _SQL2019_ folder
 
 5) Create a sub-folder of _SQL2019_ called _SQL2019_Eval_
 
@@ -70,7 +68,11 @@ The following items are required in order to allow the SQL Server install to run
    * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_
    * The same _Additional Components_ folder can be used for all versions of SQL FineBuild
 
-2) Download the following mandatory routines into the _Additional Components_ folder
+2) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+
+   See [Setup Utilities](Setup-Utilities) for details
+
+3) Download the following mandatory routines into the _Additional Components_ folder
 
    | Component | Download Location | NLS |
    --- | --- | ---
@@ -78,10 +80,6 @@ The following items are required in order to allow the SQL Server install to run
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
    | Python | See [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Y |
    | R Services | See [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Y |
-
-3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
-
-   See [Setup Utilities](Setup-Utilities) for details
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
