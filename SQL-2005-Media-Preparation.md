@@ -34,9 +34,7 @@ The install media for SQL Server 2005 supplied by Microsoft is is normally downl
 ## Install Media Preparation Example
 The procedure for preparing the install media for 32-bit Developer Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Alternative Folder Names](SQL-Media-Alternative-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  
-
-The file names given in the _SQL2005Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
+The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  The file names given in the _SQL2005Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
 ### Mandatory Items
 The following items must be completed before FineBuild can be used.
@@ -54,7 +52,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 3) Create a sub-folder of _SQL Install_ called _SQL2005_
 
-4) Copy the _FineBuild_ folder into the _SQL2005_ folder
+4) Copy the SQL 2005 _FineBuild_ folder into the _SQL2005_ folder
 
 5) Create a sub-folder of _SQL2005_ called _SQL2005_Dev_X64_
 
@@ -98,6 +96,8 @@ The following items are optional.  **If you do not want a given component then d
 FineBuild can optionally upgrade various components supplied in the SQL install media to more recent versions.  If you want to take advantage of this, then download the components listed below.
 
 1) Download the follolwing recommended updates to the SQL Server install media
+
+   Copy the files into the _Additional Components_ folder
 
    | Component | Download Location | NLS |
    --- | --- | ---
