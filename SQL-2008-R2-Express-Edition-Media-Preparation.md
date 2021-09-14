@@ -6,7 +6,7 @@ Before FineBuild can be used, the install media must be prepared.  This section 
 ## Overview
 The install media preparation includes downloading the items below.  Ensure you comply with your site standards regarding downloading, virus checking and licensing of this software. 
 
-SQL Server 2008 R2 can be installed on Windows XP or Windows 2003 and above through to Windows 8.1 or Windows 2012 R2.  SQL Server 2008 can **not** be installed on Windows 10 or Windows 2016 or above.
+SQL Server 2008 R2 can be installed on Windows XP or Windows 2003 and above through to Windows 8.1 or Windows 2012 R2.  It can **not** be installed on Windows 10 or Windows 2016 or above.
 
 | Item | Description |
 --- | ---
@@ -35,7 +35,7 @@ When the preparation is complete, the install media will contain the folders sho
 | SQL Install | Top-level folder containing all SQL Server install media |
 | [Site SQL Files Folder](Site-SQL-Files-Folder) | Repository for files needed for a large-scale rollout of SQL FineBuild |
 | Additional Components | Additional Microsoft and community components used in this build |
-| SQL2008 | Folder to contain all SQL Server 2008 install media |
+| SQL2008R2 | Folder to contain all SQL Server 2008 R2 install media |
 | FineBuild | Install scripts.  These are described in [FineBuild Components Inventory](FineBuild-Components-Inventory) |
 | Service Packs | Service Pack and Hotfix install media |
 | SQL2008R2_Exp | SQL Server install media from Microsoft |
@@ -63,7 +63,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 3) Create a sub-folder of _SQL Install_ called _SQL2008R2_
 
-4) Copy the _FineBuild_ folder into the _SQL2008R2_ folder
+4) Copy the SQL 2008R2 _FineBuild_ folder into the _SQL2008R2_ folder
 
 5) Create a sub-folder of _SQL2008R2_ called _SQL2008R2_Exp_
 
@@ -77,14 +77,9 @@ The following items are required in order to allow the SQL Server install to run
    * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_
    * The same _Additional Components_ folder can be used for all versions of SQL FineBuild
 
-2) If you are installing on Windows XP or Windows 2003:
+2) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
 
-   You must install the latest Service Pack for the operating system, and also install the following components:
-
-   | Component | Download Location | NLS |
-   --- | --- | ---
-   | Windows 2003 Permissions fix | See [Install Windows 2003 KB933789](Install-Windows-2003-KB933789) | N |
-   | Windows 2003 Filestream Fix | See [Install Windows 2003 KB937444](Install-Windows-2003-KB937444) | N |
+   See [Setup Utilities](Setup-Utilities) for details
 
 3) If you are installing on Windows 8 or Windows 2012 or above:
 
@@ -94,9 +89,29 @@ The following items are required in order to allow the SQL Server install to run
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
 
-4) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+4) If you are installing on Windows 7 or Windows 2008R2:
 
-   See [Setup Utilities](Setup-Utilities) for details
+   There are no pre-requisite components that need to be installed on these operating systems
+
+5) If you are installing on Windows Vista or Windows 2008:
+
+   You must install following components either before or as part of running SQL FineBuild:
+
+   | Component | Download Location | NLS |
+   --- | --- | ---
+   | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
+
+   **Note** The .Net 3.5 component must be installed before .Net 4, otherwise it will not install correctly.  However, the .Net 4 component is included with Windows Update and may already be installed on your server.  In this situation you must re-install Windows and allow SQL FineBuild to install these components in the correct order
+
+6) If you are installing on Windows XP or Windows 2003:
+
+   You must install the latest Service Pack for the operating system, and also install the following components:
+
+   | Component | Download Location | NLS |
+   --- | --- | ---
+   | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
+   | Windows 2003 Permissions fix | See [Install Windows 2003 KB933789](Install-Windows-2003-KB933789) | N |
+   | Windows 2003 Filestream Fix | See [Install Windows 2003 KB937444](Install-Windows-2003-KB937444) | N |
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
@@ -106,18 +121,24 @@ FineBuild can optionally upgrade various components supplied in the SQL install 
 
 1) Download the follolwing recommended updates to the SQL Server install media
 
+   Copy the files into the _Additional Components_ folder
+
    | Component | Download Location | NLS |
    --- | --- | ---
    | .Net 4.0 | See [Install .Net 4.0](Install-.Net-4.0) | Y |
-   | .Net 4.5 | See [Install .Net 4.5](Install-.Net-4.5) | Y |
+   | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
    | Powershell V2 | See [Install PowerShell V2](Install-PowerShell-V2) | N |
 
-2) If you [Install .Net 4.0](Install-.Net-4.0) on Windows 2003, you must also [Install KB925336](Install-KB925336)
+2) If you [Install .Net 4.0](Install-.Net-4.0) on Windows 2003:
+
+   You must also [Install KB925336](Install-KB925336)
 
 #### SQL Service Packs and Cumulative Updates
 FineBuild can optionally include SQL Server Service Packs and Cumulative Updates in the SQL install process.
 
-1) Download the required Service Pack for SQL Server 2008 R2
+1) Create a sub-folder of _SQL2008R2_ called _Service Packs_
+
+2) Download the required Service Pack for SQL Server 2008 R2
 
    The Service Pack must be placed in a sub-folder of the _\Service Packs_ folder, as shown in the table below.  All Service Packs are cumulative, so if you want to install Service Pack 3 you do not need to also install the previous Service Packs.
 
@@ -129,7 +150,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    For more details see [Install SQL Service Pack](Install-SQL-Service-Pack)
 
-2) Download the required Cumulative Update for the Service Pack
+3) Download the required Cumulative Update for the Service Pack
 
    The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\SP3_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
 
@@ -146,11 +167,11 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update)
 
-3) Download the SQL Server Native Client (SNAC) update, if one has been published for the CU.
+4) Download the SQL Server Native Client (SNAC) update, if one has been published for the CU.
 
    See [Install SNAC update](Install-SNAC-update) for details
 
-4) Special items for SQL 2008 R2 SP3
+5) Special items for SQL 2008 R2 SP3
 
    If you download SQL 2008 R2 SP3, it is recommended that you also download the fix below into the _Service Packs\SP3_ folder.  This is known within FineBuild as CU2 for SP3, and is the most recent publicly available fix for SQL Server 2008 R2, and provides support for TLS 1.2 for SQL 2008R2.
 
@@ -170,7 +191,6 @@ FineBuild can optionally include various Microsoft and Community components in t
    | Baseline Configuration Analyzer  | See [Install Baseline Configuration Analyzer](Install-Baseline-Configuration-Analyzer) | N |
    | Java DBC Driver | See [Install Java DBC Driver](Install-Java-DBC-Driver) | Y |
    | Plan Explorer | See [Install Plan Explorer](Install-Plan-Explorer) | N |
-   | Plan Explorer SSMS Addin | See [Install Plan Explorer SSMS Addin](Install-Plan-Explorer-SSMS-Addin) | N |
    | Report Viewer Component | See [Install Report Viewer](Install-Report-Viewer) | N |
    | RML Utilities  | See [Install RML Utilities](Install-RML-Utilities) | N |
    | RS Linked Report Generator  | See [Install Linked Report Generator](Install-Linked-Report-Generator) | N |
@@ -192,7 +212,7 @@ FineBuild can optionally include various Microsoft and Community components in t
 
 2) Optionally obtain a copy of any SQL Server 2008 R2 Server edition media (this includes the free Evaluation Edition)
 
-   Copy the following file:
+   Copy the following file into the _Additional Components_ folder:
 
    | Source | File | Destination |
    --- | --- | ---
@@ -200,9 +220,14 @@ FineBuild can optionally include various Microsoft and Community components in t
 
 #### Site-Specific Routines
 
-1) SQL FineBuild can automatically install site-specific components and process site-specific scripts
+1) SQL FineBuild will use [AutoConfig Processing](AutoConfig-Processing) to install site-specific components and process site-specific scripts
 
-   See [AutoConfig Processing](AutoConfig-Processing) for more details
+   The following components are recommended to be included in [AutoConfig Processing](AutoConfig-Processing) _\SQLTools_ sub-folder:
+
+   | Item | Description |
+   --- | ---
+   | | **Miscellaneous Tools** |
+   | Notepad++ | Very good plain text editor<br/>Wiki: https://notepad-plus-plus.org/<br/>Download: https://notepad-plus-plus.org/downloads/ |
 
 2) The SQL2008R2-ExpressX86 folder is now ready for use.
 
