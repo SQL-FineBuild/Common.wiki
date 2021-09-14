@@ -6,7 +6,7 @@ Before FineBuild can be used, the install media must be prepared.  This section 
 ## Overview
 The install media preparation includes downloading the items below.  Ensure you comply with your site standards regarding downloading, virus checking and licensing of this software. 
 
-SQL Server 2017 can only be installed on Windows 8 or Windows 2012 and above.
+SQL Server 2017 can be installed on Windows 8 or Windows 2012 and above.
 
 | Item | Description |
 --- | ---
@@ -34,9 +34,7 @@ The install media for SQL Server 2017 supplied by Microsoft is normally download
 ## Install Media Preparation Example
 The procedure for preparing the install media for Evaluation Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Folder Names](SQL-Media-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 17 August 2016, but they may change if new versions of these components are released or non-English versions are downloaded.  
-
-The file names given in the _SQL2017Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
+The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  The file names given in the _SQL2017Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
 ### Mandatory Items
 The following items must be completed before FineBuild can be used.
@@ -54,7 +52,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 3) Create a sub-folder of _SQL Install_ called _SQL2017_
 
-4) Copy the _FineBuild_ folder into the _SQL2017_ folder
+4) Copy the SQL 2017 _FineBuild_ folder into the _SQL2017_ folder
 
 5) Create a sub-folder of _SQL2017_ called _SQL2017_Eval_
 
@@ -70,17 +68,17 @@ The following items are required in order to allow the SQL Server install to run
    * This folder is used to hold all additional install media.  For some components, you will be told to put the media into a sub-folder of _Additional Components_
    * The same _Additional Components_ folder can be used for all versions of SQL FineBuild
 
-2) Download the following mandatory routines into the _Additional Components_ folder
+2) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
+
+   See [Setup Utilities](Setup-Utilities) for details
+
+3) Download the following mandatory routines into the _Additional Components_ folder
 
    | Component | Download Location | NLS |
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
    | .Net 4.x | See [Install .Net 4.x](Install-.Net-4.x) | Y |
    | R Services | See [Setup Machine Learning Install Media](Setup-Machine-Learning-Install-Media) | Y |
-
-3) It is recommended that the version of _NTRIGHTS.EXE_ and _REG.EXE_ supplied with FineBuild are replaced by versions from a trusted source
-
-   See [Setup Utilities](Setup-Utilities) for details
 
 4) If you want to use PolyBase then you must also [Install JRE](Install-JRE)
 
@@ -119,7 +117,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\RTM_).  All Cumulative Updates for the RTM release are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
 
-   The _SQL2017Config.xml_ configuration file holds details of Cumulative Updates up to CU22.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
+   SQL FineBuild uses the standard Microsoft CU discovery during an install to find the latest available CU.  Even though the _SQL2017Config.xml_ file only holds details of Cumulative Updates up to CU22, additional CU files do not need to be added unless you also intend to use the _FineFix_ process to apply future CUs, in which case the _SQL2017Config.xml_ file should be updated to hold details of the new CUs
 
    [KB4047329](https://support.microsoft.com/en-gb/help/4047329/kb4047329-sql-server-2017-build-versions) provides a list of all Cumulative Updates for SQL Server 2017.  For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update).
 
