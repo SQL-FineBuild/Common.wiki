@@ -6,7 +6,7 @@ Before FineBuild can be used, the install media must be prepared.  This section 
 ## Overview
 The install media preparation includes downloading the items below.  Ensure you comply with your site standards regarding downloading, virus checking and licensing of this software. 
 
-SQL Server 2016 can only be installed on Windows 8 or Windows 2012 and above.
+SQL Server 2016 can be installed on Windows 8 or Windows 2012 and above.
 
 | Item | Description |
 --- | ---
@@ -34,9 +34,7 @@ The install media for SQL Server 2016 supplied by Microsoft is normally download
 ## Install Media Preparation Example
 The procedure for preparing the install media for Evaluation Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Folder Names](SQL-Media-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  
-
-The file names given in the _SQL2016Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
+The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  The file names given in the _SQL2016Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
 ### Mandatory Items
 The following items must be completed before FineBuild can be used.
@@ -54,7 +52,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 3) Create a sub-folder of _SQL Install_ called _SQL2016_
 
-4) Copy the _FineBuild_ folder into the _SQL2016_ folder
+4) Copy the SQL 2016 _FineBuild_ folder into the _SQL2016_ folder
 
 5) Create a sub-folder of _SQL2016_ called _SQL2016_Eval_
 
@@ -92,11 +90,11 @@ The following items are required in order to allow the SQL Server install to run
    --- | --- | ---
    | KB2919442 | See [Install Windows 2012 R2 KB2919442](Install-Windows-2012-R2-KB2919442) | N |
    | KB2919355 | See [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355) | N |
-   | KB3090973 | See  [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | N |
+   | KB3090973 | See [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | N |
 
 6) If you are planning to install SQL 2016 on Windows 2012:
 
-   Yust install the latest Service Pack for the operating system before you run SQL FineBuild
+   You must install the latest Service Pack for the operating system before you run SQL FineBuild
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
@@ -126,7 +124,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\SP2_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
 
-   The _SQL2016Config.xml_ configuration file holds details of Cumulative Updates up to SP2 CU14.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
+   SQL FineBuild uses the standard Microsoft CU discovery during an install to find the latest available CU.  Even though the _SQL2016Config.xml_ file only holds details of Cumulative Updates up to SP2 CU14, additional CU files do not need to be added unless you also intend to use the _FineFix_ process to apply future CUs, in which case the _SQL2016Config.xml_ file should be updated to hold details of the new CUs.
 
    [KB3177312](https://support.microsoft.com/en-gb/help/3177312/sql-server-2016-build-versions) provides a list of all Cumulative Updates for SQL Server 2016.  For more details see [Install SQL Cumulative Update](Install-SQL-Cumulative-Update).
 
