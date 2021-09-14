@@ -34,9 +34,7 @@ The install media for SQL Server 2012 supplied by Microsoft is is normally downl
 ## Install Media Preparation Example
 The procedure for preparing the install media for Standard Edition is described below.  A similar process is used to prepare the install media for all other SQL Server Editions except for Express Edition.  Please see [SQL Media Folder Names](SQL-Media-Folder-Names) for the folder names to use for other SQL Server editions.
 
-The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  
-
-The file names given in the _SQL2012Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
+The download locations given below were correct as of 19 December 2020, but they may change if new versions of these components are released or non-English versions are downloaded.  The file names given in the _SQL2012Config.xml_ configuration file for these components should be updated if the file name of a component has changed.  Products that have national language support for at least one non-English language are shown by a NLS value of _Y_.
 
 ### Mandatory Items
 The following items must be completed before FineBuild can be used.
@@ -54,7 +52,7 @@ This section prepares the SQL install media for use by FineBuild.
 
 3) Create a sub-folder of _SQL Install_ called _SQL2012_
 
-4) Copy the _FineBuild_ folder into the _SQL2012_ folder
+4) Copy the SQL 2012 _FineBuild_ folder into the _SQL2012_ folder
 
 5) Create a sub-folder of _SQL2012_ called _SQL2012_Std_
 
@@ -85,7 +83,7 @@ The following items are required in order to allow the SQL Server install to run
    | KB2919355 | See [Install Windows 2012 R2 KB2919355](Install-Windows-2012-R2-KB2919355) | N |
    | KB3090973 | See  [Install Windows 2012 R2 KB3090973](Install-Windows-2012-R2-KB3090973) | N |
 
-4) If you are installing on Windows 8 or Windows 2012 and above:
+4) If you are installing on Windows 8 or Windows 2012:
 
    You must also install the following components either before or as part of running SQL FineBuild:
 
@@ -97,13 +95,15 @@ The following items are required in order to allow the SQL Server install to run
 
    You must install the latest Service Pack for the operating system before running SQL FineBuild
 
-6) If you are installing on Windows Vista or Windows 2008, you must install the latest Service Pack for the operating system, and also install the following components:
+6) If you are installing on Windows Vista or Windows 2008:
+
+   You must install the latest Service Pack for the operating system, and also install the following components:
 
    | Component | Download Location | NLS |
    --- | --- | ---
    | .Net 3.5 | See [Install .Net 3.5](Install-.Net-3.5) | Y |
-   | Windows Installer 4.5 | See [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | N |
    | Powershell V2 | See [Install Powershell V2](Install-Powershell-V2) | N |
+   | Windows Installer 4.5 | See [Install Windows Installer 4.5](Install-Windows-Installer-4.5) | N |
 
 ### Optional Items
 The following items are optional.  **If you do not want a given component then do not download it**.
@@ -112,6 +112,8 @@ The following items are optional.  **If you do not want a given component then d
 FineBuild can optionally upgrade various components supplied in the SQL install media to more recent versions.  If you want to take advantage of this, then download the components listed below.
 
 1) Download the following recommended updates to the SQL Server install media
+
+   Copy the files into the _Additional Components_ folder
 
    | Component | Download Location | NLS |
    --- | --- | ---
@@ -140,7 +142,7 @@ FineBuild can optionally include SQL Server Service Packs and Cumulative Updates
 
    The Cumulative Update must be placed in the same folder as the Service Pack (eg _\Service Packs\SP1_).  All Cumulative Updates for a Service Pack are cumulative, so if you install Cumulative Update 5 you do not need to also install the previous Cumulative Updates.
 
-   The _SQL2012Config.xml_ configuration file holds details of Cumulative Updates up to SP4 CU2.  If additional Cumulative Updates have been downloaded, update the configuration file accordingly.
+   SQL FineBuild uses the standard Microsoft CU discovery during an install to find the latest available CU.  Even though the _SQL2012Config.xml_ file only holds details of Cumulative Updates up to SP4 CU2, additional CU files do not need to be added unless you also intend to use the _FineFix_ process to apply future CUs, in which case the _SQL2012Config.xml_ file should be updated to hold details of the new CUs.
 
    The table below gives the KB Article to find the list of Cumulative Updates for your Service Pack.
 
