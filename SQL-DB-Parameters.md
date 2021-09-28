@@ -55,7 +55,7 @@ Parameters that are most commonly used with a SQL DB Install
 
 You should also consider the [Vol Parameters](FineBuild-Run-Time-Parameters#vol-parameters)
 
-The table below shows parameters that can normally be left at their default values for a SQL DB Install
+The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -63,7 +63,7 @@ The table below shows parameters that can normally be left at their default valu
 | /ErrorReporting: | 0 | Automatically report errors back to Microsoft |
 | /PID: | (discovered) | PID for SQL Server installation. Discovered from Install Media, except for SQL2005 |
 | /SetupSQLBC: | Yes | Install SQL Server Backward Compatibility components |
-| /SQMReporting: | 0 | ??? |
+| /SQMReporting: | 0 | (SQL 2014 and below) Report SQL Feature usage to Microsoft |
 
 [Index](#index)
 
@@ -73,21 +73,32 @@ The table below shows parameters that can normally be left at their default valu
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupCmdShell: | No | Setup xp_cmdshell Proxy Account |
-| /SetupOldAccounts: | Yes | Remove redundant accounts created during SQL install |
-| /SetupSAAccounts: | Yes | Configure sysadmin accounts |
-| /SetupSAPassword: | Yes | Configure sa account password |
-| /SetupStdAccounts: | Yes | Configure SQL Server standard accounts |
 | /CmdShellAccount: | (none) | Name of xp_Cmdshell Proxy Account |
 | /CmdShellPassword: | (none) | Password for xp_Cmdshell Proxy Account |
 | /GroupDBA: | (none) | Name of DBA _sysadmin_ group |
 | /GroupDBANonSA: | (none) | Name of DBA non _sysadmin_ group |
-| /NTAuthAccount: | Network Service | (Windows 2008 R2 and below) Default Service Account name |
-| /NumLogins: | 20 | Maximum number of Additional Accounts to process |
-| /RoleDBANonSA: | DBA_NonAdmin | DBA Non-Sysadmin System Role name |
 | /saName: | sa | New name of sa account |
+| /saPwd: | (none) |  Provide your password for the _sa_ account |
 | /SecurityMode: | (none) | Security Mode of SQL Server |
 | /SQLOperator: | SQL Alerts | Default Operator name for Alert notification |
 | /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /SetupOldAccounts: | Yes | Remove redundant accounts created during SQL install |
+| /SetupSAAccounts: | Yes | Configure sysadmin accounts |
+| /SetupSAPassword: | Yes | Configure sa account password |
+| /SetupStdAccounts: | Yes | Configure SQL Server standard accounts |
+| /NTAuthAccount: | Network Service | (Windows 2008 R2 and below) Default Service Account name |
+| /RoleDBANonSA: | DBA_NonAdmin | DBA Non-Sysadmin System Role name |
+
+The following parameters have been superceeded by [AutoConfig Processing](AutoConfig-Processing):
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /NumLogins: | 20 | Maximum number of Additional Accounts to process |
 | /UserLogin*nn*: | (none) | Additional SQL logins (*nn* is 01 to _NumLogins_) |
 | /UserPassword*nn*: | (none) | Passwords for Additional SQL logins (*nn* is 01 to _NumLogins:_) |
 | /WinLogin*nn*: | (none) | Additional Windows logins (*nn* is 01 to _NumLogins_) |
@@ -107,6 +118,11 @@ Parameters that can be added to the basic install in order to provision for Alwa
 | /SetupAOProcs: | (none) | Install procedures for managing Availability Groups |
 | /AGName: | (none) | Name of Availability Group (non-clustered only) |
 | /AGDagName: | (none) | Name of Distributed Availability Group |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | --- 
 | /ClusterNameAO: | (calculated) | Name of Always On Cluster |
 | /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
 | /ClusAOIPSuffix: | (calculated) | TCP final octet for AO Cluster address |
@@ -123,6 +139,8 @@ Parameters that can be added to the basic install in order to provision for Alwa
 | /SetupBPE: | No | Setup Buffer Pool Extension |
 | /BPEFile: | 100 GB | Size of BPE File |
 | /LabBPE: | BPE | Volume Label to be applied to BPE Volume |
+| /SetMemOptHybridBP: | (none) | (SQL 2019 and above) Set to ON to use Memory Optimised Hybrid Bufferpool hardware |
+| /VolBPE: | (VolTemp) | Volume to host BPE Volume |
 
 [Index](#index)
 
@@ -140,7 +158,7 @@ The table below shows the parameters that are most commonly used with a SQL Serv
 | /SetupSQLDBCluster: | No | Set to YES to install a SQL Server DB Engine Cluster |
 | /SetupAPCluster: | No | Enforce Active/Passive cluster configuration |
 
-The following parameters are mandatory for SQL2005 or for installing on Windows 2003, but are not required for more recent versions:
+The following parameters are mandatory for SQL2005 **or** for installing on Windows 2003, but are not required for more recent versions:
 
 | Parameter | Default | Comment |
 --- | --- | ---
@@ -148,7 +166,7 @@ The following parameters are mandatory for SQL2005 or for installing on Windows 
 | /SQLClusterGroup: | (none) | Local Group holding SQL DB Service Accounts |
 | /FTSClusterGroup: | (none) | Name of FTS Cluster Group |
 
-The table below shows the parameters that can normally be left at their default values for a SQL Server Cluster Install
+The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | ---
@@ -204,11 +222,16 @@ Parameters that can be added to the basic install in order to provision for Data
 | /SetupDBAManagement: | Yes | Setup basic DBA management routines |
 | /SetupDBOpts: | Yes | Setup FineBuild Standard Database Options |
 | /SetupGenMaint: | Yes | Setup advanced generic database maintenance |
-| /DBA_DB: | DBA_Data | Database name to hold DBA routines |
 | /DBAEmail: | (none) | Email Address for DBA Alert Messages |
+| /SetBackupStart: | "21:00:00" | Time Database Full Backups will start |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /DBA_DB: | DBA_Data | Database name to hold DBA routines |
 | /DBOwner: | DBOwner | Name of default Database Owner account |
 | /JobCategory: | Database Maintenance | Name of Job Category for Database Maintenance jobs |
-| /SetBackupStart: | 21:00:00 | Time Database Full Backups will start |
 | /SetBackupRetain: | 23 | Number of hours a Full or Differential Backup will be retained |
 | /SetBackupLogFreq: | 60 | Number of minutes between Database Log Backups |
 | /SetBackupLogRetain: | 24 | Number of hours a Log Backup will be retained |
@@ -274,9 +297,14 @@ For SQL2008 R2 and below these functions are provided via [Install RML Utilities
 | /SetupDRUCtlr: | (none) | Setup Distributed Replay Controller |
 | /CltSvcAccount: | (none) | Name of Distributed Replay Client Service Account |
 | /CltSvcPassword: | (none) | Password for Distributed Replay Client Service Account |
-| /CltStartupType: | Manual | Distributed Replay Controller Service startup type |
 | /CtlrSvcAccount: | (none) | Name of Distributed Replay Controller Service Account |
 | /CtlrSvcPassword: | (none) | Password for Distributed Replay Controller Service Account |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /CltStartupType: | Manual | Distributed Replay Controller Service startup type |
 | /CtlrStartupType: | Manual | Distributed Replay Controller Service startup type |
 
 [Index](#index)
@@ -291,9 +319,15 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /SetupDTCCID: | Yes | Setup new CID for MSDTC |
 | /SetupDTCCluster: | (none) | Setup MSDTC Cluster |
 | /SetupDTCNetAccess: | No | Setup MSDTC Network Access |
+| /LabDTC: | MSDTC | Volume Label to be applied to MSDTC Volume |
+| /VolDTC: | (System Drive) | Volume to host MSDTC data |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
 | /ClusDTCIPSuffix: | (calculated) | TCP final octet for DTC Cluster address |
 | /DTCMultiInstance: | Yes | Create a dedicated MSDTC Cluster for each SQL DB Instance Cluster |
-| /LabDTC: | MSDTC | Volume Label to be applied to MSDTC Volume |
 | /TCPPortDTC | 13300 | Port for DTC communication |
 
 [Index](#index)
@@ -306,9 +340,14 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /SetupAnalytics: | (none) | Setup External Advanced Analytics Server |
 | /SetupPython: | (none) | Install Python Services |
 | /SetupRServer: | (none) | Install R Services |
-| /SQLSharedMR: | Yes | Configure R Services to be shared with SQL Server |
 | /ExtSvcAccount: | (none) | Name of External Services Service Account |
 | /ExtSvcPassword: | (none) | Password for External Services Service Account |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SQLSharedMR: | Yes | Configure R Services to be shared with SQL Server |
 
 [Index](#index)
 
@@ -333,8 +372,8 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /SetupSQLDBFT: | Yes | Install SQL Server Full Text Search components |
 | /SetupFT: | Yes | Configure SQL Server Full Text options |
 | /SetupSemantics: | Yes | Install Semantic Search database |
-| /VolDataFT: | (VolData) | Volume to host Full Text files |
 | /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
+| /VolDataFT: | (VolData) | Volume to host Full Text files |
 
 [Index](#index)
 
@@ -355,12 +394,17 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /DisableNetworkProtocols: | 0 | (SQL2005 Only) Code to disable various network protocols |
 | /NetNameSource: | Cluster | Source for renaming network names |
-| /NPEnabled: | 1 | (SQL2008 and above) Named Pipes Protocol enabled |
-| /TCPEnabled: | 1 | Enable TCP Protocol |
 | /TCPPort: | 1433 | Port for SQL Server |
 | /TCPPortDAC: | 1434 | Port for SQL Server DAC |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /DisableNetworkProtocols: | 0 | (SQL2005 Only) Disable specified network protocols |
+| /NPEnabled: | 1 | (SQL2008 and above) Enable Named Pipes Protocol |
+| /TCPEnabled: | 1 | Enable TCP Protocol |
 
 [Index](#index)
 
@@ -370,13 +414,18 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupPolyBase: | (none) | Install PolyBase |
-| /PBPortRange: | 16450-16460 | PolyBase Port Range |
-| /PBScaleout: | True | Enable Scaleout for PolyBase |
 | /PBDMSSvcAccount: | (none) | Name of PolyBase Data Mover Service Account |
 | /PBDMSSvcPassword: | (none) | Password for PolyBase Data Mover Service Account |
-| /PBDMSSvcStartupType: | Automatic | PolyBase Data Mover Service startup type |
 | /PBEngSvcAccount: | (none) | Name of PolyBase Engine Service Account |
 | /PBEngSvcPassword: | (none) | Password for PolyBase Engine Service Account |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /PBPortRange: | 16450-16460 | PolyBase Port Range |
+| /PBScaleout: | True | Enable Scaleout for PolyBase |
+| /PBDMSSvcStartupType: | Automatic | PolyBase Data Mover Service startup type |
 | /PBEngSvcStartupType: | Automatic | PolyBase Engine Service startup type |
 
 [Index](#index)
@@ -407,18 +456,23 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 ---
 ## SQL Agent Provisioning
 
-Parameters that can be added to the Basic Install in order to provision SQL Agent. 
+Parameters that can be added to the Basic Install in order to provision SQL Agent: 
 
 | Parameter | Default | Comment |
 --- | --- | --- 
-| /SetupSQLDBAG: | Yes | Install SQL Agent components |
-| /SetupSQLAgent: | Yes | Configure SQL Agent *Properties* options |
 | /AgentJobHistory: | 500 | Number of history records to be kept for a given SQL Agent Job |
 | /AgentMaxHistory: | 20000 | Maximum number of Job History records to be kept |
-| /AGTSvcStartupType: | Automatic | (SQL2008 and above) SQL Agent service startup type |
-| /AGTAutoStart: | 1 | (SQL2005 only) SQL Agent service startup type |
 | /AgtSvcAccount: | (SqlSvcAccount) | Name of SQL Agent Service Account |
 | /AgtSvcPassword: | (SqlSvcPassword) | Password for SQL Agent Service Account |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupSQLDBAG: | Yes | Install SQL Agent components |
+| /SetupSQLAgent: | Yes | [Configure SQL Agent Properties](Configure-SQL-Agent-Properties) |
+| /AGTSvcStartupType: | Automatic | (SQL2008 and above) SQL Agent service startup type |
+| /AGTAutoStart: | 1 | (SQL2005 only) SQL Agent service startup type |
 
 [Index](#index)
 
@@ -429,36 +483,41 @@ Parameters that control SQL Server configuration
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /SetupDisableSA | Yes | Disable sa account |
 | /SetupGovernor: | (none) | Setup Resource Governor |
 | /SetupNonSaAccounts: | Yes | Setup Non-SA Accounts |
 | /SetupParam: | Yes | Configure SQL Server Trace Flag parameters |
 | /SetupPBM: | Yes | Setup Policy Based Management |
-| /SetupServices: | Yes | Configure service recovery options |
-| /SetupServiceRights: | Yes | Configure service access rights (not used) |
 | /SetupSnapshot: | Yes | Configure Snapshot Isolation |
 | /SetupSQLDebug: | (none) | Setup Stored Procedure Remote Debugging ports |
-| /SetupSQLInst: | Yes | Configure SQL Server *Properties* options |
-| /SetupSQLServer: | Yes | Configure SQL Server Surface Area options |
 | /SetupStretch: | No | Configure Azure Stretch Database support |
 | /SetupSysDB: | Yes | Configure System Database options |
 | /SetupSysIndex: | Yes | Configure additional indexes for System Databases |
-| /SetupSysManagement: | Yes | Configure system management routines |
-| /AuditLevel: | 2 | Level of auditing within SQL Server |
 | /CollationSQL: | Latin1_General_CI_AS | Collation setting for SQL DB Engine |
 | /MaxDop: | (calculated) | Maximum Degree of Parallelism (based on number of Processors) |
 | /NumErrorLogs: | 30 | Number of SQL Server Errorlogs to be retained |
 | /NumTF: | 20 | Maximum number of Trace Flag (/TFnn:) parameters to configure |
 | /SetCLREnabled: | 1 | Enable CLR |
-| /SetCostThreshold: | 20 | Cost Threshold fopr Parallelism |
+| /SetCostThreshold: | 20 | Cost Threshold for Parallelism |
 | /SetMemOptHybridBP: | (none) | Set to ON to enable Hybrid Buffer Pool |
-| /SetMemOptTempdb: | (none) | Set to ON to enable Memory Optimised Tempdbl |
+| /SetMemOptTempdb: | (none) | Set to ON to enable Memory Optimised Tempdb |
 | /SetOptimizeForAdHocWorkloads: | 1 | Enable Optimize for Ad-Hoc Workloads |
 | /SetRemoteAdminConnections: | 1 | Enable Remote Management of SQL Server |
 | /SetRemoteProcTrans: | 0 | Enable MSDTC support for Remote Procedure execution |
 | /SqlMaxMemory: | (calculated) | Maximum memory for SQL Server |
 | /SqlMinMemory: | (calculated) | Minimum memory for SQL Server |
 | /TF*nn*: | (none) | Additional SQL Server Startup Trace Flags (*nn* is 01 to (NumTF)) |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupDisableSA | Yes | Disable sa account |
+| /SetupServices: | Yes | [Configure SQL Service Recovery](Configure-SQL-Service-Recovery) |
+| /SetupServiceRights: | Yes | Configure service access rights |
+| /SetupSQLInst: | Yes | [Configure SQL Instance Properties](Configure-SQL-Instance-Properties) |
+| /SetupSQLServer: | Yes | [Configure SQL Server Surface Area](Configure-SQL-Server-Surface-Area) |
+| /SetupSysManagement: | Yes | [Configure System DB Management](Configure-System-DB-Management) |
+| /AuditLevel: | 2 | Level of auditing within SQL Server |
 
 [Index](#index)
 
@@ -469,30 +528,35 @@ Parameters that provision the various services associated with SQL Server.  Thes
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /AGTSvcStartupType: | Automatic | (SQL2008 and above) SQL Agent service startup type |
-| /AGTAutoStart: | 1 | (SQL2005 only) SQL Agent service startup type |
 | /AgtSvcAccount: | (SqlSvcAccount) | Name of SQL Agent Service Account |
 | /AgtSvcPassword: | (SqlSvcPassword) | Password for SQL Agent Service Account |
-| /BrowserSvcAccount: | (none) | Name of SQL Browser Service Account |
-| /BrowserSvcPassword: | (none) | Password for SQL Browser Service Account |
-| /BrowserSvcStartupType: | Manual | (SQL2008 and above) SQL Browser service startup type |
 | /CltSvcAccount: | (none) | Name of Distributed Replay Client Service Account |
 | /CltSvcPassword: | (none) | Password for Distributed Replay Client Service Account |
-| /CltStartupType: | Manual | Distributed Replay Controller Service startup type |
 | /CtlrSvcAccount: | (none) | Name of Distributed Replay Controller Service Account |
 | /CtlrSvcPassword: | (none) | Password for Distributed Replay Controller Service Account |
-| /CtlrStartupType: | Manual | Distributed Replay Controller Service startup type |
 | /ExtSvcAccount: | (none) | Name of External Services Service Account |
 | /ExtSvcPassword: | (none) | Password for External Services Service Account |
 | /PBDMSSvcAccount: | (none) | Name of PolyBase Data Mover Service Account |
 | /PBDMSSvcPassword: | (none) | Password for PolyBase Data Mover Service Account |
-| /PBDMSSvcStartupType: | Automatic | PolyBase Data Mover Service startup type |
 | /PBEngSvcAccount: | (none) | Name of PolyBase Engine Service Account |
 | /PBEngSvcPassword: | (none) | Password for PolyBase Engine Service Account |
-| /PBEngSvcStartupType: | Automatic | PolyBase Engine Service startup type |
-| /SQLAutoStart: | 1 | (SQL2005 only) SQL DB service startup type |
 | /SqlSvcAccount: | (none) | Name of SQL DB Service Account |
 | /SqlSvcPassword: | (none) | Password for SQL DB Service Account |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /AGTSvcStartupType: | Automatic | (SQL2008 and above) SQL Agent service startup type |
+| /AGTAutoStart: | 1 | (SQL2005 only) SQL Agent service startup type |
+| /BrowserSvcAccount: | (none) | Name of SQL Browser Service Account |
+| /BrowserSvcPassword: | (none) | Password for SQL Browser Service Account |
+| /BrowserSvcStartupType: | Manual | (SQL2008 and above) SQL Browser service startup type |
+| /CltStartupType: | Manual | Distributed Replay Controller Service startup type |
+| /CtlrStartupType: | Manual | Distributed Replay Controller Service startup type |
+| /PBDMSSvcStartupType: | Automatic | PolyBase Data Mover Service startup type |
+| /PBEngSvcStartupType: | Automatic | PolyBase Engine Service startup type |
+| /SQLAutoStart: | 1 | (SQL2005 only) SQL DB service startup type |
 | /SQLSvcStartupType: | Automatic | (SQL2008 and above) SQL DB service startup type |
 | /SQLBrowserAutoStart: | 0 | (SQL2005 only) SQL Browser service startup type |
 | /SQLWriterAutoStart: | 0 | (SQL2005 only) SQL VDI Writer service startup type |
@@ -511,11 +575,12 @@ Parameters that can be added to the Basic Install in order to provision tempdb.
 | Parameter | Default | Comment |
 --- | --- | --- 
 | /SetupTempDb: | Yes | Configure tempdb options |
+| /SetMemOptTempdb: | (none) | (SQL2019 and above) Set to ON to enable Memory Optimised Tempdb |
 | /SqlTempdbFileCount: | (calculated) | Number of files for tempdb |
 | /SqlTempdbFileSize: | 200 MB | Size of tempdb data files |
 | /SqlTempdbLogFileSize: | 50 MB | Size of tempdb log file |
-| /VolTemp: | (VolData) | Volume to host tempdb data files |
 | /VolLogTemp: | (VolLog) | Volume to host tempdb log file |
+| /VolTemp: | (VolData) | Volume to host tempdb data files |
 
 [Index](#index)
 
