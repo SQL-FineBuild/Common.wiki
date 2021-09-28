@@ -24,9 +24,10 @@ The parameters are divided into the following sections:
 --- | --- | --- 
 | /Edition: | Eval | SQL Server Edition to install |
 | /IAcceptLicenseTerms: | Yes | Confirms that the person running SQL FineBuild accepts all license terms |
+| /Server: | (none) | If specified, checks that FineBuild is being run on the specified server |
 | /Type: | Full | type of SQL FineBuild run that is being performed |
 
-The following parameters do not normally need to be changed:
+The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -51,15 +52,23 @@ The following parameters do not normally need to be changed:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
+| /VolDBA: | (System Drive) | Volume to host DBA Script Repository |
+| /VolProg: | (System Drive) | Volume to host SQL Server program files |
+| /VolTempWin: | (System Drive) | Volume to host Windows Temporary Files Volume |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | --- 
 | /SetupShares: | Yes | Configure file shares for SQL volumes |
 | /DirProg: | Program Files | High level folder for programs |
 | /DirTempUser: | Temp | Folder to hold User temporary files |
 | /DirTempWin: | Temp | Folder to hold Windows temporary files |
+| /LabDBA: | Programs | Volume Label to be applied to DBA Script Repository Volume |
 | /LabProg: | Programs | Volume Label to be applied to SQL Programs Volume |
 | /LabSystem: | System | Volume Label to be applied to Windows System Volume |
 | /LabTempWin: | Temp | Volume Label to be applied to Windows Temporary Files Volume |
 | /PathAddComp: | ..\Additional Components | Path to _Additional Components_ folder |
-| /VolTempWin: | Temp | Volume Label to be applied to Windows Temporary Files Volume |
 
 [Index](#index)
 
@@ -68,15 +77,19 @@ The following parameters do not normally need to be changed:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
-| /SetupDCOM: | Yes | Setup DCOM for SQL Server routines |
+| /OUPath: | (none) | Path to OU that server should be placed in |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /SetupDCOM: | Yes | [Configure COM Security](Configure-COM-Security) |
 | /SetupNetBind: | (none) | Setup Network Binding order |
 | /SetupNoDefrag: | (none) | Disable Windows disk defragmentation |
-| /SetupNoDriveIndex: | Yes | Disable indexing of drive contents |
+| /SetupNoDriveIndex: | Yes | [Disable indexing](Setup-No-Drive-Indexing) of drive contents |
 | /SetupNoTCPNetBios: | Yes | Disable NetBios broadcasting of Server Name |
 | /SetupNoTCPOffload: | Yes | Disable TCP Offload to Network Adaptors |
-| /SetupNoWinGlobal: | Yes | Disable Guest and othe global access to Server |
 | /SetupPowerCfg: | (none) | [Setup Power Configuration](Setup-Power-Configuration) |
-| /OUPath: | (none) | Path to OU that server should be placed in |
 
 [Index](#index)
 
@@ -85,11 +98,17 @@ The following parameters do not normally need to be changed:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
-| /SetupCompliance: | No | Enforce settings to support various Compliance requirements |
-| /SetupFirewall: | Yes | Setup Firewall Exemptions |
-| /SetupKerberos: | Yes |  Setup SPNs, Delegation, and other items for Kerberos authentication |
-| /SetupNoSSL3: | Yes | Disable SSL3 protocol |
-| /SetupTLS12: | (none) | Configure TLS 1.2 |
+| /SetupCompliance: | No | Enforce [Security Compliance](Security-Compliance) options |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | --- 
+| /SetupFirewall: | Yes | [Setup Firewall Port Exceptions](Setup-Firewall-Port-Exceptions) |
+| /SetupKerberos: | Yes |  [Setup Kerberos](Setup-Kerberos) SPNs, Delegation, etc |
+| /SetupNoSSL3: | Yes | [Disable SSL v3 Protocol](Setup-No-SSL-v3) |
+| /SetupNoWinGlobal: | Yes | [Disable Guest](Setup-No-Windows-Global-Access), etc access to Server |
+| /SetupTLS12: | (none) | [Setup TLS 1.2](Setup-TLS-1.2) Protocol |
 | /SetupWinAudit: | (none) | [Setup Windows Audit](Setup-Windows-Audit) options |
 | /AVCmd: | POWERSHELL Add-MpPreference -ExclusionPath  | Command to run Anti-Virus Exclusions |
 
@@ -97,6 +116,8 @@ The following parameters do not normally need to be changed:
 
 ---
 ## Windows Software Provisioning
+
+All of the following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
