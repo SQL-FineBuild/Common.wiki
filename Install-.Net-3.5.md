@@ -3,9 +3,16 @@
 
 FineBuild can install and configure .Net 3.5 as part of the SQL Server install process.
 
-All versions of SQL Server above SQL2005 need .Net 3.5, and SQL2012 and above need further versions of .Net. It is recommended that you always Install .Net 3.5 and all possible following versions of .Net as this will avoid potential issues if you decide you need it at a later date. It is therefore recommended that you also [Install .Net 4.0](Install-.Net-4.0) at this time.
+All versions of SQL Server between SQL2005 and SQL2017 (and some optional components of SQL2019 and above) need .Net 3.5.  For SQL2012 and above more recent versions of .Net are also needed. It is recommended that you always Install .Net 3.5 and all possible following versions of .Net as this will avoid potential issues if you decide you need it at a later date. It is therefore recommended that you [Install .Net 4.0](Install-.Net-4.0) and [Install .Net 4.x](Install-.Net-4.x) at this time.
 
-For some editions of SQL Server or versions of Windows the install media for .Net 3.5 must be downloaded, for others the install media is included. The table below shows when you must do a download.
+This page contains the following sections:
+* [Download Details](#download-details)
+* [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+* [Manual .Net 3.5 Install](#manual-net-35-install)
+
+## Download Details
+
+For most editions of SQL Server or versions of Windows the install media for .Net 3.5 must be downloaded, but for some the install media is included. The table below shows when you must do a download.
 
 | Operating system | SQL Server Version | Express Edition | Other Editions |
 --- | :---: | :---: | :---:
@@ -15,10 +22,13 @@ For some editions of SQL Server or versions of Windows the install media for .Ne
 | [Windows 2012 R2 or Windows 8.1](#download-for-windows-2012-r2-or-windows-8.1) | any | **[Download](#download-for-windows-2012-r2-or-windows-8.1)** | **[Download](#download-for-windows-2012-r2-or-windows-8.1)** |
 | [Windows 2012 or Windows 8](#download-for-windows-2012-or-windows-8) | any | **[Download](#download-for-windows-2012-or-windows-8)** | **[Download](#download-for-windows-2012-or-windows-8)** |
 | [Windows 2008 R2 or Windows 7](#download-for-windows-2008-r2-or-windows-7) | any | Included | Included |
-| [Windows 2008 or below](#download-for-windows-2008-or-below) | SQL2012 | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
-| | SQL2008 R2 | **[Download](#download-for-windows-2008-or-below)** | Included |
-| | SQL 2008 | **[Download](#download-for-windows-2008-or-below)** | Included |
-| | SQL 2005 | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
+| [Windows 2008 or Windows Vista](#download-for-windows-2008-or-windows-vista) | SQL2012 | **[Download](#download-for-windows-2008-or-windows-vista)** | **[Download](#download-for-windows-2008-or-windows-vista)** |
+| | SQL2008 R2 | **[Download](#download-for-windows-2008-or-windows-vista)** | Included |
+| | SQL 2008 | **[Download](#download-for-windows-2008-or-windows-vista)** | Included |
+| | SQL 2005 | **[Download](#download-for-windows-2008-or-windows-vista)** | **[Download](#download-for-windows-2008-or-windows-vista)** |
+| [Windows 2003 or Windows XP](#download-for-windows-2003-or-windows-xp) | SQL2008 R2 | **[Download](#download-for-windows-2003-or-windows-xp)** | Included |
+| | SQL 2008 | **[Download](#download-for-windows-2003-or-windows-xp)** | Included |
+| | SQL 2005 | **[Download](#download-for-windows-2003-or-windows-xp)** | **[Download](#download-for-windows-2003-or-windows-xp)** |
 
 ---
 ### Download for Windows 2022
@@ -39,6 +49,8 @@ The SXS folder contents for Windows 2022 should be allowed to overwrite earlier 
 
 If you are planning to install on Windows 2022 and older versions, then you should ensure the Windows 2022 files for .Net 3.5 are copied after the files for older Windows versions.  Windows 2016 and Windows 2019 can use the Windows 2022 .Net 3.5 files but Windows 2022 cannot use older .Net 3.5 files.
 
+Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+
 ---
 ### Download for Windows 2019
 
@@ -57,6 +69,8 @@ This covers Windows 2019.
 The SXS folder contents for Windows 2019 should be allowed to overwrite earlier versions, and SXS media for all Windows versions can co-exist within the same FineBuild \SXS folder.
 
 If you are planning to install on both Windows 2019 and Windows 2016, then you should ensure the Windows 2019 files for .Net 3.5 are copied after the files for Windows 2016.  Windows 2016 can use the Windows 2019 .Net 3.5 files but Windows 2019 cannot use older .Net 3.5 files.
+
+Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
 
 ---
 ### Download for Windows 2016 or Windows 10
@@ -83,6 +97,8 @@ The SXS folder contents for Windows 2016 is different to that for earlier versio
 
 If you are planning to install on both Windows 2019 and Windows 2016, then you should ensure the Windows 2019 files for .Net 3.5 are copied after the files for Windows 2016.  Windows 2016 can use the Windows 2019 .Net 3.5 files but Windows 2019 cannot use the Windows 2016 .Net 3.5 files.
 
+Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+
 ---
 ### Download for Windows 2012 R2 or Windows 8.1
 
@@ -105,6 +121,8 @@ This covers Windows 8.1 and Windows 2012 R2
 Copy the SXS folder for 32-bit Windows 8.1 first, followed by the SXS folder for 64-bit Windows 8.1 or Windows 2012 R2\. Allow the 64-bit media to overwrite any 32-bit files. If you do not need to install on 32-bit Windows 8.1 then there is no need to copy the 32-bit SXS file.
 
 Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and it is easier to copy all files than to select just the ones needed. The SXS folders for Windows 2012 R2 are different to those for Windows 2012 and can co-exist within the same FineBuild \SXS folder.
+
+Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
 
 ---
 ### Download for Windows 2012 or Windows 8
@@ -129,15 +147,19 @@ Copy the SXS folder for 32-bit Windows 8 first, followed by the SXS folder for 6
 
 Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and it is easier to copy all files than to select just the ones needed. The SXS folders for Windows 2012 are different to those for Windows 2012 R2 and can co-exist within the same FineBuild \SXS folder.
 
+Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+
 ---
 ### Download for Windows 2008 R2 or Windows 7
 
 If you are installing on Windows 2008 R2 or Windows 7, FineBuild will always install .Net 3.5 using the media included with Windows. No download is needed.
 
----
-### Download for Windows 2008 or below
+Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
 
-This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
+---
+### Download for Windows 2008 or Windows Vista
+
+This covers Windows Vista and Windows 2008
 
 1) Obtain a copy of any [SQL Server 2008](https://www.microsoft.com/en-us/download/details.aspx?id=1279) or [SQL Server 2008 R2](https://www.microsoft.com/en-us/download/details.aspx?id=26113) media
 
@@ -148,14 +170,47 @@ This covers Windows XP, Windows 2003, Windows Vista and Windows 2008
    | SQL 2008 R2 | \redist\DotNetFrameworks | Additional Components\Redist |
    | SQL 2008 | \x86\redist\DotNetFrameworks | Additional Components\Redist |
 
-You must install .Net 3.5 before .Net 4 is installed.  SQL FineBuild will install these components in the correct order, but cannot install .Net 3.5 if .Net 4 is already installed on Windows 2008.
+**For these operating systems you must install .Net 3.5 before .Net 4 is installed**.  SQL FineBuild will install these components in the correct order, but cannot install .Net 3.5 if .Net 4 is already installed on Windows 2008.  
 
 If Windows Update has applied fixes before .Net 3.5 is installed, then you will have .Net 4 already installed.  The only way forward is to rebuild Windows 2008 and run SQL FineBuild before you allow Windows Update to bring your server up to date.
+
+Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+
+---
+### Download for Windows 2003 or Windows XP
+
+This covers Windows XP and Windows 2003
+
+1) Obtain a copy of any [SQL Server 2008](https://www.microsoft.com/en-us/download/details.aspx?id=1279) or [SQL Server 2008 R2](https://www.microsoft.com/en-us/download/details.aspx?id=26113) media
+
+2) Copy the following folder containing the .Net 3.5 media
+
+   | Version | Source | Destination |
+   --- | --- | ---
+   | SQL 2008 R2 | \redist\DotNetFrameworks | Additional Components\Redist |
+   | SQL 2008 | \x86\redist\DotNetFrameworks | Additional Components\Redist |
+
+Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
 
 ---
 ## FineBuild .Net 3.5 Install
 
-Automated silent installation of .Net 3.5 is performed by Process Id **2AF**. FineBuild will always install .Net 3.5 if the install media is available.
+Automated silent installation of .Net 3.5 is performed by Process Id **2AF** and is controlled by the parameters below:
+
+| SQL Version | Parameter | FULL Build | WORKSTATION Build | CLIENT Build |
+ --- | --- | :---: | :---: | :---:
+| SQL2019 | /SetupNet3: | No | No | No |
+| SQL2017 | /SetupNet3: | Yes | Yes | Yes |
+| SQL2016 | /SetupNet3: | Yes | Yes | Yes |
+| SQL2014 | /SetupNet3: | Yes | Yes | Yes |
+| SQL2012 | /SetupNet3: | Yes | Yes | Yes |
+| SQL2008R2 | /SetupNet3: | Yes | Yes | Yes |
+| SQL2008 | /SetupNet3: | Yes | Yes | Yes |
+| SQL2005 | /SetupNet3: | Yes | Yes | Yes |
+
+In order to maintain compatibility with older versions of SQL FineBuild, the parameter _/InstNet3:_ can also be used.
+
+For all versions of SQL Server, if .Net 3.5 is a pre-requisite to another component then .Net 3.5 will also be installed.
 
 [Top](Install-.Net-3.5)
 
