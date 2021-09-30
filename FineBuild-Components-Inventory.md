@@ -19,6 +19,7 @@ If you make any changes to the FineBuild scripts, it is important that the scope
 | [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) | Scripts and other routines that are unlikely to be run directly by the FineBuild user |
 | | **SQL FineBuild Design** |
 | [Add New SQL Server Version](Add-New-SQL-Server-Version) | The process involved to add a new SQL Server Version to SQL FineBuild |
+| [Add New SQL Windows Version](Add-New-SQL-Windows-Version) | The process involved to add a new Windows Version to SQL FineBuild |
 
 If a script fails, it can normally be rerun after completing any relevant [FineBuild Troubleshooting](FineBuild-Troubleshooting), except where noted otherwise.  
 
