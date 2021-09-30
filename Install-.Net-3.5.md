@@ -9,6 +9,7 @@ For some editions of SQL Server or versions of Windows the install media for .Ne
 
 | Operating system | SQL Server Version | Express Edition | Other Editions |
 --- | :---: | :---: | :---:
+| [Windows 2022](#download-for-windows-2022) | any | **[Download](#download-for-windows-2022)** | **[Download](#download-for-windows-2022)** |
 | [Windows 2019](#download-for-windows-2019) | any | **[Download](#download-for-windows-2019)** | **[Download](#download-for-windows-2019)** |
 | [Windows 2016 or Windows 10](#download-for-windows-2016-or-windows-10) | any | **[Download](#download-for-windows-2016-or-windows-10)** | **[Download](#download-for-windows-2016-or-windows-10)** |
 | [Windows 2012 R2 or Windows 8.1](#download-for-windows-2012-r2-or-windows-8.1) | any | **[Download](#download-for-windows-2012-r2-or-windows-8.1)** | **[Download](#download-for-windows-2012-r2-or-windows-8.1)** |
@@ -20,13 +21,32 @@ For some editions of SQL Server or versions of Windows the install media for .Ne
 | | SQL 2005 | **[Download](#download-for-windows-2008-or-below)** | **[Download](#download-for-windows-2008-or-below)** |
 
 ---
+### Download for Windows 2022
+
+This covers Windows 2022.
+
+1) Create a sub-folder of _Additional Components\Redist_ called SXS
+
+2) Obtain a copy of the Windows 2022 install media
+
+3) Mount the DVD containing the Windows 2022 install media
+
+4) Copy all files containing the name _netfx3_ of the \Sources\SXS folder from the DVD
+
+   Place these in the _Additional Components\Redist\SXS_ folder
+
+The SXS folder contents for Windows 2022 should be allowed to overwrite earlier versions, and SXS media for all Windows versions can co-exist within the same FineBuild \SXS folder.
+
+If you are planning to install on Windows 2022 and older versions, then you should ensure the Windows 2022 files for .Net 3.5 are copied after the files for older Windows versions.  Windows 2016 and Windows 2019 can use the Windows 2022 .Net 3.5 files but Windows 2022 cannot use older .Net 3.5 files.
+
+---
 ### Download for Windows 2019
 
-This covers Windows 2019 Pre-release versions.
+This covers Windows 2019.
 
-1) Obtain a copy of the Windows 2019 install media
+1) Create a sub-folder of _Additional Components\Redist_ called SXS
 
-2) Create a sub-folder of _Additional Components\Redist_ called SXS
+2) Obtain a copy of the Windows 2019 install media
 
 3) Mount the DVD containing the Windows 2019 install media
 
@@ -34,20 +54,20 @@ This covers Windows 2019 Pre-release versions.
 
    Place these in the _Additional Components\Redist\SXS_ folder
 
-The SXS folder contents for Windows 2019 is different to that for earlier versions, and all SXS media can co-exist within the same FineBuild \SXS folder.
+The SXS folder contents for Windows 2019 should be allowed to overwrite earlier versions, and SXS media for all Windows versions can co-exist within the same FineBuild \SXS folder.
 
-If you are planning to install on both Windows 2019 and Windows 2016, then you should ensure the Windows 2019 files for .Net 3.5 are copied after the files for Windows 2016.  Windows 2016 can use the Windows 2019 .Net 3.5 files but Windows 2019 cannot use the Windows 2016 .Net 3.5 files.
+If you are planning to install on both Windows 2019 and Windows 2016, then you should ensure the Windows 2019 files for .Net 3.5 are copied after the files for Windows 2016.  Windows 2016 can use the Windows 2019 .Net 3.5 files but Windows 2019 cannot use older .Net 3.5 files.
 
 ---
 ### Download for Windows 2016 or Windows 10
 
 This covers Windows 10 and Windows 2016.
 
-1) Obtain a copy of the Windows 10 install media
+1) Create a sub-folder of _Additional Components\Redist_ called SXS
+
+2) Obtain a copy of the Windows 10 install media
 
    This can via the [Windows 10 Download Tool](https://www.microsoft.com/en-gb/software-download/windows10)
-
-2) Create a sub-folder of _Additional Components\Redist_ called SXS
 
 3) Mount the DVD containing the Windows 2016 or Windows 10 install media
 
@@ -68,13 +88,13 @@ If you are planning to install on both Windows 2019 and Windows 2016, then you s
 
 This covers Windows 8.1 and Windows 2012 R2
 
-1) Obtain a copy of the Windows 2012 R2 install media
+1) Create a sub-folder of _Additional Components\Redist_ called SXS
+
+2) Obtain a copy of the Windows 2012 R2 install media
 
    This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012) ISO media
 
    If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
-
-2) Create a sub-folder of _Additional Components\Redist_ called SXS
 
 3) Mount the DVD containing the Windows 2012 R2 or Windows 8.1 install media
 
@@ -91,13 +111,13 @@ Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and 
 
 This covers Windows 8 and Windows 2012
 
-1) Obtain a copy of the Windows 2012 install media
+1) Create a sub-folder of _Additional Components\Redist_ called SXS
+
+2) Obtain a copy of the Windows 2012 install media
 
    This can be the free [Evaluation Edition](https://www.microsoft.com/en-GB/evalcenter/evaluate-windows-server-2012-r2) ISO media
 
    If you are planning to install SQL Server on 32-bit Windows 8, then you will need both the 64-bit and 32-bit Windows install media
-
-2) Create a sub-folder of _Additional Components\Redist_ called SXS
 
 3) Mount the DVD containing the Windows 2012 or Windows 8 install media
 
