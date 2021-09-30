@@ -32,9 +32,9 @@ The most common changes required to support a new Windows version are shown belo
 
 ### Update .Net 3.5 install media
 
-   The install file name for all 6.3 versions of the Windows Kernel is the same, but the contents have minor differences for each Windows version.
+If the new Windows version introduces a new version of the Windows Kernel, then it is most likely that the install file name for .Net 3.5 will be different to all previous versions.  However, all of Windows 2016, Windows 2019, Windows 2022 as well as Windows 10 all use the same version 6.3 kernel and the same file name for the .Net 3.5 install file, although the build version within that file is changed for each Windows release.
 
-   To install .Net 3.5 for Windows 2022, the install media supplied with Windows 2022 must be used.  However, all of Windows 2019, Windows 2016 and Windows 10 can use the Windows 2022 install media for .Net 3.5.
+To install .Net 3.5 for Windows 2022, the install media supplied with Windows 2022 must be used.  However, all of Windows 2019, Windows 2016 and Windows 10 can use the Windows 2022 install media for .Net 3.5.
 
 1) Mount the install ISO for Windows 2022
 
@@ -44,7 +44,7 @@ The most common changes required to support a new Windows version are shown belo
 
    Paste this file into the _\Additional Components\Redist\SxS_ folder and overwrite the previous file if it is present
 
-3) Update the Wiki page for the .Net 3.5 install
+3) Update the Wiki page for [Install .Net 3.5](Install-.Net-3.5)
 
    Add instructions for downloading for Windows 2022
 
