@@ -2,7 +2,7 @@
 
 * [SQL FineBuild Wiki](https://github.com/SQL-FineBuild/Common/wiki)
 * [Latest Stable Release](https://github.com/SQL-FineBuild/v3.4/releases)
-* [Latest Beta Release](https://github.com/SQL-FineBuild/v3.5) with SQL2019
+* [Latest Beta Release](https://github.com/SQL-FineBuild/v3.5) with SQL2019 and W2022
 * [Issues Log](https://github.com/SQL-FineBuild/Common/issues)
 
 SQL FineBuild supports:
@@ -13,6 +13,7 @@ SQL FineBuild supports:
 
 The following Windows versions are supported:
 
+* Windows 2022
 * Windows 2019
 * Windows 2016
 * Windows 10
