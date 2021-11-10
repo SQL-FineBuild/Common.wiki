@@ -3,7 +3,7 @@
 
 FineBuild can install and configure .Net 3.5 as part of the SQL Server install process.
 
-All versions of SQL Server between SQL2005 and SQL2017 (and some optional components of SQL2019 and above) need .Net 3.5.  For SQL2012 and above more recent versions of .Net are also needed. It is recommended that you always Install .Net 3.5 and all possible following versions of .Net as this will avoid potential issues if you decide you need it at a later date. It is therefore recommended that you [Install .Net 4.0](Install-.Net-4.0) and [Install .Net 4.x](Install-.Net-4.x) at this time.
+All versions of SQL Server between SQL2005 and SQL2017 (and some optional components of SQL2019 and above) need .Net 3.5.  For SQL2012 and above more recent versions of .Net are also needed. It is recommended that you always Install .Net 3.5 and all possible following versions of .Net as this will avoid potential issues if you decide you need it at a later date. It is therefore recommended that you also [Install .Net 4.0](Install-.Net-4.0) and [Install .Net 4.x](Install-.Net-4.x) at this time.
 
 This page contains the following sections:
 * [Download Details](#download-details)
@@ -35,7 +35,9 @@ For most editions of SQL Server or versions of Windows the install media for .Ne
 
 This covers Windows 2022.
 
-1) Create a sub-folder of _Additional Components\Redist_ called SXS
+The .Net 3.5 install media for Windows 2022 has the same file name as that used for Windows 2019, but has different contents.  Therefore the .Net 3.5 install media must be put into a different folder to that used for Windows 2019.
+
+1) Create a sub-folder of _Additional Components_ called Redist\SXS\2022
 
 2) Obtain a copy of the Windows 2022 install media
 
@@ -43,20 +45,20 @@ This covers Windows 2022.
 
 4) Copy all files containing the name _netfx3_ of the \Sources\SXS folder from the DVD
 
-   Place these in the _Additional Components\Redist\SXS_ folder
+   Place these in the _Additional Components\Redist\SXS\2022_ folder
 
 The SXS folder contents for Windows 2022 should be allowed to overwrite earlier versions, and SXS media for all Windows versions can co-exist within the same FineBuild \SXS folder.
 
 If you are planning to install on Windows 2022 and older versions, then you should ensure the Windows 2022 files for .Net 3.5 are copied after the files for older Windows versions.  Windows 2016 and Windows 2019 can use the Windows 2022 .Net 3.5 files but Windows 2022 cannot use older .Net 3.5 files.
 
-Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+[Top](Install-.Net-3.5)
 
 ---
 ### Download for Windows 2019
 
 This covers Windows 2019.
 
-1) Create a sub-folder of _Additional Components\Redist_ called SXS
+1) Create a sub-folder of _Additional Components_ called Redist\SXS
 
 2) Obtain a copy of the Windows 2019 install media
 
@@ -70,14 +72,14 @@ The SXS folder contents for Windows 2019 should be allowed to overwrite earlier 
 
 If you are planning to install on both Windows 2019 and Windows 2016, then you should ensure the Windows 2019 files for .Net 3.5 are copied after the files for Windows 2016.  Windows 2016 can use the Windows 2019 .Net 3.5 files but Windows 2019 cannot use older .Net 3.5 files.
 
-Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+[Top](Install-.Net-3.5)
 
 ---
 ### Download for Windows 2016 or Windows 10
 
 This covers Windows 10 and Windows 2016.
 
-1) Create a sub-folder of _Additional Components\Redist_ called SXS
+1) Create a sub-folder of _Additional Components_ called Redist\SXS
 
 2) Obtain a copy of the Windows 10 install media
 
@@ -97,14 +99,14 @@ The SXS folder contents for Windows 2016 is different to that for earlier versio
 
 If you are planning to install on both Windows 2019 and Windows 2016, then you should ensure the Windows 2019 files for .Net 3.5 are copied after the files for Windows 2016.  Windows 2016 can use the Windows 2019 .Net 3.5 files but Windows 2019 cannot use the Windows 2016 .Net 3.5 files.
 
-Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+[Top](Install-.Net-3.5)
 
 ---
 ### Download for Windows 2012 R2 or Windows 8.1
 
 This covers Windows 8.1 and Windows 2012 R2
 
-1) Create a sub-folder of _Additional Components\Redist_ called SXS
+1) Create a sub-folder of _Additional Components_ called Redist\SXS
 
 2) Obtain a copy of the Windows 2012 R2 install media
 
@@ -122,14 +124,14 @@ Copy the SXS folder for 32-bit Windows 8.1 first, followed by the SXS folder for
 
 Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and it is easier to copy all files than to select just the ones needed. The SXS folders for Windows 2012 R2 are different to those for Windows 2012 and can co-exist within the same FineBuild \SXS folder.
 
-Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+[Top](Install-.Net-3.5)
 
 ---
 ### Download for Windows 2012 or Windows 8
 
 This covers Windows 8 and Windows 2012
 
-1) Create a sub-folder of _Additional Components\Redist_ called SXS
+1) Create a sub-folder of _Additional Components_ called Redist\SXS
 
 2) Obtain a copy of the Windows 2012 install media
 
@@ -147,14 +149,14 @@ Copy the SXS folder for 32-bit Windows 8 first, followed by the SXS folder for 6
 
 Over 1,000 files in the SXS folder are referenced for the .Net 3.5 install, and it is easier to copy all files than to select just the ones needed. The SXS folders for Windows 2012 are different to those for Windows 2012 R2 and can co-exist within the same FineBuild \SXS folder.
 
-Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+[Top](Install-.Net-3.5)
 
 ---
 ### Download for Windows 2008 R2 or Windows 7
 
 If you are installing on Windows 2008 R2 or Windows 7, FineBuild will always install .Net 3.5 using the media included with Windows. No download is needed.
 
-Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+[Top](Install-.Net-3.5)
 
 ---
 ### Download for Windows 2008 or Windows Vista
@@ -163,7 +165,9 @@ This covers Windows Vista and Windows 2008
 
 1) Obtain a copy of any [SQL Server 2008](https://www.microsoft.com/en-us/download/details.aspx?id=1279) or [SQL Server 2008 R2](https://www.microsoft.com/en-us/download/details.aspx?id=26113) media
 
-2) Copy the following folder containing the .Net 3.5 media
+2) Create a sub-folder of _Additional Components_ called Redist
+
+3) Copy the following folder containing the .Net 3.5 media
 
    | Version | Source | Destination |
    --- | --- | ---
@@ -174,7 +178,7 @@ This covers Windows Vista and Windows 2008
 
 If Windows Update has applied fixes before .Net 3.5 is installed, then you will have .Net 4 already installed.  The only way forward is to rebuild Windows 2008 and run SQL FineBuild before you allow Windows Update to bring your server up to date.
 
-Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+[Top](Install-.Net-3.5)
 
 ---
 ### Download for Windows 2003 or Windows XP
@@ -183,14 +187,16 @@ This covers Windows XP and Windows 2003
 
 1) Obtain a copy of any [SQL Server 2008](https://www.microsoft.com/en-us/download/details.aspx?id=1279) or [SQL Server 2008 R2](https://www.microsoft.com/en-us/download/details.aspx?id=26113) media
 
-2) Copy the following folder containing the .Net 3.5 media
+2) Create a sub-folder of _Additional Components_ called Redist
+
+3) Copy the following folder containing the .Net 3.5 media
 
    | Version | Source | Destination |
    --- | --- | ---
    | SQL 2008 R2 | \redist\DotNetFrameworks | Additional Components\Redist |
    | SQL 2008 | \x86\redist\DotNetFrameworks | Additional Components\Redist |
 
-Next: [FineBuild .Net 3.5 Install](#finebuild-net-35-install)
+[Top](Install-.Net-3.5)
 
 ---
 ## FineBuild .Net 3.5 Install
@@ -220,13 +226,26 @@ For all versions of SQL Server, if .Net 3.5 is a pre-requisite to another compon
 
 The following steps show what you would have to do to install .Net 3.5 manually. FineBuild does all of this work for you automatically.
 
+* [Manual Install for Windows 2022, Windows 11 or above](#manual-install-for-windows-2022-windows-11-or-above)
 * [Manual Install for Windows 2012, Windows 8 or above](#manual-install-for-windows-2012-windows-8-or-above)
 * [Manual Install for Windows 2008 R2 or Windows 7](#manual-install-for-windows-2008-r2-or-windows-7)
 * [Manual Install for Windows 2008 and Below](#manual-install-for-windows-2008-and-below)
 
+---
+### Manual Install for Windows 2022, Windows 11 or above
+
+This covers Windows 11 and Windows 2022
+
+1) Run the following command, using the relevant file name in place of _Additional Components_
+```
+   DISM.EXE /online /enable-feature /featurename:NetFX3 /All /Source:_Additional Components_\redist\sxs\2002 /LimitAccess
+```
+[Top](Install-.Net-3.5)
+
+---
 ### Manual Install for Windows 2012, Windows 8 or above
 
-This covers Windows 8, Windows 8.1, Windows 2012 and Windows 2012 R2
+This covers Windows 8, Windows 8.1, Windows 10, Windows 2012, Windows 2012 R2, Windows 2016 and Windows 2019
 
 1) Run the following command, using the relevant file name in place of _Additional Components_
 ```
