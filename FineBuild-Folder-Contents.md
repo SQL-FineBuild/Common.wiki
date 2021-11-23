@@ -1,4 +1,4 @@
-| Previous [Configuration Report File](Configuration-Report-File) | [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) Next |
+| Previous [FineBuild Components Inventory](FineBuild-Components-Inventory) | [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) Next |
 --- | ---
 
 All of the following components are located in the _\FineBuild_ folder.
@@ -44,7 +44,7 @@ The SQLFineServer script performs a standard Server install.  This file provides
 ## The _SQLFineWorkstation.bat_ File
 The SQLFineWorkstation script performs a standard Workstation install.  This file provides a single-click method of performing the Workstation install.
 
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2019.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Configuration Report File](Configuration-Report-File) | [Top](FineBuild-Folder-Contents) | [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) Next |
+| Previous [FineBuild Components Inventory](FineBuild-Components-Inventory) | [Top](FineBuild-Folder-Contents) | [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) Next |
 --- | --- | ---
