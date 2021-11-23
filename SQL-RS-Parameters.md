@@ -28,13 +28,16 @@ The parameters are divided into the following sections:
 | /SetupPowerBI: | (none) | Set to YES to install PowerBI Server in place of SQL Reporting Services |
 | /RSName: | _/Server:_ Report Server | Discription to show on Report Manager Home Page |
 
-The following basic install parameters do not normally need to be changed:
+The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
---- | --- | --- 
+--- | --- | ---
 | /CatalogServer: | (none) | Server/Instance name that holds the Reporting Services Catalog |
 | /RSSvcStartupType: | Automatic | (SQL2008 and above) SQL Report Service startup type |
 | /RSAutoStart: | 1 | (SQL2005 only) SQL Report Service startup type |
+| /RSConfiguration: | (none) | (SQL2005 only) Mode of installation for Report Services |
+| /RSInstallMode: | (none) | (SQL2008 to SQL2016) Mode of installation for Report Services |
+| /RSSQLLocal: | 1 | (SQL2005 Only) Indicates the Report Server databases are on the same server as Reporting Services |
 | /TCPPortRS: | 80 | TCP Port for Reporting Services |
 
 [Index](#index)
@@ -68,7 +71,7 @@ This section shows the parameters you can add to the Basic Install in order to i
 --- | --- | ---
 | /SetupSQLRSCluster: | No | Set to YES to install a Report Service Cluster |
 
-The following cluster parameters do not normally need to be changed:
+The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | ---
@@ -90,6 +93,8 @@ This section shows the parameters you can add to the Basic Install to set up rep
 | /RsEmail: | (none) | Sending Email Address for scheduld reports configured to be emailed |
 | /RsExecAccount: | (none) | Name of account to be used for unattended report execution |
 | /RsExecPassword: | (none) | Password for unattended execution account |
+| /RsShareAccount: | (RsExecAccount) | Name of Report Server Delivery Share Account |
+| /RsSharePassword: | (RsExecPassword) | Password for Report Server Delivery Share Account |
 
 [Index](#index)
 
@@ -103,11 +108,16 @@ This section shows the parameters you can add to the Basic Install to configure 
 --- | --- | ---
 | /SetupRSAdmin: | Yes | Configure RS Administration Accounts |
 | /SetupRSKeepAlive: | No | Set to YES to install RS Keep Alive job |
-| /SetupRSIndexes: | (none) | Configure additional RS Indexes |
-| /SetHeaderLength: | 65335 | Set maximum report URL length (bytes) |
+| /SetupRSIndexes: | (none) | Configure additional Indexes to improve RS performance |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetHeaderLength: | 65334 | Set maximum report URL length (bytes) |
 | /SetWorkingSetMaximum: | (calculated) | Set maximum RS Working Set size (KB) |
 
-_/SetWorkingSetMaximum:_ If no value is given then this is calculated as the lower of 8GiB or 10% of server memory
+Note: _/SetWorkingSetMaximum:_ If no value is given then this is calculated as the lower of 8GiB or 10% of server memory
 
 [Index](#index)
 
@@ -116,7 +126,7 @@ _/SetWorkingSetMaximum:_ If no value is given then this is calculated as the low
 ## Upgrade Provisioning
 
 This section shows the parameters you can add to the Basic Install when upgrading from a previous version of Report Service
-.
+
 | Parameter | Default | Comment |
 --- | --- | ---
 | /RSUpgradeDatabaseAccount: | (none) | Database Owner account for RS Upgrade |
