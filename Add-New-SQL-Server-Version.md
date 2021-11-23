@@ -1,4 +1,4 @@
-| Previous [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) | [Add New SQL Windows Version](Add-New-SQL-Windows-Version) Next |
+| Previous FineBuild State File | [Add New Windows Version](Add-New-Windows-Version) Next |
 --- | ---
 
 This section details the steps needed to add a new SQL Server Version to SQL FineBuild. 
@@ -151,5 +151,5 @@ To be completed
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) | [Top](Add-New-SQL-Server-Version) | [Add New SQL Windows Version](Add-New-SQL-Windows-Version) Next |
+| Previous FineBuild State File | [Top](Add-New-SQL-Server-Version) | [Add New Windows Version](Add-New-Windows-Version) Next |
 --- | --- | ---
