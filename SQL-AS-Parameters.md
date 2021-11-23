@@ -14,6 +14,7 @@ The parameters are divided into the following sections:
 * [SQL AS Basic Install](#sql-as-basic-install)
 * [Account Provisioning](#always-on-provisioning)
 * [Cluster Provisioning](#cluster-provisioning)
+* [Configuration Provisioning](#configuration-provisioning)
 * [Disk Volume and Folder Provisioning](#disk-volume-and-folder-provisioning)
 * [SSAS Farm Provisioning](#ssas-farm-provisioning)
 * [Special Situations](#special-situations)
@@ -32,7 +33,7 @@ The table below shows the parameters that are most commonly used with an Analysi
 
 You should also consider the [Vol Parameters](FineBuild-Run-Time-Parameters#vol-parameters)
 
-The table below shows the parameters that can normally be left at their default values for an Analysis Services Install
+The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -40,7 +41,7 @@ The table below shows the parameters that can normally be left at their default 
 | /SetupOLAPAPI: | Yes | Configure SSAS WMI API  |
 | /ASAlias: | (blank) | DNS Alias for Analysis Services |
 | /ASAutoStart: | 0 | (SQL2005 only) Analysis Services service startup type |
-| /ASCollation: | Latin1_General_SI_AS | Collation setting for Analysis Services |
+| /ASCollation: | "Latin1_General_CI_AS" | Collation setting for Analysis Services |
 | /ASProviderMSOlap: | 1 | Enable MS OLAP provider to run in-process |
 | /ASServerMode: | MultiDimensional | (SQL2012 and above) Storage mode for Analysis Services |
 | /ASSvcStartupType: | Manual | (SQL2008 and above) Analysis Services service startup type |
@@ -68,9 +69,15 @@ This section shows the parameters you can add to the Basic Install in order to i
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupSQLASCluster: | No | Set to YES to install a SQL Server Analysis Services Cluster |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
 | /ClusterTCP: | IPv4 | Default type of IP address to use for SQL AS Cluster |
 | /ClusASSuffix: | AS | Suffix added to Windows Cluster Name to form the AS Cluster Name |
 | /ClusASIPSuffix: | (calculated) | TCP final octet for AS Cluster address |
+| /ClusStorage: | Available Storage | Name of cluster _Available Storage_ group |
 
 [Index](#index)
 
@@ -79,6 +86,8 @@ This section shows the parameters you can add to the Basic Install in order to i
 ## Configuration Provisioning
 
 This section shows the parameters you can add to the Basic Install in order to configure an Analysis Services Cluster.  For memory limits, values below 100 relate to the percentage of memory available on the server, values above 100 relate to an absolute value in KB.
+
+The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | ---
@@ -98,18 +107,29 @@ _/SetTotalMemLimit:_ If no value is given then this is calculated as the lower o
 | Parameter | Default | Comment |
 --- | --- | ---
 | /DirSQL: | MSSQL | Folder name to hold Analysis Server database files, etc |
-| /LabBackupAS: | AS Backup | Volume Label to be applied to AS Backup Volume |
-| /LabDataAS: | AS Data | Volume Label to be applied to AS Data Volume |
-| /LabLogAS: | AS Log | Volume Label to be applied to AS Log Volume |
+| /VolBackupAS: | (VolBackup) | Volume to hold AS Backups |
+| /VolDataAS: | (VolData) | Volume to hold AS databases |
+| /VolLogAS: | (VolLog) | Volume to hold AS Logs |
+| /VolTempAS: | (VolTemp) | Volume to hold AS temporary files |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /LabBackupAS: | "AS Backup" | Volume Label to be applied to AS Backup Volume |
+| /LabDataAS: | "AS Data" | Volume Label to be applied to AS Data Volume |
+| /LabLogAS: | "AS Log" | Volume Label to be applied to AS Log Volume |
 | /LabPrefix: | (none) | Prefix to be added to all Volume labels |
-| /LabTempAS: | AS Temp | Volume Label to be applied to AS Temporary Files Volume |
+| /LabTempAS: | "AS Temp" | Volume Label to be applied to AS Temporary Files Volume |
 
 [Index](#index)
 
 ---
 ## SSAS Farm Provisioning
 
-**Note** The features needed to implement a SSAS Farm have been deprecated as from SQL 2014
+An SSAS Farm allows the partitions for a given Cube or Table to be located across a farm of servers to distribute the CPU and IO workload
+
+**Note** The features needed to implement a SSAS Farm have been deprecated as from SQL 2014 and this feature should not be used for new installations
 
 | Parameter | Default | Comment |
 --- | --- | ---
