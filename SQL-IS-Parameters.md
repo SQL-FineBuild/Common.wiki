@@ -24,7 +24,7 @@ The parameters are divided into the following sections:
 --- | --- | --- 
 | /SetupSQLIS: | (none) | Set to YES to install Integration Services (DTS for SQL2005) |
 
-The following basic install parameters do not normally need to be changed:
+The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -53,7 +53,7 @@ This section shows the parameters you can add to the Basic Install in order to i
 --- | --- | ---
 | /SetupSSISCluster: | No | [Setup SSIS Cluster](Setup-SSIS-Cluster) |
 
-The following cluster parameters do not normally need to be changed:
+The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | ---
@@ -71,7 +71,14 @@ This section shows the parameters you can add to the Basic Install to configure 
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupSSISDB: | Yes | Install SSIS Catalogue Database |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
 | /SSISDB: | SSISDB | Name of SSIS Catalogue database |
+| /SSISPassword: | (saPwd) | Password for SSIS Catalog Database |
+| /SSISRetention: | 30 | Number of days to retain Package History in SSISDB |
 
 [Index](#index)
 
@@ -87,12 +94,17 @@ This section shows the parameters you can add to the Basic Install for IS Scaleo
 | /SetupISWorker: | (none) | Setup IS Worker Scaleout Service |
 | /IsMasterSvcAccount: | (none) | Name of SSIS Scaleout Master Service Account |
 | /IsMasterSvcPassword: | (none) | Password for SSIS Scaleout Master Service Account |
-| /ISMasterSvcStartupType: | Automatic | SSIS Scaleout Master service startup type |
 | /ISMasterSvcThumbprint: | (none) | Tumbprint of IS Master Scaleout Service |
 | /IsWorkerSvcAccount: | (none) | Name of SSIS Scaleout Worker Service Account |
 | /ISWorkerSvcCert: | (none) | Path to IS Master certificate file |
 | /IsWorkerSvcPassword: | (none) | Password for SSIS Scaleout Worker Service Account |
 | /ISWorkerSVCMaster: | (none) | Name of IS Master Scaleout Service |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /ISMasterSvcStartupType: | Automatic | SSIS Scaleout Master service startup type |
 | /ISWorkerSvcStartupType: | Automatic | SSIS Scaluout Worker service startup type |
 | /TCPPortISMaster: | 8391 | TCP Port for IS Master Scaleout Service |
 
