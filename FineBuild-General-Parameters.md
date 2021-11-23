@@ -34,6 +34,7 @@ The following parameters can normally be left at their default values:
 | /SetupCMD: | Yes | Setup improvements for CMD window |
 | /SetupMenus: | Yes | Setup SQL and Windows menus |
 | /SetupMyDocs: | Yes | Setup common DBA My Documents location |
+| /SetupWindows: | Yes | Configure additional Windows menu options |
 | /Language: | ENU | Language for the SQL Install |
 | /Mode: | QUIET | Level of interaction with Install routines |
 | /SpeedTest: | 5.0 | Speed Test baseline time |
@@ -43,7 +44,7 @@ The following parameters can normally be left at their default values:
 | /UserConfigurationvbs: | (none) | Name of custom _User Configuration_ process |
 | /UserPreparation: | No | Run custom _User Preparation_ process |
 | /UserPreparationvbs: | (none) | Name of custom _User Preparation_ process |
-| /Validate: | Yes | Perform SQL FineBuild Validation |
+| /Validate: | Yes | Stop SQL FineBuild if serious validation errors found |
 
 [Index](#index)
 
@@ -69,10 +70,12 @@ The following parameters can normally be left at their default values:
 | /LabSystem: | System | Volume Label to be applied to Windows System Volume |
 | /LabTempWin: | Temp | Volume Label to be applied to Windows Temporary Files Volume |
 | /PathAddComp: | ..\Additional Components | Path to _Additional Components_ folder |
+| /PathInstallAudit: | InstallAudit | Name of the _InstallAudit_ folder |
 
 [Index](#index)
 
 ---
+
 ## Windows Configuration Provisioning
 
 | Parameter | Default | Comment |
@@ -90,6 +93,7 @@ The following parameters can normally be left at their default values:
 | /SetupNoTCPNetBios: | Yes | Disable NetBios broadcasting of Server Name |
 | /SetupNoTCPOffload: | Yes | Disable TCP Offload to Network Adaptors |
 | /SetupPowerCfg: | (none) | [Setup Power Configuration](Setup-Power-Configuration) |
+| /SetupPSRemote: | Yes | Setup PowerShell Remote Access |
 
 [Index](#index)
 
@@ -110,7 +114,7 @@ The following parameters can normally be left at their default values:
 | /SetupNoWinGlobal: | Yes | [Disable Guest](Setup-No-Windows-Global-Access), etc access to Server |
 | /SetupTLS12: | (none) | [Setup TLS 1.2](Setup-TLS-1.2) Protocol |
 | /SetupWinAudit: | (none) | [Setup Windows Audit](Setup-Windows-Audit) options |
-| /AVCmd: | POWERSHELL Add-MpPreference -ExclusionPath  | Command to run Anti-Virus Exclusions |
+| /AVCmd: | "POWERSHELL Add-MpPreference -ExclusionPath"  | Command to run Anti-Virus Exclusions |
 
 [Index](#index)
 
