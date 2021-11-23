@@ -11,17 +11,19 @@ If you make any changes to the FineBuild scripts, it is important that the scope
 
 | Item | Comment |
 --- | ---
+| | **Included with SQL FineBuild** |
 | [FineBuild Folder Contents](FineBuild-Folder-Contents) | Scripts that can be run directly by the FineBuild user |
 | [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) | Scripts and other routines that are unlikely to be run directly by the FineBuild user |
 | [FineBuild Configuration File](FineBuild-Configuration-File) | Description of the SQL FineBuild Configuration file |
 | [FineBuild Log File](FineBuild-Log-File) | Details of the FineBuild Log File |
 | [Configuration Report File](Configuration-Report-File) | Details of the Configuration Report |
+| | **Created On-Site** |
 | Additional Components Folder | Folder holding install media for components not included in the Microsoft SQL install media |
 | Install Audit Folder | Folder holding the [Configuration Report File](Configuration-Report-File) for each completed FineBuild process |
 | FineBuild State File | Details of the FineBuild State File |
 | | **SQL FineBuild Design** |
 | [Add New SQL Server Version](Add-New-SQL-Server-Version) | The process involved to add a new SQL Server Version to SQL FineBuild |
-| [Add New SQL Windows Version](Add-New-SQL-Windows-Version) | The process involved to add a new Windows Version to SQL FineBuild |
+| [Add New Windows Version](Add-New-Windows-Version) | The process involved to add a new Windows Version to SQL FineBuild |
 
 If a script fails, it can normally be rerun after completing any relevant [FineBuild Troubleshooting](FineBuild-Troubleshooting), except where noted otherwise.  
 
