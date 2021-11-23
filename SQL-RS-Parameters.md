@@ -93,6 +93,11 @@ This section shows the parameters you can add to the Basic Install to set up rep
 | /RsEmail: | (none) | Sending Email Address for scheduld reports configured to be emailed |
 | /RsExecAccount: | (none) | Name of account to be used for unattended report execution |
 | /RsExecPassword: | (none) | Password for unattended execution account |
+
+The following parameters can normally be left at their default values:
+
+| Parameter | Default | Comment |
+--- | --- | ---
 | /RsShareAccount: | (RsExecAccount) | Name of Report Server Delivery Share Account |
 | /RsSharePassword: | (RsExecPassword) | Password for Report Server Delivery Share Account |
 
