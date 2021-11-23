@@ -9,7 +9,7 @@ When you run SQL FineBuild you should always provide an _/AdminPassword:_ parame
 
 ## Index
 
-The parameters are divided into the following sections.  You should always loom at the [Basic Install](#basic-install) parameters, and then look at the additional parameters you need to provision specific items:
+The parameters are divided into the following sections.  You should always look at the [Basic Install](#basic-install) parameters, and then look at other parameters you need to provision specific items:
 
 * [SQL DB Basic Install](#sql-db-basic-install) 
 * [Account Provisioning](#account-provisioning)
@@ -48,7 +48,7 @@ Parameters that are most commonly used with a SQL DB Install
 | /SetupSQLDB: | No | Set to YES to install SQL Database Engine |
 | /Edition: | EVAL | Edition of SQL Server to be installed |
 | /Instance: | MSSQLSERVER | Name of SQL Instance to install |
-| /saPwd: | (none) |  Provide your password for the _sa_ account |
+| /saPwd: | (none) | Password for the _sa_ account |
 | /SecurityMode: | (none) | Security Mode of SQL Server |
 | /SqlSvcAccount: | (none) | Name of SQL DB Service Account |
 | /SqlSvcPassword: | (none) | Password for SQL DB Service Account |
@@ -61,8 +61,9 @@ The following parameters can normally be left at their default values:
 --- | --- | --- 
 | /EnableRANU: | 1 | Enable Run as Normal User (SQL Express Edition only) |
 | /ErrorReporting: | 0 | Automatically report errors back to Microsoft |
+| /Features: | (none) | Additional Features to include in the FineBuild SQL Server Install |
+| /Options: | (none) Additional Options to include in the FineBuild SQL Server Install |
 | /PID: | (discovered) | PID for SQL Server installation. Discovered from Install Media, except for SQL2005 |
-| /SetupSQLBC: | Yes | Install SQL Server Backward Compatibility components |
 | /SQMReporting: | 0 | (SQL 2014 and below) Report SQL Feature usage to Microsoft |
 
 [Index](#index)
@@ -72,29 +73,30 @@ The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /SetupCmdShell: | No | Setup xp_cmdshell Proxy Account |
+| /SetupCmdShell: | No | Setup [xp_cmdshell Proxy Account](xp_cmdshell-Proxy-Account) |
 | /CmdShellAccount: | (none) | Name of xp_Cmdshell Proxy Account |
 | /CmdShellPassword: | (none) | Password for xp_Cmdshell Proxy Account |
 | /GroupDBA: | (none) | Name of DBA _sysadmin_ group |
 | /GroupDBANonSA: | (none) | Name of DBA non _sysadmin_ group |
+| /KeyPassword: | (saPwd) | Password for securing Database Key Files, etc |
 | /saName: | sa | New name of sa account |
-| /saPwd: | (none) |  Provide your password for the _sa_ account |
+| /saPwd: | (none) | Password for the _sa_ account |
 | /SecurityMode: | (none) | Security Mode of SQL Server |
-| /SQLOperator: | SQL Alerts | Default Operator name for Alert notification |
+| /SQLOperator: | "SQL Alerts" | Default Operator name for Alert notification |
 | /SQLSysadminAccounts: | (none) | Additional SQL _sysadmin_ Accounts |
 
 The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | --- 
-| /SetupOldAccounts: | Yes | Remove redundant accounts created during SQL install |
-| /SetupSAAccounts: | Yes | Configure sysadmin accounts |
-| /SetupSAPassword: | Yes | Configure sa account password |
-| /SetupStdAccounts: | Yes | Configure SQL Server standard accounts |
-| /NTAuthAccount: | Network Service | (Windows 2008 R2 and below) Default Service Account name |
+| /SetupOldAccounts: | Yes | Configure Old Accounts to remove any redundant accounts |
+| /SetupSAAccounts: | Yes | [Configure Sysadmin accounts](Configure-Sysadmin-accounts) |
+| /SetupSAPassword: | Yes | [Configure sa Account](Configure-sa-Account) name and password |
+| /SetupStdAccounts: | Yes | [Configure Standard Accounts](Configure-Standard-Accounts) for SQL Server |
+| /NTAuthAccount: | "Network Service" | (Windows 2008 R2 and below) Default Service Account name |
 | /RoleDBANonSA: | DBA_NonAdmin | DBA Non-Sysadmin System Role name |
 
-The following parameters have been superceeded by [AutoConfig Processing](AutoConfig-Processing):
+The capabilities of following parameters have been superceeded by [AutoConfig Processing](AutoConfig-Processing):
 
 | Parameter | Default | Comment |
 --- | --- | --- 
@@ -112,7 +114,7 @@ Parameters that can be added to the basic install in order to provision for Alwa
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /SetupAlwaysOn: | No | Setup Always On |
+| /SetupAlwaysOn: | No | Setup Always On for a [SQL Server Always On Install](SQL-Server-Always-On-Install) |
 | /SetupAOAlias: | (none) | Setup DNS Alias for Availability Group |
 | /SetupAODB: | No | Add existing databases to Availability Group |
 | /SetupAOProcs: | (none) | Install procedures for managing Availability Groups |
@@ -130,15 +132,22 @@ The following parameters can normally be left at their default values:
 | /TCPPortAO: | 5022 | Port for Always On communication |
 
 [Index](#index)
-
+ 
 ---
 ## Buffer Pool Extension Provisioning
 
+Parameters for SQL2019 and above:
+
 | Parameter | Default | Comment |
 --- | --- | ---
-| /SetupBPE: | No | Setup Buffer Pool Extension |
-| /BPEFile: | 100 GB | Size of BPE File |
 | /SetMemOptHybridBP: | (none) | (SQL 2019 and above) Set to ON to use Memory Optimised Hybrid Bufferpool hardware |
+
+Parameters for old style Buffer Pool Extension:
+
+| Parameter | Default | Comment |
+--- | --- | ---
+| /SetupBPE: | No | Configure Buffer Pool Extension |
+| /BPEFile: | "100 GB" | Size of BPE File |
 | /VolBPE: | (VolTemp) | Volume to host BPE Volume |
 
 The following parameters can normally be left at their default values:
@@ -156,7 +165,7 @@ Parameters that can be added to the basic install in order to provision a SQL Se
 
 Cluster names can either be generated automatically or supplied by you.  See [Cluster Naming Convention](Cluster-Naming-Convention) for more details of how this is done.
 
-The table below shows the parameters that are most commonly used with a SQL Server Cluster Install.  You should also see [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning)
+The following parameters are most commonly used with a SQL Server Cluster Install.  You should also see [Distributed Transaction Coordinator Provisioning](#distributed-transaction-coordinator-provisioning)
 
 | Parameter | Default | Comment |
 --- | --- | ---
@@ -185,6 +194,7 @@ The following parameters can normally be left at their default values:
 | /ClusAOSuffix: | AO | Suffix added to Windows Cluster Name to form the Always On Cluster Name |
 | /ClusDBSuffix: | DB | Suffix added to Windows Cluster Name to form the DB Engine Cluster Name |
 | /ClusWinSuffix: | (none) | Suffix _removed_ from Windows Cluster Name before forming remaining cluster names |
+| /ClusStorage: | Available Storage | Name of cluster _Available Storage_ group |
 | /ConfirmIPDependencyChange: | 0 | Prompt for IP Dependency Change for Distributed Clusters |
 | /NetNameSource: | CLUSTER | CLUSTER: Rename Server adaptors to match names used in the Cluster<br/>any other: Rename Cluster adaptors to match names used on the Server |
 | /PreferredOwner: | (none) | Preferred Server to own Cluster Roles |
@@ -200,7 +210,9 @@ Parameters that can install and configure Communuity Components
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /SetupSystemViews: | Yes | Install *System Views* chart |
+| /SetupSQLBC: | Yes | [Install SQL 2005 Backward Compatibility](Install-SQL-2005-Backward-Compatibility) components |
+
+Older components not suitable for SQL2014 and above are listed at [Legacy Tools](Tools-Parameters#legacy-tools)
 
 [Index](#index)
 
@@ -212,7 +224,7 @@ Parameters that can be added to the basic install in order to provision for Data
 | Parameter | Default | Comment |
 --- | --- | ---
 | /SetupDBMail: | Yes | [Configure Database Mail](Configure-Database-Mail) |
-| /DBMailProfile: | Public DB Mail | Name of default public DB Mail profile |
+| /DBMailProfile: | "Public DB Mail" | Name of default public DB Mail profile |
 | /DBAEmail: | (none) | Email Address for DBA Alert Messages |
 | /MailServer: | (none) | Mail Server Name or Alias |
 | /SQLEmail: | (DBAEmail) | DBMail public Email Address |
@@ -285,19 +297,19 @@ The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /DirDBA: | DBA Files | Folder name to hold DBA files |
+| /DirDBA: | "DBA Files" | Folder name to hold DBA files |
 | /DirSQL: | MSSQL | Folder name to hold SQL Server database files, etc |
-| /LabBackup: | Backup | Volume Label to be applied to Backup Volume |
-| /LabData: | SQL Data | Volume Label to be applied to SQL Data Volume |
-| /LabDataFS: | FS Data | Volume Label to be applied to SQL FileStream Volume |
-| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
-| /LabDBA: | DBA Misc | Volume Label to be applied to DBA Files Volume |
-| /LabLog: | SQL Log | Volume Label to be applied to SQL Log Volume |
-| /LabLogTemp: | Temp Log | Volume Label to be applied to SQL tempdb Log Volume |
-| /LabSysDB: | SQL SysDB | Volume Label to be applied to SQL System Databases Volume |
-| /LabTemp: | SQL Temp | Volume Label to be applied to SQL tempdb data Volume |
-| /PathSQLSP: | ..\Service Packs | Path to Service Packs folder |
-| /SQLProgDir: | Microsoft SQL Server | High-level folder name for SQL Server programs |
+| /LabBackup: | "Backup" | Volume Label to be applied to Backup Volume |
+| /LabData: | "SQL Data" | Volume Label to be applied to SQL Data Volume |
+| /LabDataFS: | "FS Data" | Volume Label to be applied to SQL FileStream Volume |
+| /LabDataFT: | "FT Data" | Volume Label to be applied to SQL Full Text Volume |
+| /LabDBA: | "DBA Misc" | Volume Label to be applied to DBA Files Volume |
+| /LabLog: | "SQL Log" | Volume Label to be applied to SQL Log Volume |
+| /LabLogTemp: | "Temp Log" | Volume Label to be applied to SQL tempdb Log Volume |
+| /LabSysDB: | "SQL SysDB" | Volume Label to be applied to SQL System Databases Volume |
+| /LabTemp: | "SQL Temp" | Volume Label to be applied to SQL tempdb data Volume |
+| /PathSQLSP: | "..\Service Packs" | Path to Service Packs folder |
+| /SQLProgDir: | "Microsoft SQL Server" | High-level folder name for SQL Server programs |
 
 [Index](#index)
 
@@ -336,7 +348,6 @@ Distributed Transaction Coordinator items are normally only relevant for a Clust
 | /SetupDTCCID: | Yes | Setup new CID for MSDTC |
 | /SetupDTCCluster: | (none) | Setup MSDTC Cluster |
 | /SetupDTCNetAccess: | No | Setup MSDTC Network Access |
-| /LabDTC: | MSDTC | Volume Label to be applied to MSDTC Volume |
 | /VolDTC: | (System Drive) | Volume to host MSDTC data |
 
 The following parameters can normally be left at their default values:
@@ -344,7 +355,9 @@ The following parameters can normally be left at their default values:
 | Parameter | Default | Comment |
 --- | --- | ---
 | /ClusDTCIPSuffix: | (calculated) | TCP final octet for DTC Cluster address |
+| /ClusDTCSuffix: | TC | Suffix added to Windows Cluster Name to form the MSDTC Cluster Name |
 | /DTCMultiInstance: | Yes | Create a dedicated MSDTC Cluster for each SQL DB Instance Cluster |
+| /LabDTC: | MSDTC | Volume Label to be applied to MSDTC Volume |
 | /TCPPortDTC | 13300 | Port for DTC communication |
 
 [Index](#index)
@@ -376,7 +389,7 @@ The following parameters can normally be left at their default values:
 | /SetupSQLDBFS: | Yes | Install SQL Server Filestream components |
 | /FileStreamLevel: | 2 | Level of Filestream provisioning |
 | /FileStreamShareName: | FS(instance) | Share Name for Filestream |
-| /LabDataFS: | FS Data | Volume Label to be applied to SQL FileStream Volume |
+| /LabDataFS: | "FS Data" | Volume Label to be applied to SQL FileStream Volume |
 | /VolDataFS: | (VolData) | Volume to host FileStream files |
 
 [Index](#index)
@@ -388,7 +401,7 @@ The following parameters can normally be left at their default values:
 --- | --- | ---
 | /SetupSQLDBFT: | Yes | Install SQL Server Full Text Search components |
 | /SetupSemantics: | Yes | [Install Semantic Search](Install-Semantic-Search) |
-| /FTSVCAccount: | NT Service | Name of Full Text Search Account |
+| /FTSVCAccount: | "NT Service" | Name of Full Text Search Account |
 | /FTSVCPassword: | (none) | Password for Full Text Search Account |
 | /VolDataFT: | (VolData) | Volume to host Full Text files |
 
@@ -396,7 +409,7 @@ The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /LabDataFT: | FT Data | Volume Label to be applied to SQL Full Text Volume |
+| /LabDataFT: | "FT Data" | Volume Label to be applied to SQL Full Text Volume |
 | /SetupFT: | Yes | Configure SQL Server Full Text options (if installed) |
 
 [Index](#index)
@@ -453,7 +466,7 @@ The following parameters can normally be left at their default values:
 
 | Parameter | Default | Comment |
 --- | --- | ---
-| /PBPortRange: | 16450-16460 | PolyBase Port Range |
+| /PBPortRange: | "16450-16460" | PolyBase Port Range |
 | /PBScaleout: | True | Enable Scaleout for PolyBase |
 | /PBDMSSvcStartupType: | Automatic | PolyBase Data Mover Service startup type |
 | /PBEngSvcStartupType: | Automatic | PolyBase Engine Service startup type |
@@ -480,6 +493,9 @@ These parameters are relevant only for _/Type:FIX_ processing and when installin
 
 | Parameter | Default | Comment |
 --- | --- | ---
+| /SetupSP: | Yes | Install SQL Server Service Pack |
+| /SetupSPCU: | Yes | Configure SQL Server Cumulative Update |
+| /SetupSPCUSnac: | Yes | Configure SQL Server Native Client update |
 | /SPLevel: | (varies) | Desired Service Pack Level.  Varies dependent on SQL Version |
 | /SPCULevel: | (varies) | Desired Cumulative Update Level.  Varies dependent on SQL Version |
 
@@ -522,7 +538,7 @@ Parameters that control SQL Server configuration
 | /SetupSnapshot: | Yes | Configure Snapshot Isolation |
 | /SetupSQLDebug: | (none) | Setup Stored Procedure Remote Debugging ports |
 | /SetupStretch: | No | Configure Azure Stretch Database support |
-| /CollationSQL: | Latin1_General_CI_AS | Collation setting for SQL DB Engine |
+| /CollationSQL: | "Latin1_General_CI_AS" | Collation setting for SQL DB Engine |
 | /SetCLREnabled: | 1 | Enable CLR |
 | /SetCostThreshold: | 20 | Cost Threshold for Parallelism |
 
@@ -547,6 +563,7 @@ The following parameters can normally be left at their default values:
 | /SetRemoteProcTrans: | 0 | Enable MSDTC support for Remote Procedure execution |
 | /SqlMaxMemory: | (calculated) | Maximum memory for SQL Server |
 | /SqlMinMemory: | (calculated) | Minimum memory for SQL Server |
+| /TallyCount: | 1000000 | Number of rows for Tally table |
 | /TCPPortDebug: | (various) | Ports for Visual Studio SQL Debug.  Ports vary by VS version |
 | /TF*nn*: | (none) | Additional SQL Server Startup Trace Flags (*nn* is 01 to (NumTF)) |
 
@@ -580,12 +597,12 @@ The following parameters can normally be left at their default values:
 --- | --- | ---
 | /AGTSvcStartupType: | Automatic | (SQL2008 and above) SQL Agent service startup type |
 | /AGTAutoStart: | 1 | (SQL2005 only) SQL Agent service startup type |
-| /BrowserSvcAccount: | NT Service | Name of SQL Browser Service Account |
+| /BrowserSvcAccount: | "NT Service" | Name of SQL Browser Service Account |
 | /BrowserSvcPassword: | (none) | Password for SQL Browser Service Account |
 | /BrowserSvcStartupType: | Manual | (SQL2008 and above) SQL Browser service startup type |
 | /CltStartupType: | Manual | Distributed Replay Controller Service startup type |
 | /CtlrStartupType: | Manual | Distributed Replay Controller Service startup type |
-| /FTSVCAccount: | NT Service | Name of Full Text Search Account |
+| /FTSVCAccount: | "NT Service" | Name of Full Text Search Account |
 | /FTSVCPassword: | (none) | Password for Full Text Search Account |
 | /PBDMSSvcStartupType: | Automatic | PolyBase Data Mover Service startup type |
 | /PBEngSvcStartupType: | Automatic | PolyBase Engine Service startup type |
@@ -609,8 +626,8 @@ Parameters that can be added to the Basic Install in order to provision tempdb.
 --- | --- | --- 
 | /SetupTempDb: | Yes | Configure tempdb options |
 | /SetMemOptTempdb: | (none) | (SQL2019 and above) Set to ON to enable Memory Optimised Tempdb |
-| /SqlTempdbFileSize: | 200 MB | Size of tempdb data files |
-| /SqlTempdbLogFileSize: | 50 MB | Size of tempdb log file |
+| /SqlTempdbFileSize: | "200 MB" | Size of tempdb data files |
+| /SqlTempdbLogFileSize: | "50 MB" | Size of tempdb log file |
 | /VolLogTemp: | (VolLog) | Volume to host tempdb log file |
 | /VolTemp: | (VolData) | Volume to host tempdb data files |
 
