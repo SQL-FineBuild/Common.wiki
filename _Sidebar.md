@@ -15,6 +15,7 @@ SQL FineBuild supports:
 The following Windows versions are supported:
 
 * Windows 2022
+* Windows 11
 * Windows 2019
 * Windows 2016
 * Windows 10
