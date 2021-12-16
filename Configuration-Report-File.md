@@ -1,4 +1,4 @@
-| Previous [FineBuild Log File](FineBuild-Log-File) | [FineBuild Folder Contents](FineBuild-Folder-Contents) Next |
+| Previous [FineBuild Log File](FineBuild-Log-File) | Additional Components Folder Next |
 --- | ---
 
 This page describes the SQL FineBuild Configuration Report File. 
@@ -23,7 +23,7 @@ There are two main ways for using the Configuration Report File.
 
   Click to see a [Sample Completion Report](Sample-Completion-Report)
  
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Log File](FineBuild-Log-File) | [Top](Configuration-Report-File) | [FineBuild Folder Contents](FineBuild-Folder-Contents) Next |
+| Previous [FineBuild Log File](FineBuild-Log-File) | [Top](Configuration-Report-File) | Additional Components Folder Next |
 --- | --- | ---
