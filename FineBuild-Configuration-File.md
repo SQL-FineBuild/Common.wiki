@@ -1,4 +1,4 @@
-| Previous [FineBuild Components Inventory](FineBuild-Components-Inventory) | [FineBuild Log File](FineBuild-Log-File) Next |
+| Previous [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) | [FineBuild Log File](FineBuild-Log-File) Next |
 --- | ---
 
 This page describes how the SQL FineBuild configuration file is used. 
@@ -42,7 +42,7 @@ SQL FineBuild has a very flexible method of obtaining parameter data.  For any g
  
 It is possible to edit the configuration file to set parameter values that are specific for your installation.  However, it is recommended that you use the techniques described in [Large Scale Deployment Using SQL FineBuild](Large-Scale-Deployment-Using-SQL-FineBuild) to set site-specific values.
  
-[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2020.  [License and Acknowledgements](License-and-Acknowledgements)
+[Copyright FineBuild Team](Copyright-FineBuild-Team) © 2014 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Components Inventory](FineBuild-Components-Inventory) | [Top](FineBuild-Configuration-File) | [FineBuild Log File](FineBuild-Log-File) Next |
+| Previous [Build Scripts Folder Contents](Build-Scripts-Folder-Contents) | [Top](FineBuild-Configuration-File) | [FineBuild Log File](FineBuild-Log-File) Next |
 --- | --- | ---
