@@ -18,9 +18,13 @@ If you make any changes to the FineBuild scripts, it is important that the scope
 | [FineBuild Log File](FineBuild-Log-File) | Details of the FineBuild Log File |
 | [Configuration Report File](Configuration-Report-File) | Details of the Configuration Report |
 | | **Created On-Site** |
+| [Site SQL Files Folder](Site-SQL-Files-Folder) | Repository of files used to run SQL FineBuild |
 | Additional Components Folder | Folder holding install media for components not included in the Microsoft SQL install media |
 | Install Audit Folder | Folder holding the [Configuration Report File](Configuration-Report-File) for each completed FineBuild process |
+| [Lookup.xml File](Lookup.xml-File) | Contains accounts and passwords, and can be encrypted |
+| | **Created by SQL FineBuild** |
 | FineBuild State File | Details of the FineBuild State File |
+| SPNAudit File | Details of SPNs and allowed Delegations |
 | | **SQL FineBuild Design** |
 | [Add New SQL Server Version](Add-New-SQL-Server-Version) | The process involved to add a new SQL Server Version to SQL FineBuild |
 | [Add New Windows Version](Add-New-Windows-Version) | The process involved to add a new Windows Version to SQL FineBuild |
