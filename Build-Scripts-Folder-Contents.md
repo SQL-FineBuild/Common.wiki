@@ -1,4 +1,4 @@
-| Previous [FineBuild Folder Contents](FineBuild-Folder-Contents) | [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) Next |
+| Previous [FineBuild Folder Contents](FineBuild-Folder-Contents) | [FineBuild Configuration File](FineBuild-Configuration-File) Next |
 --- | ---
 
 All of the following components are located in the _\FineBuild\Build Scripts_ folder:
@@ -102,14 +102,14 @@ This Cab file contains the following files.  These are installed into SQL Server
 | Alert Event Maintenance Process Fail.sql | Raise an Alert is a maintenance process fails |
 | CmdHere.bat | Opens a Command window based on the current folder |
 | Install.vbs | Install routine for the Generic Maintenance routines |
-| Job DBA_NCCIMaintenance.sql | Job to run NCCI Maintenance |
+| Job DBA_CSIMaintenance.sql | Job to run CSI Maintenance |
 | MaintenanceSolution.sql | Install file for Ola Hallengren's DB Maintenance processes |
 | MaintenanceSolution2005.sql | Install file for Ola Hallengren's DB Maintenance processes for SQL 2005 |
 | Message 700000.sql | Message used if a maintenance process fails |
 | Proc sp_send_dbmail(SQL2000).sql | Provides the call interface to _sp_send_dbmail_ for SQL Server 2000 systems.  It is a wrapper for xp_sendmail and will only be installed on SQL 2000. |
 | Proc spBackupLogAlert.sql | Perform a Log Backup when triggered by a log full condition |
+| Proc spCSIMaintenance.sql | Run maintenance against ColumnStore Indexes (CSI) |
 | Proc spDeleteOldBackups.sql | Delete obsolete backups |
-| Proc spNCCIMaintenance.sql | Run maintenance against Non-Clustered Columnstore Indexes (NCCI) |
 | Proc spProcessAllDB.sql | Run a maintenance process against all databases.  Specific databases can be excluded via a parameter |
 | Proc spSetDBMaintenance.sql | Build database backup jobs and alerts |
 | Proc spSetDBOptions.sql | Set standard DB Options |
@@ -118,8 +118,11 @@ This Cab file contains the following files.  These are installed into SQL Server
 | SetupASBackup.vbs | Create SSAS Backup jobs |
 | SQL sp_configure.sql | Sets sp_configure options required for Generic Maintenance |
 | Table DBAKeyValues.sql | Table to hold Key and Value pairs for the DBA |
-| Table NCCIMaintenance.sql | Table to log results of spNCCIMaintenance processing |
+| Table CSIMaintenance.sql | Table to log results of spCSIMaintenance processing |
 | Table Tally.sql | Table to hold sequential numbers.  The default number is 1m rows |
+
+## The _Get-ADSPNAudit.vbs_ File
+The Get-ADSPNAudit script produces the [SPNAudit File](SPNAudit-File)
 
 ## The _KB917406.sqlwb.exe.manifest_ File
 This file contains an updated .Net manifest for the SQL 2005 DTS Designer component, as described in KB917406.
@@ -223,9 +226,6 @@ The Set-RSSecurity script is used to set security within Reporting Services, via
 ## The _Set-SessionConfig.ps1_ File
 This Powershell script enables remote access to Powershell by the DBA Sysadmin and DBA Non-Sysadmin Windows groups.
 
-## The _SETSPN.exe_ File
-The SETSPN command from the Windows 2003 Resource Kit is included in the install media to allow DBA staff to quickly check the status of Service Principal Names (SPNs).
-
 ## The _Set-SSISDB.ps1_ File
 The SET-SSISDB script creates the SSIS Catalog database
 
@@ -319,5 +319,5 @@ It should be used to deploy any additional SQL Server configuration the site wis
 
 [Copyright FineBuild Team](Copyright-FineBuild-Team) © 2012 - 2021.  [License and Acknowledgements](License-and-Acknowledgements)
 
-| Previous [FineBuild Folder Contents](FineBuild-Folder-Contents) | [Top](Build-Scripts-Folder-Contents) | [FineBuild Parameter Inventory](FineBuild-Parameter-Inventory) Next |
+| Previous [FineBuild Folder Contents](FineBuild-Folder-Contents) | [Top](Build-Scripts-Folder-Contents) | [FineBuild Configuration File](FineBuild-Configuration-File) Next |
 --- | --- | ---
