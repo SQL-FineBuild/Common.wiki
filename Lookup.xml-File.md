@@ -34,7 +34,7 @@ Any parameter that matches one of the following formats can have its value taken
 | Contains _Passphrase_ | The same as the parameter name |
 | Contains _PID_ | The same as the parameter name <br> **The _/PID:_ parameter cannot be included in Lookup.xml** |
 
-In order to perform a lookup for one of the above parameters, use the value _lookup_ for that parameter.  For example:
+In order to perform a lookup for one of the above parameters, use the value _lookup_ for that parameter.  For example, if the value of /CmdShellAccount: is ROOT\APPGB_SQLCS_0001 then using the parameter below will cause the password for the CmdShell Account to be retrieved from Lookup.xml:
 ```
   /CmdShellPassword:lookup
 ```
